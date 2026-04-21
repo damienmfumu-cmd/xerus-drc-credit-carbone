@@ -1,0 +1,49 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Test Graphiques & Upload</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        body { background: #0a0a1a; color: white; font-family: Arial; padding: 20px; }
+        .chart-box { width: 400px; height: 200px; margin: 20px 0; }
+        .upload-zone { border: 2px dashed #ffd700; padding: 20px; text-align: center; cursor: pointer; width: 300px; }
+    </style>
+</head>
+<body>
+    <h2>Test Graphiques Chart.js</h2>
+    <div class="chart-box">
+        <canvas id="testChart"></canvas>
+    </div>
+
+    <h2>Test Upload d'image</h2>
+    <div class="upload-zone" id="upload-zone">
+        <input type="file" id="image-input" accept="image/*" hidden>
+        <p>Cliquez pour tester l'upload</p>
+    </div>
+    <div id="upload-result" style="margin-top:10px;"></div>
+
+    <script>
+        // Graphique
+        const ctx = document.getElementById('testChart').getContext('2d');
+        new Chart(ctx, { type: 'line', data: { labels: ['A','B','C'], datasets: [{ data: [1,2,3] }] } });
+        console.log('Graphique créé');
+
+        // Upload
+        const uploadZone = document.getElementById('upload-zone');
+        const fileInput = document.getElementById('image-input');
+        const resultDiv = document.getElementById('upload-result');
+        uploadZone.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files[0]) {
+                resultDiv.innerHTML = 'Fichier sélectionné : ' + e.target.files[0].name;
+            }
+        });
+    </script>
+<script src="js/animations.js"></script><script src="js/particles.js"></script>
+<script src="js/page-transitions.js"></script>
+</body>
+</html>
+
+
+

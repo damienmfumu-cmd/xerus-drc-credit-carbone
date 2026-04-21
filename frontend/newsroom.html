@@ -1,0 +1,146 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XERUS DRC - Observatoire & Veille</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .news-card { border-left: 3px solid transparent; transition: 0.2s; }
+        .news-card:hover { border-left-color: #ffd700; background: rgba(255,215,0,0.05); }
+        .expert-card { background: linear-gradient(145deg, #0a2f0a20, #1a4d1a20); }
+        .tag { background: rgba(255,215,0,0.1); border: 1px solid rgba(255,215,0,0.3); }
+    </style>
+<link rel="stylesheet" href="css/animations.css"></head>
+<body class="text-white bg-dark">
+<script src="js/navbar.js"></script>
+    
+
+    <div class="pt-24 px-6 pb-12">
+        <div class="container mx-auto">
+            <div class="text-center mb-8">
+                <h1 class="text-4xl font-bold mb-2">Observatoire & <span class="gradient-text">Veille</span></h1>
+                <p class="text-gray-400 max-w-3xl mx-auto">Actualités du marché carbone, veille réglementaire et analyses d'experts.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- COLONNE 1 : Actualités -->
+                <div class="lg:col-span-2">
+                    <h3 class="text-xl font-bold mb-4"><i class="fas fa-newspaper text-yellow-400 mr-2"></i>Dernières Actualités</h3>
+                    <div class="space-y-3" id="news-container">
+                        <!-- Les actualités seront chargées dynamiquement -->
+                        <div class="text-center py-8 text-gray-400">Chargement des actualités...</div>
+                    </div>
+                    
+                    <h3 class="text-xl font-bold mt-8 mb-4"><i class="fas fa-gavel text-yellow-400 mr-2"></i>Veille Réglementaire</h3>
+                    <div class="glass-card rounded-xl p-5">
+                        <div class="space-y-3" id="regulatory-container"></div>
+                    </div>
+                </div>
+
+                <!-- COLONNE 2 : Le Mot de l'Expert + Widgets -->
+                <div class="space-y-6">
+                    <div class="expert-card glass-card rounded-xl p-6">
+                        <h4 class="font-bold text-lg mb-3"><i class="fas fa-microphone text-yellow-400 mr-2"></i>Le Mot de l'Expert</h4>
+                        <div class="flex items-start gap-4 mb-4">
+                            <div class="w-16 h-16 rounded-full bg-yellow-400/20 flex items-center justify-center flex-shrink-0"><i class="fas fa-user-tie text-2xl text-yellow-400"></i></div>
+                            <div>
+                                <p class="text-sm italic text-gray-300">"La RDC est à l'aube d'une révolution carbone. La transparence et la rigueur de l'ARMCA sont des atouts majeurs pour attirer les investisseurs."</p>
+                                <p class="text-xs text-gray-400 mt-2">— Dr. Jean-Pierre Bemba, Directeur ARMCA</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-16 h-16 rounded-full bg-yellow-400/20 flex items-center justify-center flex-shrink-0"><i class="fas fa-user-tie text-2xl text-yellow-400"></i></div>
+                            <div>
+                                <p class="text-sm italic text-gray-300">"Les technologies dMRV et blockchain positionnent XERUS DRC comme un leader africain de l'intégrité carbone."</p>
+                                <p class="text-xs text-gray-400 mt-2">— Prof. André Lufungula, Expert Climat</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card rounded-xl p-5">
+                        <h4 class="font-bold mb-3"><i class="fas fa-calendar-alt text-yellow-400 mr-2"></i>Agenda</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li class="flex justify-between"><span>🗓️ COP31 - Débat RDC</span><span class="text-yellow-400">12/05/26</span></li>
+                            <li class="flex justify-between"><span>📅 Webinaire ARMCA</span><span class="text-yellow-400">20/05/26</span></li>
+                            <li class="flex justify-between"><span>🌍 Forum Carbone Afrique</span><span class="text-yellow-400">05/06/26</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="glass-card rounded-xl p-5">
+                        <h4 class="font-bold mb-3"><i class="fas fa-tags text-yellow-400 mr-2"></i>Thématiques</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="tag px-3 py-1 rounded-full text-xs">#MarchéCarbone</span>
+                            <span class="tag px-3 py-1 rounded-full text-xs">#REDD+</span>
+                            <span class="tag px-3 py-1 rounded-full text-xs">#Blockchain</span>
+                            <span class="tag px-3 py-1 rounded-full text-xs">#Article6</span>
+                            <span class="tag px-3 py-1 rounded-full text-xs">#VCS</span>
+                            <span class="tag px-3 py-1 rounded-full text-xs">#CCB</span>
+                            <span class="tag px-3 py-1 rounded-full text-xs">#XCT</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    
+    <script>
+        // Simulation d'actualités (peut être remplacé par une API plus tard)
+        const newsData = [
+            { title: 'La RDC et la CAFI signent un nouvel accord de 200M$', source: 'Environnement RDC', date: '2026-04-17', category: 'Partenariat', summary: 'Ce financement additionnel vise à accélérer la mise en œuvre de la Stratégie Nationale REDD+.' },
+            { title: 'XERUS DRC franchit le cap des 3 millions de XCT émis', source: 'XERUS News', date: '2026-04-15', category: 'Plateforme', summary: 'Le registre national continue sa croissance exponentielle, avec 37 projets actifs.' },
+            { title: 'Publication du guide méthodologique pour les projets communautaires', source: 'ARMCA', date: '2026-04-12', category: 'Réglementation', summary: 'Un document simplifié pour faciliter l\'accès des petites communautés au marché carbone.' },
+            { title: 'La RDC présentera XERUS DRC à la COP31', source: 'Ministère de l\'Environnement', date: '2026-04-10', category: 'International', summary: 'Une délégation de haut niveau fera la promotion du registre national carbone.' }
+        ];
+
+        const regulatoryData = [
+            { title: 'Décret n°23/22 du 14 juin 2023', description: 'Création de l\'ARMCA', link: '#' },
+            { title: 'Arrêté ministériel n°042/CAB/MIN/EDD/2025', description: 'Modalités de délivrance des crédits XCT', link: '#' },
+            { title: 'Circulaire ARMCA n°001/2026', description: 'Guide de bonnes pratiques pour les audits MRV', link: '#' },
+            { title: 'Projet de Loi "Souveraineté Carbone"', description: 'En discussion au Parlement', link: '#' }
+        ];
+
+        function renderNews() {
+            const container = document.getElementById('news-container');
+            container.innerHTML = newsData.map(item => `
+                <div class="news-card glass-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="tag px-2 py-0.5 rounded-full text-xs">${item.category}</span>
+                        <span class="text-gray-400 text-xs"><i class="far fa-calendar mr-1"></i>${new Date(item.date).toLocaleDateString('fr-FR')}</span>
+                        <span class="text-gray-400 text-xs"><i class="far fa-newspaper mr-1"></i>${item.source}</span>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2">${item.title}</h4>
+                    <p class="text-gray-400 text-sm">${item.summary}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderRegulatory() {
+            const container = document.getElementById('regulatory-container');
+            container.innerHTML = regulatoryData.map(item => `
+                <div class="border-b border-white/10 last:border-0 pb-3 last:pb-0">
+                    <a href="${item.link}" class="block hover:text-yellow-400 transition">
+                        <h5 class="font-medium">${item.title}</h5>
+                        <p class="text-gray-400 text-sm">${item.description}</p>
+                    </a>
+                </div>
+            `).join('');
+        }
+
+        renderNews();
+        renderRegulatory();
+    </script>
+<script src="js/micro-interactions.js"></script><script src="js/animations.js"></script><script src="js/particles.js"></script>
+<script src="js/page-transitions.js"></script>
+</body>
+</html>
+
+
+
+
+
+

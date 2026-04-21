@@ -1,0 +1,411 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XERUS DRC - Connexion Wallet</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Web3 Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.10.0/dist/web3.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@walletconnect/web3-provider@1.8.0/dist/umd/index.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/web3modal@1.9.12/dist/index.min.js"></script>
+    
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        body { background: radial-gradient(circle at 20% 30%, #0a2f0a, #0a0a1a); min-height: 100vh; font-family: 'Inter', sans-serif; }
+        .glass-panel { background: rgba(10, 47, 10, 0.3); backdrop-filter: blur(20px); border: 1px solid rgba(255, 215, 0, 0.2); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
+        .wallet-card { background: rgba(10, 10, 26, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255, 215, 0, 0.15); transition: all 0.3s; cursor: pointer; }
+        .wallet-card:hover { border-color: #ffd700; transform: translateY(-4px); box-shadow: 0 15px 40px rgba(0,0,0,0.3); background: rgba(255, 215, 0, 0.05); }
+        .wallet-card.selected { border: 2px solid #ffd700; background: rgba(255, 215, 0, 0.1); }
+        .flag-stripe { height: 3px; background: linear-gradient(90deg, #0072ce 33%, #ffd700 33%, #ffd700 66%, #ce1126 66%); }
+        .network-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; background: rgba(255,255,255,0.05); border-radius: 50px; font-size: 12px; }
+        .qr-container { background: white; padding: 15px; border-radius: 16px; display: inline-block; }
+    </style>
+<link rel="stylesheet" href="css/animations.css"></head>
+<body class="flex items-center justify-center p-6">
+<script src="js/navbar.js"></script>
+    <div class="glass-panel w-full max-w-2xl p-8 rounded-3xl">
+        <div class="flag-stripe rounded-full mb-6"></div>
+        
+        <div class="text-center mb-6">
+            <a href="index.html" class="inline-block">
+                <div class="logo-icon mx-auto" style="width: 60px; height: 60px;">
+                    <i class="fas fa-wallet text-2xl"></i>
+                </div>
+            </a>
+            <h1 class="text-2xl font-bold text-white mt-4">Connecter votre Wallet</h1>
+            <p class="text-gray-400 text-sm mt-1">Choisissez votre méthode de connexion</p>
+        </div>
+        
+        <!-- Informations réseau local -->
+        <div class="glass rounded-xl p-4 mb-6 text-center" id="network-info">
+            <div class="flex items-center justify-center gap-4 flex-wrap">
+                <span class="network-badge"><i class="fas fa-wifi text-green-400"></i> Réseau local disponible</span>
+                <span class="network-badge"><i class="fas fa-desktop text-blue-400"></i> <span id="local-ip">Chargement...</span></span>
+                <button onclick="copyLocalUrl()" class="network-badge hover:bg-white/10"><i class="fas fa-copy"></i> Copier URL</button>
+            </div>
+        </div>
+        
+        <!-- Wallet Selection -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+            <!-- MetaMask -->
+            <div class="wallet-card rounded-xl p-4 text-center" onclick="selectWallet('metamask')" id="wallet-metamask">
+                <i class="fab fa-ethereum text-3xl text-orange-400 mb-2"></i>
+                <h4 class="font-bold text-sm">MetaMask</h4>
+                <p class="text-gray-400 text-xs">Extension navigateur</p>
+            </div>
+            
+            <!-- WalletConnect -->
+            <div class="wallet-card rounded-xl p-4 text-center" onclick="selectWallet('walletconnect')" id="wallet-walletconnect">
+                <i class="fas fa-qrcode text-3xl text-blue-400 mb-2"></i>
+                <h4 class="font-bold text-sm">WalletConnect</h4>
+                <p class="text-gray-400 text-xs">Application mobile</p>
+            </div>
+            
+            <!-- Coinbase Wallet -->
+            <div class="wallet-card rounded-xl p-4 text-center" onclick="selectWallet('coinbase')" id="wallet-coinbase">
+                <i class="fas fa-circle text-3xl text-blue-500 mb-2"></i>
+                <h4 class="font-bold text-sm">Coinbase Wallet</h4>
+                <p class="text-gray-400 text-xs">Mobile & Extension</p>
+            </div>
+            
+            <!-- Trust Wallet -->
+            <div class="wallet-card rounded-xl p-4 text-center" onclick="selectWallet('trust')" id="wallet-trust">
+                <i class="fas fa-shield-alt text-3xl text-green-400 mb-2"></i>
+                <h4 class="font-bold text-sm">Trust Wallet</h4>
+                <p class="text-gray-400 text-xs">Application mobile</p>
+            </div>
+        </div>
+        
+        <!-- QR Code Section (WalletConnect) -->
+        <div id="qr-section" class="hidden mb-6 text-center">
+            <div class="glass rounded-xl p-6">
+                <h4 class="font-bold mb-3"><i class="fas fa-qrcode mr-2"></i>Scannez avec votre application mobile</h4>
+                <div id="qrcode" class="qr-container mx-auto"></div>
+                <p class="text-gray-400 text-xs mt-3">Ouvrez votre application WalletConnect et scannez ce code</p>
+            </div>
+        </div>
+        
+        <!-- Manual Address Input -->
+        <div class="mb-6">
+            <label class="block text-gray-300 text-sm mb-2">Ou entrez votre adresse manuellement</label>
+            <div class="relative">
+                <input type="text" id="manual-address" class="w-full glass rounded-xl py-3 pl-4 pr-4 text-white placeholder-gray-500" placeholder="0x...">
+            </div>
+        </div>
+        
+        <!-- Network Selection -->
+        <div class="mb-6">
+            <label class="block text-gray-300 text-sm mb-2">Réseau Blockchain</label>
+            <select id="network-select" class="w-full glass rounded-xl py-3 px-4 text-white">
+                <option value="polygon">Polygon (Recommandé - Frais réduits)</option>
+                <option value="ethereum">Ethereum Mainnet</option>
+                <option value="sepolia">Sepolia Testnet</option>
+                <option value="mumbai">Mumbai Testnet</option>
+                <option value="bsc">BNB Smart Chain</option>
+                <option value="arbitrum">Arbitrum</option>
+                <option value="optimism">Optimism</option>
+            </select>
+            <p class="text-gray-500 text-xs mt-1">
+                <i class="fas fa-info-circle mr-1"></i>
+                XERUS DRC utilise principalement Polygon pour des frais réduits
+            </p>
+        </div>
+        
+        <!-- Connected Info -->
+        <div id="connected-info" class="hidden glass rounded-xl p-4 mb-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-gray-400 text-xs">Wallet connecté</p>
+                    <p class="font-mono text-sm" id="connected-address">0x...</p>
+                </div>
+                <div class="text-right">
+                    <p class="text-gray-400 text-xs">Réseau</p>
+                    <p class="text-sm" id="connected-network">Polygon</p>
+                </div>
+            </div>
+            <div class="mt-3 flex justify-between">
+                <div>
+                    <p class="text-gray-400 text-xs">Solde XCT</p>
+                    <p class="font-bold text-yellow-400" id="connected-balance">0 XCT</p>
+                </div>
+                <div>
+                    <p class="text-gray-400 text-xs">Solde MATIC/ETH</p>
+                    <p class="font-bold text-blue-400" id="connected-native">0</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Action Buttons -->
+        <div class="flex gap-3">
+            <button onclick="connectWallet()" class="flex-1 bg-accent text-dark py-3 rounded-xl font-bold hover:bg-yellow-400 transition">
+                <i class="fas fa-link mr-2"></i><span id="connect-btn-text">Connecter Wallet</span>
+            </button>
+            <button onclick="disconnectWallet()" class="glass px-6 py-3 rounded-xl font-medium hover:bg-white/10 transition">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </div>
+        
+        <!-- Réseau local URLs -->
+        <div class="mt-6 pt-6 border-t border-white/10">
+            <p class="text-center text-gray-400 text-xs mb-2">
+                <i class="fas fa-network-wired mr-1"></i>
+                Accès réseau local disponible
+            </p>
+            <div class="flex justify-center gap-4">
+                <code class="glass px-3 py-1 rounded text-xs" id="local-url-1">http://localhost:5001</code>
+                <code class="glass px-3 py-1 rounded text-xs" id="local-url-2">Chargement...</code>
+            </div>
+            <p class="text-center text-gray-500 text-xs mt-2">
+                Les autres appareils sur le même réseau WiFi peuvent accéder à la plateforme
+            </p>
+        </div>
+        
+        <p class="text-center text-gray-400 text-sm mt-6">
+            Nouveau ? <a href="register.html" class="text-accent hover:text-yellow-300">Créer un compte</a> • 
+            <a href="login.html" class="text-accent hover:text-yellow-300">Connexion Email</a>
+        </p>
+    </div>
+
+    <!-- QRCode Library -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+    
+    
+    <script>
+        let web3 = null;
+        let account = null;
+        let selectedWallet = null;
+        let walletConnectProvider = null;
+        
+        // Détecter l'IP locale
+        async function getLocalIP() {
+            try {
+                const pc = new RTCPeerConnection({ iceServers: [] });
+                pc.createDataChannel('');
+                const offer = await pc.createOffer();
+                await pc.setLocalDescription(offer);
+                
+                const ipRegex = /([0-9]{1,3}\.){3}[0-9]{1,3}/;
+                const ip = ipRegex.exec(pc.localDescription.sdp)[0];
+                
+                document.getElementById('local-ip').textContent = ip;
+                document.getElementById('local-url-2').textContent = `http://${ip}:5001`;
+                return ip;
+            } catch (e) {
+                const ip = window.location.hostname;
+                document.getElementById('local-ip').textContent = ip;
+                document.getElementById('local-url-2').textContent = `http://${ip}:5001`;
+                return ip;
+            }
+        }
+        
+        function copyLocalUrl() {
+            const url = document.getElementById('local-url-2').textContent;
+            navigator.clipboard.writeText(url);
+            alert('✅ URL copiée : ' + url);
+        }
+        
+        // Sélection du wallet
+        function selectWallet(type) {
+            selectedWallet = type;
+            
+            document.querySelectorAll('.wallet-card').forEach(card => card.classList.remove('selected'));
+            document.getElementById(`wallet-${type}`).classList.add('selected');
+            
+            document.getElementById('qr-section').classList.add('hidden');
+            
+            if (type === 'walletconnect') {
+                document.getElementById('connect-btn-text').textContent = 'Connecter avec WalletConnect';
+            } else if (type === 'metamask') {
+                document.getElementById('connect-btn-text').textContent = 'Connecter MetaMask';
+            } else if (type === 'coinbase') {
+                document.getElementById('connect-btn-text').textContent = 'Connecter Coinbase Wallet';
+            } else {
+                document.getElementById('connect-btn-text').textContent = 'Connecter Wallet';
+            }
+        }
+        
+        // Connexion wallet
+        async function connectWallet() {
+            const network = document.getElementById('network-select').value;
+            
+            if (selectedWallet === 'metamask') {
+                await connectMetaMask(network);
+            } else if (selectedWallet === 'walletconnect') {
+                await connectWalletConnect(network);
+            } else if (selectedWallet === 'coinbase') {
+                await connectCoinbase(network);
+            } else {
+                const manualAddress = document.getElementById('manual-address').value;
+                if (manualAddress && manualAddress.startsWith('0x')) {
+                    account = manualAddress;
+                    updateConnectedInfo();
+                    alert('✅ Adresse enregistrée (mode lecture seule)');
+                } else {
+                    alert('⚠️ Veuillez sélectionner un wallet ou entrer une adresse valide');
+                }
+            }
+        }
+        
+        // MetaMask
+        async function connectMetaMask(network) {
+            if (typeof window.ethereum !== 'undefined') {
+                try {
+                    web3 = new Web3(window.ethereum);
+                    const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+                    account = accounts[0];
+                    
+                    await switchNetwork(network);
+                    updateConnectedInfo();
+                    
+                    alert(`✅ MetaMask connecté !\n${account}`);
+                } catch (error) {
+                    alert('❌ Erreur MetaMask: ' + error.message);
+                }
+            } else {
+                alert('📱 MetaMask non détecté. Installez l\'extension ou utilisez WalletConnect.');
+            }
+        }
+        
+        // WalletConnect
+        async function connectWalletConnect(network) {
+            try {
+                const provider = new WalletConnectProvider.default({
+                    infuraId: '9aa3d95b3bc440fa88ea12eaa4456161',
+                    rpc: {
+                        137: 'https://polygon-rpc.com',
+                        1: 'https://mainnet.infura.io/v3/9aa3d95b3bc440fa88ea12eaa4456161',
+                        11155111: 'https://sepolia.infura.io/v3/9aa3d95b3bc440fa88ea12eaa4456161'
+                    }
+                });
+                
+                await provider.enable();
+                web3 = new Web3(provider);
+                const accounts = await web3.eth.getAccounts();
+                account = accounts[0];
+                
+                // Générer QR code
+                document.getElementById('qr-section').classList.remove('hidden');
+                const qrContainer = document.getElementById('qrcode');
+                qrContainer.innerHTML = '';
+                
+                const uri = provider.connector.uri;
+                QRCode.toCanvas(qrContainer, uri, { width: 200 });
+                
+                updateConnectedInfo();
+                alert('✅ WalletConnect activé ! Scannez le QR code avec votre application mobile.');
+                
+                walletConnectProvider = provider;
+            } catch (error) {
+                alert('❌ Erreur WalletConnect: ' + error.message);
+            }
+        }
+        
+        // Coinbase Wallet
+        async function connectCoinbase(network) {
+            if (typeof window.ethereum !== 'undefined' && window.ethereum.isCoinbaseWallet) {
+                await connectMetaMask(network);
+            } else {
+                alert('📱 Coinbase Wallet non détecté. Utilisez l\'application mobile avec WalletConnect.');
+            }
+        }
+        
+        // Changer de réseau
+        async function switchNetwork(network) {
+            const chainIds = {
+                polygon: '0x89',
+                ethereum: '0x1',
+                sepolia: '0xaa36a7',
+                mumbai: '0x13881',
+                bsc: '0x38',
+                arbitrum: '0xa4b1',
+                optimism: '0xa'
+            };
+            
+            try {
+                await window.ethereum.request({
+                    method: 'wallet_switchEthereumChain',
+                    params: [{ chainId: chainIds[network] }]
+                });
+            } catch (error) {
+                if (error.code === 4902) {
+                    alert('⚠️ Ce réseau n\'est pas configuré dans votre wallet.');
+                }
+            }
+        }
+        
+        // Mettre à jour l'affichage
+        function updateConnectedInfo() {
+            document.getElementById('connected-info').classList.remove('hidden');
+            document.getElementById('connected-address').textContent = account.substring(0, 10) + '...' + account.substring(38);
+            document.getElementById('connected-network').textContent = document.getElementById('network-select').options[document.getElementById('network-select').selectedIndex].text;
+            
+            // Simulation des soldes
+            document.getElementById('connected-balance').textContent = '1,250 XCT';
+            document.getElementById('connected-native').textContent = '2.5 MATIC';
+            
+            // Stocker dans localStorage
+            localStorage.setItem('xerus_wallet', account);
+            localStorage.setItem('xerus_network', document.getElementById('network-select').value);
+        }
+        
+        // Déconnexion
+        function disconnectWallet() {
+            if (walletConnectProvider) {
+                walletConnectProvider.disconnect();
+            }
+            web3 = null;
+            account = null;
+            selectedWallet = null;
+            
+            document.querySelectorAll('.wallet-card').forEach(card => card.classList.remove('selected'));
+            document.getElementById('connected-info').classList.add('hidden');
+            document.getElementById('qr-section').classList.add('hidden');
+            document.getElementById('connect-btn-text').textContent = 'Connecter Wallet';
+            
+            localStorage.removeItem('xerus_wallet');
+            alert('👋 Wallet déconnecté');
+        }
+        
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', () => {
+            getLocalIP();
+            
+            // Vérifier si déjà connecté
+            const savedWallet = localStorage.getItem('xerus_wallet');
+            if (savedWallet) {
+                account = savedWallet;
+                updateConnectedInfo();
+                document.getElementById('connect-btn-text').textContent = 'Wallet connecté';
+            }
+        });
+        
+        // Exposer les fonctions
+        window.selectWallet = selectWallet;
+        window.connectWallet = connectWallet;
+        window.disconnectWallet = disconnectWallet;
+        window.copyLocalUrl = copyLocalUrl;
+    </script>
+<script src="js/chatbot-widget.js"></script><script src="js/micro-interactions.js"></script><script src="js/animations.js"></script><script src="js/particles.js"></script>
+<script src="js/page-transitions.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

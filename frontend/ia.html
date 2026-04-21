@@ -1,0 +1,212 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XERUS DRC - IA & Prévention</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js (version stable) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body { background: #0a0a1a; }
+        /* Conteneur de graphique avec hauteur fixe pour éviter les conflits Tailwind */
+        .chart-wrapper { position: relative; height: 200px; width: 100%; }
+        .map-iframe { width: 100%; height: 400px; border-radius: 16px; border: 2px solid #ffd70040; }
+        .upload-zone card-hover { border: 2px dashed rgba(255,215,0,0.3); border-radius: 16px; padding: 20px; text-align: center; cursor: pointer; transition: all 0.3s; }
+        .upload-zone card-hover:hover { border-color: #ffd700; background: rgba(255,215,0,0.05); }
+        /* Désactiver les interférences Tailwind sur les canvas */
+        canvas { display: block; max-width: 100%; }
+    </style>
+</head>
+<body class="text-white font-sans">
+    <nav class="fixed w-full z-40 glass border-b border-white/10">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="logo-icon"><i class="fas fa-leaf"></i></div>
+                <h1 class="text-xl font-bold">XERUS<span class="text-yellow-400"> DRC</span></h1>
+            </a>
+            <div class="hidden md:flex gap-6">
+                <a href="index.html" class="text-gray-300 hover:text-yellow-400">Accueil</a>
+                <a href="ia.html" class="text-yellow-400 border-b-2 border-yellow-400 pb-1">IA</a>
+            </div>
+            <a href="login.html" class="btn-outline text-yellow-400 px-4 py-2 rounded-full text-sm">Connexion</a>
+        </div>
+    </nav>
+
+    <div class="pt-24 px-6 pb-12">
+        <div class="container mx-auto max-w-7xl">
+            <div class="text-center mb-8">
+                <h1 class="text-4xl md:text-5xl font-bold mb-3"><span class="gradient-text">Intelligence Artificielle</span> Forestière</h1>
+                <p class="text-gray-400 text-lg">Surveillance satellite • Prédictions IA • Prévention des risques</p>
+            </div>
+
+            <!-- Indicateurs -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                <div class="glass-card shiny-card card-3d card-hover rounded-xl p-5 text-center">
+                    <i class="fas fa-satellite text-3xl text-yellow-400 mb-2"></i>
+                    <div class="text-3xl font-bold text-yellow-400">15.2K</div>
+                    <p class="text-gray-400 text-sm">Images analysées</p>
+                </div>
+                <div class="glass-card shiny-card card-3d card-hover rounded-xl p-5 text-center">
+                    <i class="fas fa-tree text-3xl text-green-400 mb-2"></i>
+                    <div class="text-3xl font-bold text-green-400">85.3%</div>
+                    <p class="text-gray-400 text-sm">Couverture forestière</p>
+                </div>
+                <div class="glass-card shiny-card card-3d card-hover rounded-xl p-5 text-center">
+                    <i class="fas fa-exclamation-triangle text-3xl text-orange-400 mb-2"></i>
+                    <div class="text-3xl font-bold text-orange-400">8</div>
+                    <p class="text-gray-400 text-sm">Alertes actives</p>
+                </div>
+                <div class="glass-card shiny-card card-3d card-hover rounded-xl p-5 text-center">
+                    <i class="fas fa-chart-line text-3xl text-blue-400 mb-2"></i>
+                    <div class="text-3xl font-bold text-blue-400">-0.3%</div>
+                    <p class="text-gray-400 text-sm">Tendance mensuelle</p>
+                </div>
+            </div>
+
+            <!-- Graphiques -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                <div class="glass-card shiny-card card-3d card-hover rounded-2xl p-5">
+                    <h3 class="text-xl font-bold mb-3"><i class="fas fa-chart-line text-yellow-400 mr-2"></i>Évolution NDVI</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="ndviChart"></canvas>
+                    </div>
+                </div>
+                <div class="glass-card shiny-card card-3d card-hover rounded-2xl p-5">
+                    <h3 class="text-xl font-bold mb-3"><i class="fas fa-chart-bar text-yellow-400 mr-2"></i>Prédiction LSTM</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="predictionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carte (iframe) et Analyse -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 glass-card shiny-card card-3d card-hover rounded-2xl p-5">
+                    <h3 class="text-xl font-bold mb-3"><i class="fas fa-map-marked-alt text-yellow-400 mr-2"></i>Carte de prévention</h3>
+                    <iframe class="map-iframe" src="https://www.openstreetmap.org/export/embed.html?bbox=12.0,-13.0,31.0,5.0&layer=mapnik&marker=-2.13,18.36&marker=0.03,18.33&marker=-0.17,29.50" allowfullscreen></iframe>
+                    <div class="flex gap-4 mt-3 text-sm">
+                        <span><span class="w-3 h-3 bg-red-500 rounded-full inline-block mr-1"></span>Risque élevé</span>
+                        <span><span class="w-3 h-3 bg-orange-500 rounded-full inline-block mr-1"></span>Modéré</span>
+                        <span><span class="w-3 h-3 bg-yellow-500 rounded-full inline-block mr-1"></span>Faible</span>
+                    </div>
+                </div>
+                <div class="glass-card shiny-card card-3d card-hover rounded-2xl p-5">
+                    <h3 class="text-xl font-bold mb-3"><i class="fas fa-cloud-upload-alt text-yellow-400 mr-2"></i>Analyse d'image</h3>
+                    <div class="upload-zone card-hover" id="upload-zone card-hover">
+                        <input type="file" id="image-input" accept="image/*" style="display:none;">
+                        <i class="fas fa-image text-3xl text-yellow-400 mb-2"></i>
+                        <p class="text-sm">Cliquez pour analyser</p>
+                    </div>
+                    <div id="analysis-result" class="mt-4" style="display:none;">
+                        <div class="grid grid-cols-2 gap-3 text-sm">
+                            <div><span class="text-gray-400">Classification</span><br><span id="classification" class="font-bold"></span></div>
+                            <div><span class="text-gray-400">Confiance</span><br><span id="confidence" class="font-bold"></span></div>
+                        </div>
+                        <p class="text-xs text-gray-400 mt-3" id="analysis-summary"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // Graphiques - exécution après chargement complet du DOM
+            function initCharts() {
+                var ndviCtx = document.getElementById('ndviChart')?.getContext('2d');
+                var predCtx = document.getElementById('predictionChart')?.getContext('2d');
+                if (!ndviCtx || !predCtx) return;
+
+                // NDVI
+                new Chart(ndviCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Jan','Fév','Mar','Avr','Mai','Juin','Juil','Août','Sep','Oct','Nov','Déc'],
+                        datasets: [{
+                            data: [0.72,0.74,0.76,0.78,0.77,0.75,0.73,0.71,0.74,0.76,0.78,0.80],
+                            borderColor: '#22c55e',
+                            backgroundColor: 'rgba(34,197,94,0.1)',
+                            tension: 0.3,
+                            fill: true
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } }
+                    }
+                });
+
+                // Prédiction
+                new Chart(predCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['2024','2025','2026','2027','2028','2029','2030'],
+                        datasets: [{
+                            data: [85.5,85.0,84.3,83.8,83.0,82.5,82.0],
+                            borderColor: '#eab308',
+                            backgroundColor: 'rgba(234,179,8,0.1)',
+                            tension: 0.3,
+                            fill: true
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } }
+                    }
+                });
+            }
+
+            // Upload d'image
+            function initUpload() {
+                var uploadZone = document.getElementById('upload-zone card-hover');
+                var fileInput = document.getElementById('image-input');
+                var resultDiv = document.getElementById('analysis-result');
+                var classSpan = document.getElementById('classification');
+                var confSpan = document.getElementById('confidence');
+                var summarySpan = document.getElementById('analysis-summary');
+                if (!uploadZone || !fileInput) return;
+
+                uploadZone.addEventListener('click', function() { fileInput.click(); });
+                fileInput.addEventListener('change', function(e) {
+                    if (e.target.files[0]) {
+                        uploadZone.innerHTML = '<i class="fas fa-spinner fa-spin text-2xl text-yellow-400 mb-2"></i><p>Analyse...</p>';
+                        setTimeout(function() {
+                            var classifications = ['Forêt dense', 'Zone dégradée', 'Zone stable'];
+                            var rand = classifications[Math.floor(Math.random() * classifications.length)];
+                            classSpan.textContent = rand;
+                            confSpan.textContent = Math.floor(75 + Math.random() * 20) + '%';
+                            summarySpan.textContent = rand === 'Forêt dense' ? 'Aucun signe de déforestation.' : 'Activité suspecte détectée.';
+                            uploadZone.innerHTML = '<i class="fas fa-image text-3xl text-yellow-400 mb-2"></i><p class="text-sm">Cliquez pour analyser</p>';
+                            resultDiv.style.display = 'block';
+                        }, 1500);
+                    }
+                });
+            }
+
+            // Attendre que tout soit prêt
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', function() {
+                    initCharts();
+                    initUpload();
+                });
+            } else {
+                initCharts();
+                initUpload();
+            }
+        })();
+    </script>
+<script src="js/animations.js"></script><script src="js/particles.js"></script>
+<script src="js/page-transitions.js"></script>
+</body>
+</html>
+
+
+
+
+

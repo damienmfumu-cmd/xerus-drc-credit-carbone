@@ -1,0 +1,311 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XERUS DRC - Inscription</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { background: radial-gradient(circle at 20% 30%, #0a2f0a, #0a0a1a); min-height: 100vh; font-family: 'Inter', sans-serif; }
+        .glass-panel { background: rgba(10, 47, 10, 0.3); backdrop-filter: blur(20px); border: 1px solid rgba(255, 215, 0, 0.2); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
+        .input-field { background: rgba(0,0,0,0.3); border: 1px solid rgba(255,215,0,0.2); transition: all 0.3s; }
+        .input-field:focus { border-color: #ffd700; box-shadow: 0 0 0 3px rgba(255,215,0,0.1); outline: none; }
+        .flag-stripe { height: 3px; background: linear-gradient(90deg, #0072ce 33%, #ffd700 33%, #ffd700 66%, #ce1126 66%); }
+        .step-indicator { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 30px; }
+        .step { width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.2); color: #9ca3af; font-weight: 600; }
+        .step.active { background: #ffd700; border-color: #ffd700; color: #0a0a1a; }
+        .step.completed { background: #22c55e; border-color: #22c55e; color: white; }
+        .step-line { width: 50px; height: 2px; background: rgba(255,255,255,0.2); }
+        .step-line.completed { background: #22c55e; }
+    </style>
+<script src="https://cdn.jsdelivr.net/npm/web3@1.10.0/dist/web3.min.js"></script><link rel="stylesheet" href="css/animations.css"></head>
+<body class="flex items-center justify-center p-6">
+<script src="js/navbar.js"></script>
+    <div class="glass-panel w-full max-w-2xl p-8 rounded-3xl">
+        <div class="flag-stripe rounded-full mb-6"></div>
+        
+        <div class="text-center mb-6">
+            <a href="index.html" class="inline-block">
+                <div class="w-16 h-16 bg-gradient-to-br from-yellow-400 to-green-800 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                    <i class="fas fa-leaf text-2xl text-white"></i>
+                </div>
+            </a>
+            <h1 class="text-2xl font-bold text-white">Créer un compte</h1>
+            <p class="text-gray-400 text-sm mt-1">Rejoignez le Registre National Carbone RDC</p>
+        </div>
+        
+        <!-- Indicateur d'étapes -->
+        <div class="step-indicator">
+            <div class="step active" id="step1-indicator">1</div>
+            <div class="step-line" id="line1"></div>
+            <div class="step" id="step2-indicator">2</div>
+            <div class="step-line" id="line2"></div>
+            <div class="step" id="step3-indicator">3</div>
+        </div>
+        
+        <!-- Sélecteurs de langue -->
+        <div class="flex justify-end gap-2 mb-4">
+            <select onchange="changeLanguage(this.value)" class="language-selector glass text-white text-xs px-2 py-1 rounded-lg">
+                <option value="fr">🇫🇷 Français</option>
+                <option value="en">🇬🇧 English</option>
+                <option value="ln">🇨🇩 Lingala</option>
+                <option value="sw">🇹🇿 Swahili</option>
+            </select>
+        </div>
+        
+        <form id="registerForm">
+            <!-- Étape 1 : Informations personnelles -->
+            <div id="step1">
+                <h3 class="text-lg font-semibold mb-4 flex items-center">
+                    <i class="fas fa-user-circle text-accent mr-2"></i>Informations personnelles
+                </h3>
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label class="block text-gray-300 text-sm mb-1">Nom complet *</label>
+                        <input type="text" id="full_name" class="input-field w-full rounded-xl py-3 px-4 text-white" placeholder="Votre nom" required>
+                    </div>
+                    <div>
+                        <label class="block text-gray-300 text-sm mb-1">Email *</label>
+                        <input type="email" id="email" class="input-field w-full rounded-xl py-3 px-4 text-white" placeholder="email@exemple.com" required>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label class="block text-gray-300 text-sm mb-1">Téléphone</label>
+                        <input type="tel" id="phone" class="input-field w-full rounded-xl py-3 px-4 text-white" placeholder="+243 ...">
+                    </div>
+                    <div>
+                        <label class="block text-gray-300 text-sm mb-1">Pays</label>
+                        <select id="country" class="input-field w-full rounded-xl py-3 px-4 text-white">
+                            <option value="CD">République Démocratique du Congo</option>
+                            <option value="CG">Congo-Brazzaville</option>
+                            <option value="AO">Angola</option>
+                            <option value="FR">France</option>
+                            <option value="BE">Belgique</option>
+                            <option value="US">États-Unis</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-300 text-sm mb-1">Type de compte *</label>
+                    <div class="flex gap-4">
+                        <label class="flex items-center text-gray-300">
+                            <input type="radio" name="account_type" value="individual" checked class="mr-2 text-accent"> Particulier
+                        </label>
+                        <label class="flex items-center text-gray-300">
+                            <input type="radio" name="account_type" value="organization" class="mr-2 text-accent"> Organisation
+                        </label>
+                        <label class="flex items-center text-gray-300">
+                            <input type="radio" name="account_type" value="community" class="mr-2 text-accent"> Communauté
+                        </label>
+                    </div>
+                </div>
+                <button type="button" onclick="nextStep(2)" class="w-full bg-accent text-dark py-3 rounded-xl font-bold hover:bg-yellow-400 transition">
+                    Continuer <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+            
+            <!-- Étape 2 : Wallet et sécurité -->
+            <div id="step2" class="hidden">
+                <h3 class="text-lg font-semibold mb-4 flex items-center">
+                    <i class="fas fa-shield-alt text-accent mr-2"></i>Sécurité et Wallet
+                </h3>
+                <div class="mb-4">
+                    <label class="block text-gray-300 text-sm mb-1">Adresse Wallet (optionnel)</label>
+                    <div class="relative">
+                        <input type="text" id="wallet_address" class="input-field w-full rounded-xl py-3 pl-4 pr-24 text-white" placeholder="0x...">
+                        <button type="button" onclick="connectMetaMask()" class="absolute right-2 top-1/2 -translate-y-1/2 bg-accent/20 text-accent px-3 py-1.5 rounded-lg text-xs hover:bg-accent/30">
+                            <i class="fab fa-ethereum mr-1"></i>Connecter
+                        </button>
+                    </div>
+                    <p class="text-gray-500 text-xs mt-1">Recommandé pour recevoir des XCT</p>
+                </div>
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label class="block text-gray-300 text-sm mb-1">Mot de passe *</label>
+                        <div class="relative">
+                            <input type="password" id="password" class="input-field w-full rounded-xl py-3 px-4 text-white" required minlength="8">
+                            <button type="button" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400" onclick="togglePassword('password')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-gray-300 text-sm mb-1">Confirmer *</label>
+                        <input type="password" id="confirm_password" class="input-field w-full rounded-xl py-3 px-4 text-white" required>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-300 text-sm mb-1">Force du mot de passe</label>
+                    <div class="h-2 bg-white/10 rounded-full overflow-hidden">
+                        <div id="password-strength" class="h-full bg-red-500 rounded-full" style="width: 0%"></div>
+                    </div>
+                    <p id="password-feedback" class="text-xs text-gray-500 mt-1"></p>
+                </div>
+                <div class="flex gap-3">
+                    <button type="button" onclick="prevStep(1)" class="flex-1 glass text-white py-3 rounded-xl font-medium hover:bg-white/10 transition">
+                        <i class="fas fa-arrow-left mr-2"></i>Retour
+                    </button>
+                    <button type="button" onclick="nextStep(3)" class="flex-1 bg-accent text-dark py-3 rounded-xl font-bold hover:bg-yellow-400 transition">
+                        Continuer <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Étape 3 : Vérification KYC -->
+            <div id="step3" class="hidden">
+                <h3 class="text-lg font-semibold mb-4 flex items-center">
+                    <i class="fas fa-id-card text-accent mr-2"></i>Vérification d'identité (KYC)
+                </h3>
+                <div class="mb-4 p-4 glass rounded-xl">
+                    <p class="text-sm text-gray-300 mb-2">
+                        <i class="fas fa-info-circle text-accent mr-2"></i>
+                        La vérification KYC est obligatoire pour les transactions > 100 XCT.
+                    </p>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-300 text-sm mb-1">Type de document</label>
+                    <select id="doc_type" class="input-field w-full rounded-xl py-3 px-4 text-white">
+                        <option value="passport">Passeport</option>
+                        <option value="id_card">Carte d'identité nationale</option>
+                        <option value="driving">Permis de conduire</option>
+                    </select>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-300 text-sm mb-1">Numéro du document</label>
+                    <input type="text" id="doc_number" class="input-field w-full rounded-xl py-3 px-4 text-white" placeholder="Numéro">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-300 text-sm mb-2">Photo du document</label>
+                    <div class="upload-zone glass rounded-xl p-6 text-center cursor-pointer border-2 border-dashed border-white/20 hover:border-accent transition" onclick="document.getElementById('doc_upload').click()">
+                        <input type="file" id="doc_upload" accept="image/*" class="hidden">
+                        <i class="fas fa-cloud-upload-alt text-3xl text-accent mb-2"></i>
+                        <p class="text-sm">Cliquez pour télécharger</p>
+                    </div>
+                </div>
+                <div class="mb-6">
+                    <label class="flex items-center text-gray-300 text-sm">
+                        <input type="checkbox" id="terms" class="mr-2 text-accent rounded" required>
+                        J'accepte les <a href="#" class="text-accent hover:underline">conditions d'utilisation</a> et la <a href="#" class="text-accent hover:underline">politique de confidentialité</a>
+                    </label>
+                </div>
+                <div class="flex gap-3">
+                    <button type="button" onclick="prevStep(2)" class="flex-1 glass text-white py-3 rounded-xl font-medium hover:bg-white/10 transition">
+                        <i class="fas fa-arrow-left mr-2"></i>Retour
+                    </button>
+                    <button type="submit" class="flex-1 bg-accent text-dark py-3 rounded-xl font-bold hover:bg-yellow-400 transition">
+                        <i class="fas fa-check mr-2"></i>S'inscrire
+                    </button>
+                </div>
+            </div>
+        </form>
+        
+        <p class="text-center text-gray-400 text-sm mt-6">
+            Déjà un compte ? <a href="login.html" class="text-accent hover:text-yellow-300">Se connecter</a>
+        </p>
+    </div>
+
+    <script src="js/i18n.js"></script>
+    <script>
+        let currentStep = 1;
+        
+        function nextStep(step) {
+            document.getElementById(`step${currentStep}`).classList.add('hidden');
+            document.getElementById(`step${step}`).classList.remove('hidden');
+            
+            // Mise à jour des indicateurs
+            document.getElementById(`step${currentStep}-indicator`).classList.remove('active');
+            document.getElementById(`step${currentStep}-indicator`).classList.add('completed');
+            document.getElementById(`step${currentStep}-indicator`).innerHTML = '<i class="fas fa-check"></i>';
+            document.getElementById(`line${currentStep}`).classList.add('completed');
+            
+            document.getElementById(`step${step}-indicator`).classList.add('active');
+            
+            currentStep = step;
+        }
+        
+        function prevStep(step) {
+            document.getElementById(`step${currentStep}`).classList.add('hidden');
+            document.getElementById(`step${step}`).classList.remove('hidden');
+            
+            document.getElementById(`step${currentStep}-indicator`).classList.remove('active');
+            document.getElementById(`step${step}-indicator`).classList.add('active');
+            document.getElementById(`step${step}-indicator`).classList.remove('completed');
+            document.getElementById(`step${step}-indicator`).innerHTML = step;
+            document.getElementById(`line${step}`).classList.remove('completed');
+            
+            currentStep = step;
+        }
+        
+        function togglePassword(id) {
+            const input = document.getElementById(id);
+            input.type = input.type === 'password' ? 'text' : 'password';
+        }
+        
+        async function connectMetaMask() {
+            if (window.ethereum) {
+                try {
+                    const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+                    document.getElementById('wallet_address').value = accounts[0];
+                } catch (e) {
+                    alert('Connexion annulée');
+                }
+            } else {
+                alert('MetaMask non détecté');
+            }
+        }
+        
+        document.getElementById('password')?.addEventListener('input', (e) => {
+            const pwd = e.target.value;
+            let strength = 0;
+            if (pwd.length >= 8) strength += 25;
+            if (/[A-Z]/.test(pwd)) strength += 25;
+            if (/[0-9]/.test(pwd)) strength += 25;
+            if (/[^A-Za-z0-9]/.test(pwd)) strength += 25;
+            
+            const bar = document.getElementById('password-strength');
+            bar.style.width = strength + '%';
+            bar.className = 'h-full rounded-full ' + (strength < 50 ? 'bg-red-500' : (strength < 75 ? 'bg-yellow-500' : 'bg-green-500'));
+        });
+        
+        document.getElementById('registerForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const pwd = document.getElementById('password').value;
+            const confirm = document.getElementById('confirm_password').value;
+            
+            if (pwd !== confirm) {
+                alert('Les mots de passe ne correspondent pas');
+                return;
+            }
+            
+            alert('✅ Inscription réussie ! Redirection vers la connexion...');
+            setTimeout(() => window.location.href = 'login.html', 1500);
+        });
+        
+        window.nextStep = nextStep;
+        window.prevStep = prevStep;
+        window.togglePassword = togglePassword;
+        window.connectMetaMask = connectMetaMask;
+    </script>
+<script src="js/chatbot-widget.js"></script><script src="js/micro-interactions.js"></script><script src="js/animations.js"></script><script src="js/particles.js"></script>
+<script src="js/page-transitions.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,68 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>XERUS DRC - Blockchain Ultra-Premium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css"></head>
+<body class="text-white">
+<script src="js/navbar.js"></script>
+    <!-- Navigation injectée par app.js -->
+
+    <div class="pt-24 px-6 pb-12">
+        <div class="container mx-auto">
+            <div class="text-center mb-8"><h1 class="text-4xl font-bold mb-2">Blockchain & <span class="gradient-text">Tokenisation</span></h1><p class="text-gray-400">1 XCT = 1 tonne CO₂ vérifiée • Smart Contracts • Registre Immuable • Hedera • Polygon</p></div>
+            
+            <div class="grid grid-cols-4 gap-4 mb-8">
+                <div class="glass-card rounded-xl p-4 text-center"><i class="fas fa-coins text-2xl text-yellow-400 mb-2"></i><div class="text-2xl font-bold text-yellow-400">15.8M</div><p class="text-gray-400 text-xs">XCT en circulation</p></div>
+                <div class="glass-card rounded-xl p-4 text-center"><i class="fas fa-file-contract text-2xl text-blue-400 mb-2"></i><div class="text-2xl font-bold text-blue-400">8</div><p class="text-gray-400 text-xs">Smart Contracts</p></div>
+                <div class="glass-card rounded-xl p-4 text-center"><i class="fas fa-exchange-alt text-2xl text-green-400 mb-2"></i><div class="text-2xl font-bold text-green-400">47.2K</div><p class="text-gray-400 text-xs">Transactions</p></div>
+                <div class="glass-card rounded-xl p-4 text-center"><i class="fas fa-shield-alt text-2xl text-purple-400 mb-2"></i><div class="text-2xl font-bold text-purple-400">100%</div><p class="text-gray-400 text-xs">Audité</p></div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-8 mb-8">
+                <div class="glass-card rounded-2xl p-8"><h3 class="text-xl font-bold mb-4"><i class="fas fa-database text-yellow-400 mr-2"></i>Token XCT (ERC-20)</h3><p class="text-gray-300 mb-4">Standard ERC-20 sur Polygon • Compatible Ethereum, BSC, Arbitrum</p><div class="glass rounded-lg p-4 font-mono text-sm"><span class="text-green-400">Contract:</span> 0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb1<br><span class="text-green-400">Supply:</span> 15,800,000 XCT<br><span class="text-green-400">Holders:</span> 2,847</div></div>
+                <div class="glass-card rounded-2xl p-8"><h3 class="text-xl font-bold mb-4"><i class="fas fa-certificate text-yellow-400 mr-2"></i>Certification Hedera</h3><p class="text-gray-300 mb-4">Hedera Consensus Service garantit l'immuabilité des certifications</p><div class="glass rounded-lg p-4 font-mono text-sm"><span class="text-green-400">Topic ID:</span> 0.0.456789<br><span class="text-green-400">Messages:</span> 15,847<br><span class="text-green-400">Dernier:</span> 16/04/2026 10:32:15</div></div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-8 mb-8"><h3 class="text-xl font-bold mb-6 text-center">📊 Avantages vs Marchés Traditionnels</h3>
+                <div class="overflow-x-auto"><table class="w-full"><thead><tr class="border-b border-white/20"><th class="p-3 text-left">Critère</th><th class="p-3 text-left">Traditionnel</th><th class="p-3 text-left text-yellow-400">Blockchain XERUS</th></tr></thead>
+                <tbody><tr class="border-b border-white/10"><td class="p-3">Transparence</td><td class="p-3 text-gray-400">Registres privés</td><td class="p-3 text-green-400">✅ Public 100%</td></tr>
+                <tr class="border-b border-white/10"><td class="p-3">Double Comptage</td><td class="p-3 text-gray-400">Risque élevé</td><td class="p-3 text-green-400">✅ Impossible</td></tr>
+                <tr class="border-b border-white/10"><td class="p-3">Frais</td><td class="p-3 text-gray-400">10-30%</td><td class="p-3 text-green-400">✅ ~2%</td></tr>
+                <tr><td class="p-3">Délai</td><td class="p-3 text-gray-400">Jours</td><td class="p-3 text-green-400">✅ Instantané</td></tr></tbody></table></div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-8">
+                <div class="glass-card rounded-2xl p-6"><h3 class="font-bold mb-4">📈 Frais de transaction</h3><canvas id="costChart" height="200"></canvas></div>
+                <div class="glass-card rounded-2xl p-6"><h3 class="font-bold mb-4">🌍 Répartition des holders</h3><canvas id="holdersChart" height="200"></canvas></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        new Chart(document.getElementById('costChart'), { type:'bar', data:{ labels:['Traditionnel','XERUS (Polygon)','XERUS (Hedera)'], datasets:[{ data:[25,2,0.1], backgroundColor:['#ef4444','#22c55e','#3b82f6'] }] }, options:{ responsive:true, plugins:{ legend:{ display:false } } } });
+        new Chart(document.getElementById('holdersChart'), { type:'doughnut', data:{ labels:['RDC','Afrique','Europe','Amériques','Asie'], datasets:[{ data:[45,20,15,12,8], backgroundColor:['#ffd700','#22c55e','#3b82f6','#eab308','#ef4444'] }] }, options:{ responsive:true, plugins:{ legend:{ labels:{ color:'#fff' } } } } });
+    </script>
+<script src="js/chatbot-widget.js"></script><script src="js/micro-interactions.js"></script><script src="js/animations.js"></script><script src="js/particles.js"></script>
+<script src="js/page-transitions.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

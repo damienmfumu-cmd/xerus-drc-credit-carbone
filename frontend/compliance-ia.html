@@ -1,0 +1,218 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XERUS DRC - Conformité IA (MRV Augmenté)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .chat-message { max-width: 80%; padding: 12px 16px; border-radius: 18px; margin-bottom: 10px; }
+        .chat-message.bot { background: #1a4d1a; border-bottom-left-radius: 4px; }
+        .chat-message.user { background: #ffd700; color: #0a0a1a; border-bottom-right-radius: 4px; margin-left: auto; }
+        .tool-card { transition: all 0.3s; }
+        .tool-card:hover { transform: translateY(-5px); border-color: #ffd700; }
+    </style>
+<link rel="stylesheet" href="css/animations.css"></head>
+<body class="text-white bg-dark">
+<script src="js/navbar.js"></script>
+    
+
+    <div class="pt-24 px-6 pb-12">
+        <div class="container mx-auto">
+            <div class="text-center mb-8">
+                <h1 class="text-4xl font-bold mb-2"><span class="gradient-text">IA Générative</span> pour la Conformité</h1>
+                <p class="text-gray-400 max-w-3xl mx-auto">Automatisation du suivi MRV • Assistant réglementaire • Détection d'anomalies</p>
+            </div>
+
+            <!-- Trois outils en grille -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                
+                <!-- 1. Chatbot Ask ARMCA -->
+                <div class="tool-card glass-card rounded-2xl p-6 flex flex-col">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center"><i class="fas fa-robot text-2xl text-blue-400"></i></div>
+                        <h3 class="text-xl font-bold">Ask ARMCA</h3>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-4">Assistant juridique entraîné sur le Décret n°23/22 et les normes VCS/CCB.</p>
+                    <div id="armca-chat" class="glass rounded-xl p-4 flex-1 flex flex-col max-h-80 overflow-y-auto mb-4">
+                        <div class="chat-message bot"><i class="fas fa-gavel mr-2"></i> Bonjour ! Posez-moi une question sur la réglementation carbone en RDC.</div>
+                    </div>
+                    <div class="flex gap-2">
+                        <input type="text" id="armca-input" placeholder="Ex: Qu'est-ce que l'ARMCA ?" class="flex-1 glass rounded-full px-4 py-2 text-sm">
+                        <button onclick="askARMCA()" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-full"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                    <p class="text-gray-500 text-xs mt-2"><i class="fas fa-info-circle"></i> Simulation basée sur les textes officiels</p>
+                </div>
+
+                <!-- 2. Générateur de Rapport MRV -->
+                <div class="tool-card glass-card rounded-2xl p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center"><i class="fas fa-file-alt text-2xl text-green-400"></i></div>
+                        <h3 class="text-xl font-bold">Rapport MRV Auto</h3>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-4">Génération narrative à partir des données satellite (NDVI, biomasse).</p>
+                    
+                    <div class="space-y-3 mb-4">
+                        <select id="project-select" class="w-full glass rounded-lg p-3 text-sm">
+                            <option value="mandombe">Maï-Ndombe REDD+</option>
+                            <option value="equateur">Tourbières d'Équateur</option>
+                            <option value="yangambi">Forêt de Yangambi</option>
+                        </select>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div class="glass rounded-lg p-3 text-center">
+                                <p class="text-gray-400 text-xs">NDVI</p>
+                                <p class="text-xl font-bold text-green-400" id="mrv-ndvi">0.78</p>
+                            </div>
+                            <div class="glass rounded-lg p-3 text-center">
+                                <p class="text-gray-400 text-xs">Biomasse</p>
+                                <p class="text-xl font-bold text-yellow-400" id="mrv-biomass">245 t/ha</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="generateMRV()" class="w-full bg-green-600 hover:bg-green-700 py-2 rounded-full text-sm font-medium mb-3"><i class="fas fa-magic mr-2"></i>Générer le rapport</button>
+                    <div id="mrv-output" class="glass rounded-xl p-4 text-sm text-gray-300 max-h-40 overflow-y-auto">
+                        Cliquez pour générer un rapport narratif basé sur les données récentes.
+                    </div>
+                </div>
+
+                <!-- 3. Détection d'Anomalies -->
+                <div class="tool-card glass-card rounded-2xl p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 bg-red-500/20 rounded-xl flex items-center justify-center"><i class="fas fa-exclamation-triangle text-2xl text-red-400"></i></div>
+                        <h3 class="text-xl font-bold">Détection d'Anomalies</h3>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-4">Surveillance par IA des activités suspectes (routes, déforestation soudaine).</p>
+                    
+                    <div class="glass rounded-xl p-4 mb-4">
+                        <p class="text-sm font-medium mb-2">Zones sous surveillance</p>
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-sm"><span>Maï-Ndombe</span><span class="text-green-400">Normal</span></div>
+                            <div class="flex justify-between text-sm"><span>Équateur</span><span class="text-yellow-400">Alerte modérée</span></div>
+                            <div class="flex justify-between text-sm"><span>Tshopo</span><span class="text-green-400">Normal</span></div>
+                        </div>
+                    </div>
+
+                    <button onclick="scanAnomalies()" class="w-full bg-red-600 hover:bg-red-700 py-2 rounded-full text-sm font-medium mb-3"><i class="fas fa-search mr-2"></i>Scanner maintenant</button>
+                    <div id="anomaly-output" class="glass rounded-xl p-4 text-sm text-gray-300">
+                        En attente de scan...
+                    </div>
+                </div>
+            </div>
+
+            <!-- Explication du système MRV augmenté -->
+            <div class="mt-12 glass-card rounded-2xl p-8">
+                <h3 class="text-2xl font-bold mb-4 flex items-center"><i class="fas fa-microchip text-yellow-400 mr-3"></i>Fonctionnement du MRV Augmenté</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                    <div><i class="fas fa-satellite text-4xl text-blue-400 mb-3"></i><h4 class="font-bold">1. Collecte</h4><p class="text-gray-400 text-sm">Images Sentinel-2 / Planet</p></div>
+                    <div><i class="fas fa-brain text-4xl text-purple-400 mb-3"></i><h4 class="font-bold">2. Analyse IA</h4><p class="text-gray-400 text-sm">Modèles CNN + ViT</p></div>
+                    <div><i class="fas fa-file-signature text-4xl text-green-400 mb-3"></i><h4 class="font-bold">3. Génération</h4><p class="text-gray-400 text-sm">Rapport narratif + alertes</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    
+    <script>
+        // ========== ASK ARMCA ==========
+        const knowledgeBase = {
+            "armca": "L'ARMCA (Autorité de Régulation du Marché Carbone) a été créée par le Décret n°23/22 du 14 juin 2023. Elle supervise et valide tous les projets carbone en RDC.",
+            "décret": "Le Décret n°23/22 du 14 juin 2023 porte création, organisation et fonctionnement de l'ARMCA.",
+            "xct": "Le XCT (XERUS Carbon Token) est un crédit carbone tokenisé. 1 XCT = 1 tonne de CO₂ vérifiée.",
+            "mrv": "MRV signifie Mesure, Rapportage et Vérification. C'est le processus de suivi des réductions d'émissions.",
+            "conformité": "Les projets doivent respecter les normes VCS, CCB et être validés par l'ARMCA.",
+            "default": "Je suis désolé, je n'ai pas d'information précise sur ce sujet. Contactez l'ARMCA pour plus de détails."
+        };
+
+        function askARMCA() {
+            const input = document.getElementById('armca-input');
+            const question = input.value.trim();
+            if (!question) return;
+            
+            const chatContainer = document.getElementById('armca-chat');
+            chatContainer.innerHTML += `<div class="chat-message user">${question}</div>`;
+            
+            let answer = knowledgeBase.default;
+            const q = question.toLowerCase();
+            if (q.includes('armca')) answer = knowledgeBase.armca;
+            else if (q.includes('décret') || q.includes('23/22')) answer = knowledgeBase.décret;
+            else if (q.includes('xct')) answer = knowledgeBase.xct;
+            else if (q.includes('mrv')) answer = knowledgeBase.mrv;
+            else if (q.includes('conformité') || q.includes('norme')) answer = knowledgeBase.conformité;
+            
+            setTimeout(() => {
+                chatContainer.innerHTML += `<div class="chat-message bot">${answer}</div>`;
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }, 600);
+            
+            input.value = '';
+        }
+
+        // ========== GÉNÉRATEUR MRV ==========
+        const mrvData = {
+            mandombe: { ndvi: 0.78, biomass: 245, carbon: 115, deforestation: 0.3, trend: 'stable' },
+            equateur: { ndvi: 0.72, biomass: 310, carbon: 145, deforestation: 0.5, trend: 'slight decline' },
+            yangambi: { ndvi: 0.81, biomass: 220, carbon: 103, deforestation: 0.1, trend: 'improving' }
+        };
+
+        document.getElementById('project-select').addEventListener('change', (e) => {
+            const proj = mrvData[e.target.value];
+            document.getElementById('mrv-ndvi').textContent = proj.ndvi;
+            document.getElementById('mrv-biomass').textContent = proj.biomass + ' t/ha';
+        });
+
+        function generateMRV() {
+            const select = document.getElementById('project-select');
+            const proj = mrvData[select.value];
+            const projName = select.options[select.selectedIndex].text;
+            
+            const report = `
+                <strong>Rapport MRV – ${projName}</strong><br>
+                Période : Janvier – Mars 2026<br><br>
+                <strong>Indicateurs clés :</strong><br>
+                • NDVI moyen : ${proj.ndvi} (${proj.trend})<br>
+                • Biomasse aérienne : ${proj.biomass} t/ha<br>
+                • Stock de carbone : ${proj.carbon} tC/ha<br>
+                • Taux de déforestation : ${proj.deforestation}% sur la période<br><br>
+                <strong>Analyse narrative :</strong><br>
+                La zone présente une santé forestière ${proj.trend === 'stable' ? 'stable' : (proj.trend === 'improving' ? 'en amélioration' : 'légèrement dégradée')}. 
+                ${proj.deforestation > 0.4 ? 'Une attention particulière est recommandée sur les bordures.' : 'Aucune anomalie majeure détectée.'}
+                Le crédit carbone correspondant est éligible à la vérification.
+            `;
+            document.getElementById('mrv-output').innerHTML = report;
+        }
+
+        // ========== DÉTECTION D'ANOMALIES ==========
+        function scanAnomalies() {
+            const alerts = [
+                { zone: 'Maï-Ndombe', risk: 'low', detail: 'Aucune activité suspecte' },
+                { zone: 'Équateur', risk: 'medium', detail: 'Nouvelle piste forestière de 2.3 km détectée' },
+                { zone: 'Tshopo', risk: 'low', detail: 'Aucune anomalie' }
+            ];
+            const output = document.getElementById('anomaly-output');
+            output.innerHTML = `<strong>Résultats du scan :</strong><br>`;
+            alerts.forEach(a => {
+                const color = a.risk === 'low' ? 'text-green-400' : 'text-yellow-400';
+                output.innerHTML += `<span class="${color}">• ${a.zone} : ${a.detail}</span><br>`;
+            });
+            output.innerHTML += `<br><span class="text-gray-400 text-xs">Dernier scan : ${new Date().toLocaleString('fr-FR')}</span>`;
+        }
+
+        // Exposer les fonctions
+        window.askARMCA = askARMCA;
+        window.generateMRV = generateMRV;
+        window.scanAnomalies = scanAnomalies;
+    </script>
+<script src="js/micro-interactions.js"></script><script src="js/animations.js"></script><script src="js/particles.js"></script>
+<script src="js/page-transitions.js"></script>
+</body>
+</html>
+
+
+
+
+
+

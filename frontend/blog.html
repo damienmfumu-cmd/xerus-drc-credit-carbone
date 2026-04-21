@@ -1,0 +1,204 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XERUS DRC - Blog Dynamique</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css"></head>
+<body class="text-white bg-dark">
+<script src="js/navbar.js"></script>
+    
+
+    <div class="pt-24 px-6 pb-12">
+        <div class="container mx-auto">
+            <h1 class="text-4xl font-bold mb-8 text-center">Blog & <span class="text-yellow-400">Actualités</span></h1>
+            
+            <!-- Grille d'articles (chargée dynamiquement) -->
+            <div id="posts-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="col-span-3 text-center py-12">
+                    <div class="spinner mx-auto"></div>
+                    <p class="text-gray-400 mt-4">Chargement des articles...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal article -->
+    <div id="post-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+        <div class="glass-card rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="sticky top-0 bg-dark/90 backdrop-blur p-6 border-b border-white/10 flex justify-between items-center">
+                <h2 id="modal-title" class="text-2xl font-bold"></h2>
+                <button onclick="closeModal()" class="text-gray-400 hover:text-white text-2xl">&times;</button>
+            </div>
+            <div class="p-6">
+                <img id="modal-image" src="" alt="" class="w-full h-64 object-cover rounded-xl mb-6">
+                <div id="modal-meta" class="flex items-center gap-4 text-sm text-gray-400 mb-6"></div>
+                <div id="modal-content" class="prose prose-invert max-w-none"></div>
+                
+                <!-- Section commentaires -->
+                <div class="mt-12 border-t border-white/10 pt-8">
+                    <h3 class="text-xl font-bold mb-6"><i class="fas fa-comments text-yellow-400 mr-2"></i>Commentaires</h3>
+                    <div id="comments-list" class="space-y-4 mb-8"></div>
+                    
+                    <h4 class="font-bold mb-4">Laisser un commentaire</h4>
+                    <form id="comment-form" onsubmit="submitComment(event)">
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <input type="text" id="comment-name" placeholder="Votre nom" class="glass rounded-xl p-3 bg-white/5" required>
+                            <input type="email" id="comment-email" placeholder="Votre email (optionnel)" class="glass rounded-xl p-3 bg-white/5">
+                        </div>
+                        <textarea id="comment-content" rows="3" placeholder="Votre commentaire..." class="w-full glass rounded-xl p-3 bg-white/5 mb-4" required></textarea>
+                        <button type="submit" class="bg-yellow-400 text-black px-6 py-2 rounded-full font-medium">Publier</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    
+    <script>
+        let currentSlug = null;
+
+        async function loadPosts() {
+            try {
+                const res = await fetch('/api/blog/posts');
+                const data = await res.json();
+                if (data.success) {
+                    renderPosts(data.posts);
+                }
+            } catch (err) {
+                console.error(err);
+                document.getElementById('posts-grid').innerHTML = '<p class="text-red-400 col-span-3 text-center">Erreur de chargement</p>';
+            }
+        }
+
+        function renderPosts(posts) {
+            const grid = document.getElementById('posts-grid');
+            if (posts.length === 0) {
+                grid.innerHTML = '<p class="text-gray-400 col-span-3 text-center">Aucun article pour le moment.</p>';
+                return;
+            }
+            grid.innerHTML = posts.map(post => `
+                <div class="glass-card rounded-xl overflow-hidden cursor-pointer" onclick="openPost('${post.slug}')">
+                    ${post.featured_image ? `<img src="${post.featured_image}" alt="${post.title}" class="h-48 w-full object-cover">` : `<div class="h-48 bg-gradient-to-r from-green-800 to-green-600 flex items-center justify-center"><i class="fas fa-newspaper text-4xl text-white/50"></i></div>`}
+                    <div class="p-6">
+                        <span class="text-yellow-400 text-xs">${post.category || 'Actualité'}</span>
+                        <h3 class="text-xl font-bold mt-2 mb-3 line-clamp-2">${post.title}</h3>
+                        <p class="text-gray-400 text-sm mb-4 line-clamp-3">${post.excerpt || ''}</p>
+                        <div class="flex items-center justify-between text-xs text-gray-500">
+                            <span><i class="far fa-calendar mr-1"></i>${new Date(post.created_at).toLocaleDateString('fr-FR')}</span>
+                            <span><i class="far fa-eye mr-1"></i>${post.views || 0} vues</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function openPost(slug) {
+            currentSlug = slug;
+            try {
+                const res = await fetch(`/api/blog/posts/${slug}`);
+                const data = await res.json();
+                if (data.success) {
+                    const post = data.post;
+                    document.getElementById('modal-title').textContent = post.title;
+                    document.getElementById('modal-image').src = post.featured_image || 'https://via.placeholder.com/800x400?text=XERUS+DRC';
+                    document.getElementById('modal-meta').innerHTML = `
+                        <span><i class="far fa-calendar mr-1"></i>${new Date(post.created_at).toLocaleDateString('fr-FR')}</span>
+                        <span><i class="far fa-user mr-1"></i>${post.author_name || 'XERUS DRC'}</span>
+                        <span><i class="far fa-folder mr-1"></i>${post.category || 'Non classé'}</span>
+                        <span><i class="far fa-eye mr-1"></i>${post.views} vues</span>
+                    `;
+                    document.getElementById('modal-content').innerHTML = post.content;
+                    document.getElementById('post-modal').classList.remove('hidden');
+                    document.getElementById('post-modal').style.display = 'flex';
+                    
+                    // Charger les commentaires
+                    loadComments(slug);
+                }
+            } catch (err) {
+                alert('Erreur lors du chargement de l\'article');
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('post-modal').classList.add('hidden');
+            document.getElementById('post-modal').style.display = 'none';
+            currentSlug = null;
+        }
+
+        async function loadComments(slug) {
+            try {
+                const res = await fetch(`/api/blog/posts/${slug}/comments`);
+                const data = await res.json();
+                const container = document.getElementById('comments-list');
+                if (data.success && data.comments.length > 0) {
+                    container.innerHTML = data.comments.map(c => `
+                        <div class="glass rounded-xl p-4">
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="font-medium">${c.author_name || 'Anonyme'}</span>
+                                <span class="text-gray-400 text-xs">${new Date(c.created_at).toLocaleString('fr-FR')}</span>
+                            </div>
+                            <p class="text-gray-300 text-sm">${c.content}</p>
+                        </div>
+                    `).join('');
+                } else {
+                    container.innerHTML = '<p class="text-gray-400">Aucun commentaire pour le moment. Soyez le premier !</p>';
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        async function submitComment(e) {
+            e.preventDefault();
+            if (!currentSlug) return;
+            
+            const name = document.getElementById('comment-name').value;
+            const email = document.getElementById('comment-email').value;
+            const content = document.getElementById('comment-content').value;
+            
+            try {
+                const res = await fetch(`/api/blog/posts/${currentSlug}/comments`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ author_name: name, author_email: email, content })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    document.getElementById('comment-form').reset();
+                    loadComments(currentSlug);
+                    // Notification
+                    if (window.showToast) window.showToast('Commentaire publié !', 'success');
+                } else {
+                    alert(data.message);
+                }
+            } catch (err) {
+                alert('Erreur lors de l\'envoi');
+            }
+        }
+
+        document.getElementById('post-modal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('post-modal')) closeModal();
+        });
+
+        // Initialisation
+        loadPosts();
+        window.openPost = openPost;
+        window.closeModal = closeModal;
+        window.submitComment = submitComment;
+    </script>
+<script src="js/micro-interactions.js"></script><script src="js/animations.js"></script><script src="js/particles.js"></script>
+<script src="js/page-transitions.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+

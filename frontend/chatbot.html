@@ -1,0 +1,113 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>XERUS DRC - Assistant IA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .chatbot-container { position: fixed; bottom: 20px; right: 20px; z-index: 9999; }
+        .chatbot-button { width: 60px; height: 60px; background: linear-gradient(135deg, #ffd700, #1a4d1a); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 0 30px rgba(255,215,0,0.5); animation: float 3s ease-in-out infinite; }
+        .chatbot-window { position: absolute; bottom: 80px; right: 0; width: 350px; background: rgba(10,10,26,0.95); backdrop-filter: blur(20px); border: 1px solid #ffd700; border-radius: 20px; display: none; }
+        .chatbot-window.active { display: block; }
+        .chat-message { max-width: 80%; padding: 10px 15px; border-radius: 18px; margin-bottom: 10px; }
+        .chat-message.bot { background: rgba(255,215,0,0.1); border: 1px solid rgba(255,215,0,0.3); align-self: flex-start; }
+        .chat-message.user { background: #ffd700; color: #0a0a1a; align-self: flex-end; margin-left: auto; }
+        .typing-indicator { display: flex; gap: 4px; padding: 10px 15px; }
+        .typing-indicator span { width: 8px; height: 8px; background: #ffd700; border-radius: 50%; animation: typing 1.4s infinite; }
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typing { 0%,60%,100% { transform: translateY(0); } 30% { transform: translateY(-10px); } }
+    </style>
+<script src="https://cdn.jsdelivr.net/npm/web3@1.10.0/dist/web3.min.js"></script><link rel="stylesheet" href="css/animations.css"></head>
+<body class="text-white">
+<script src="js/navbar.js"></script>
+
+    <!-- Chatbot sera injecté sur toutes les pages -->
+    <div class="chatbot-container">
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="p-4 border-b border-white/10 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-robot text-yellow-400"></i>
+                    <span class="font-bold">XERUS Assistant</span>
+                    <span class="text-xs text-green-400">● En ligne</span>
+                </div>
+                <button onclick="toggleChatbot()" class="text-gray-400 hover:text-white">×</button>
+            </div>
+            <div class="p-4 h-80 overflow-y-auto" id="chatMessages">
+                <div class="chat-message bot">👋 Bonjour ! Je suis l'assistant XERUS DRC. Comment puis-je vous aider ?</div>
+                <div class="chat-message bot">Vous pouvez me demander : prix XCT, projets disponibles, comment acheter, staking, ou toute information sur la plateforme.</div>
+            </div>
+            <div class="p-4 border-t border-white/10 flex gap-2">
+                <input type="text" id="chatInput" class="flex-1 glass rounded-full px-4 py-2 text-white text-sm" placeholder="Votre message..." onkeypress="if(event.key==='Enter')sendChatMessage()">
+                <button onclick="sendChatMessage()" class="w-10 h-10 bg-yellow-400 rounded-full flex items-center justify-center text-black"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+        <div class="chatbot-button" onclick="toggleChatbot()">
+            <i class="fas fa-robot text-2xl text-white"></i>
+        </div>
+    </div>
+
+    <script>
+        let chatHistory = [];
+        
+        function toggleChatbot() {
+            document.getElementById('chatbotWindow').classList.toggle('active');
+        }
+        
+        async function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+            
+            const messagesDiv = document.getElementById('chatMessages');
+            messagesDiv.innerHTML += `<div class="chat-message user">${message}</div>`;
+            input.value = '';
+            
+            messagesDiv.innerHTML += `<div class="typing-indicator" id="typing"><span></span><span></span><span></span></div>`;
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            
+            setTimeout(() => {
+                document.getElementById('typing')?.remove();
+                const response = generateResponse(message);
+                messagesDiv.innerHTML += `<div class="chat-message bot">${response}</div>`;
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            }, 1500);
+        }
+        
+        function generateResponse(msg) {
+            const lower = msg.toLowerCase();
+            if (lower.includes('prix') || lower.includes('xct')) return "💰 Le prix actuel du XCT est de $4.00. Le volume 24h est de $1.25M. Vous pouvez acheter sur la plateforme de trading.";
+            if (lower.includes('acheter') || lower.includes('trading')) return "🛒 Pour acheter des XCT, allez sur la page 'Plateforme', connectez votre wallet et sélectionnez le montant souhaité. 1 XCT = $4.00.";
+            if (lower.includes('projet')) return "🌳 Nous avons 7 projets actifs : Maï-Ndombe REDD+, Tourbières d'Équateur, Forêt de Yangambi, Parc de la Salonga, et plus encore. Consultez la carte interactive !";
+            if (lower.includes('staking')) return "💰 Le staking XCT offre jusqu'à 25% APY ! Bloquez vos XCT pour 30, 90, 180 ou 365 jours et gagnez des récompenses passives.";
+            if (lower.includes('wallet') || lower.includes('metamask')) return "🔐 Vous pouvez connecter MetaMask, WalletConnect, Coinbase Wallet ou Trust Wallet. Allez sur la page 'Wallet Connect'.";
+            if (lower.includes('armca') || lower.includes('gouvernance')) return "🏛️ L'ARMCA (Autorité de Régulation du Marché Carbone) supervise tous les projets, créée par le Décret n°23/22 du 14 juin 2023.";
+            if (lower.includes('contact') || lower.includes('support')) return "📞 Contactez-nous : contact@xerusdrc.cd ou +243 123 456 789. Notre équipe est disponible 24/7.";
+            if (lower.includes('bonjour') || lower.includes('salut')) return "👋 Bonjour ! Je suis là pour vous aider. Que souhaitez-vous savoir sur XERUS DRC ?";
+            return "Je ne suis pas sûr de comprendre. Pouvez-vous reformuler ? Je peux vous renseigner sur : prix XCT, trading, projets, staking, wallet, gouvernance ARMCA, ou contact.";
+        }
+        
+        window.toggleChatbot = toggleChatbot;
+        window.sendChatMessage = sendChatMessage;
+    </script>
+<script src="js/chatbot-widget.js"></script><script src="js/micro-interactions.js"></script><script src="js/animations.js"></script><script src="js/particles.js"></script>
+<script src="js/page-transitions.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

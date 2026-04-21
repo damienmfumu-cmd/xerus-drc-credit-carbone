@@ -1,0 +1,210 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XERUS DRC - Centre de Transparence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .transaction-row { border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .tx-hash { font-family: monospace; }
+        .badge-issuance { background: #22c55e20; color: #22c55e; }
+        .badge-transfer { background: #3b82f620; color: #3b82f6; }
+        .badge-retirement { background: #ef444420; color: #ef4444; }
+    </style>
+<link rel="stylesheet" href="css/animations.css"></head>
+<body class="text-white bg-dark">
+<script src="js/navbar.js"></script>
+    
+
+    <div class="pt-24 px-6 pb-12">
+        <div class="container mx-auto">
+            <div class="text-center mb-8">
+                <h1 class="text-4xl font-bold mb-2">Centre de <span class="gradient-text">Transparence</span></h1>
+                <p class="text-gray-400 max-w-2xl mx-auto">Registre public des transactions XCT • Données vérifiables en temps réel</p>
+            </div>
+
+            <!-- Stats rapides -->
+            <div class="grid grid-cols-3 gap-4 mb-8">
+                <div class="glass-card rounded-xl p-5 text-center">
+                    <i class="fas fa-exchange-alt text-3xl text-blue-400 mb-2"></i>
+                    <div class="text-2xl font-bold" id="total-transactions">-</div>
+                    <p class="text-gray-400 text-sm">Transactions totales</p>
+                </div>
+                <div class="glass-card rounded-xl p-5 text-center">
+                    <i class="fas fa-coins text-3xl text-yellow-400 mb-2"></i>
+                    <div class="text-2xl font-bold" id="total-volume">-</div>
+                    <p class="text-gray-400 text-sm">Volume XCT</p>
+                </div>
+                <div class="glass-card rounded-xl p-5 text-center">
+                    <i class="fas fa-leaf text-3xl text-green-400 mb-2"></i>
+                    <div class="text-2xl font-bold" id="retired-credits">-</div>
+                    <p class="text-gray-400 text-sm">Crédits retirés</p>
+                </div>
+            </div>
+
+            <!-- Contrôles -->
+            <div class="flex flex-wrap justify-between items-center mb-4 gap-3">
+                <div class="flex gap-2">
+                    <button onclick="filterType('all')" class="filter-btn glass px-4 py-2 rounded-full text-sm bg-yellow-400/20 text-yellow-400">Tous</button>
+                    <button onclick="filterType('issuance')" class="filter-btn glass px-4 py-2 rounded-full text-sm">Émission</button>
+                    <button onclick="filterType('transfer')" class="filter-btn glass px-4 py-2 rounded-full text-sm">Transfert</button>
+                    <button onclick="filterType('retirement')" class="filter-btn glass px-4 py-2 rounded-full text-sm">Retrait</button>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="exportData('csv')" class="glass px-4 py-2 rounded-full text-sm"><i class="fas fa-download mr-2"></i>CSV</button>
+                    <button onclick="exportData('json')" class="glass px-4 py-2 rounded-full text-sm"><i class="fas fa-download mr-2"></i>JSON</button>
+                </div>
+            </div>
+
+            <!-- Tableau des transactions -->
+            <div class="glass-card rounded-2xl p-4 overflow-x-auto mb-8">
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr class="text-gray-400 border-b border-white/20">
+                            <th class="p-3 text-left">Date</th>
+                            <th class="p-3 text-left">Type</th>
+                            <th class="p-3 text-left">Montant (XCT)</th>
+                            <th class="p-3 text-left">De → Vers</th>
+                            <th class="p-3 text-left">Hash de transaction</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactions-table">
+                        <tr><td colspan="5" class="p-6 text-center text-gray-400">Chargement...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Smart Contracts vérifiés -->
+            <div class="glass-card rounded-2xl p-6">
+                <h3 class="text-xl font-bold mb-4"><i class="fas fa-file-contract text-yellow-400 mr-2"></i>Contrats Intelligents Vérifiés</h3>
+                <div class="space-y-3">
+                    <div class="glass rounded-xl p-4 flex justify-between items-center">
+                        <div>
+                            <p class="font-bold">XERUS Carbon Token (XCT)</p>
+                            <p class="text-gray-400 text-xs font-mono">0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb1</p>
+                        </div>
+                        <a href="https://polygonscan.com/token/0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb1" target="_blank" class="text-yellow-400 text-sm hover:underline">Polygonscan <i class="fas fa-external-link-alt ml-1"></i></a>
+                    </div>
+                    <div class="glass rounded-xl p-4 flex justify-between items-center">
+                        <div>
+                            <p class="font-bold">Carbon Registry (ARMCA)</p>
+                            <p class="text-gray-400 text-xs font-mono">0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC</p>
+                        </div>
+                        <a href="https://polygonscan.com/address/0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC" target="_blank" class="text-yellow-400 text-sm hover:underline">Polygonscan <i class="fas fa-external-link-alt ml-1"></i></a>
+                    </div>
+                    <div class="glass rounded-xl p-4 flex justify-between items-center">
+                        <div>
+                            <p class="font-bold">Hedera Topic (Certification)</p>
+                            <p class="text-gray-400 text-xs font-mono">0.0.456789</p>
+                        </div>
+                        <a href="https://hashscan.io/testnet/topic/0.0.456789" target="_blank" class="text-yellow-400 text-sm hover:underline">Hashscan <i class="fas fa-external-link-alt ml-1"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    
+    <script>
+        let allTransactions = [];
+        let currentFilter = 'all';
+
+        async function loadTransactions() {
+            try {
+                const res = await fetch('/api/transparency/transactions');
+                const data = await res.json();
+                if (data.success) {
+                    allTransactions = data.transactions;
+                    updateStats(data.stats);
+                    applyFilter();
+                }
+            } catch (err) {
+                console.error(err);
+                document.getElementById('transactions-table').innerHTML = '<tr><td colspan="5" class="p-6 text-center text-red-400">Erreur de chargement</td></tr>';
+            }
+        }
+
+        function updateStats(stats) {
+            document.getElementById('total-transactions').textContent = stats.total;
+            document.getElementById('total-volume').textContent = stats.volume.toLocaleString() + ' XCT';
+            document.getElementById('retired-credits').textContent = stats.retired.toLocaleString() + ' XCT';
+        }
+
+        function applyFilter() {
+            const filtered = currentFilter === 'all' ? allTransactions : allTransactions.filter(t => t.type === currentFilter);
+            renderTable(filtered);
+            // Highlight active filter button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-yellow-400/20', 'text-yellow-400');
+            });
+            event?.target?.classList.add('bg-yellow-400/20', 'text-yellow-400');
+        }
+
+        function renderTable(transactions) {
+            const tbody = document.getElementById('transactions-table');
+            if (transactions.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="p-6 text-center text-gray-400">Aucune transaction</td></tr>';
+                return;
+            }
+            tbody.innerHTML = transactions.map(t => {
+                const badgeClass = t.type === 'issuance' ? 'badge-issuance' : (t.type === 'transfer' ? 'badge-transfer' : 'badge-retirement');
+                const typeLabel = t.type === 'issuance' ? 'Émission' : (t.type === 'transfer' ? 'Transfert' : 'Retrait');
+                const shortHash = t.tx_hash ? t.tx_hash.substring(0, 10) + '...' + t.tx_hash.substring(t.tx_hash.length-8) : '-';
+                return `
+                    <tr class="transaction-row">
+                        <td class="p-3">${new Date(t.created_at).toLocaleString('fr-FR')}</td>
+                        <td class="p-3"><span class="px-2 py-1 rounded-full text-xs ${badgeClass}">${typeLabel}</span></td>
+                        <td class="p-3 font-bold">${parseFloat(t.amount).toLocaleString()}</td>
+                        <td class="p-3 text-xs">${t.from_address ? t.from_address.substring(0,8)+'...' : '0x0'} → ${t.to_address.substring(0,8)}...</td>
+                        <td class="p-3 tx-hash text-xs">${shortHash}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function filterType(type) {
+            currentFilter = type;
+            applyFilter();
+        }
+
+        function exportData(format) {
+            const data = currentFilter === 'all' ? allTransactions : allTransactions.filter(t => t.type === currentFilter);
+            let content, mime, ext;
+            if (format === 'csv') {
+                const headers = ['Date','Type','Montant XCT','De','Vers','Hash'];
+                const rows = data.map(t => [t.created_at, t.type, t.amount, t.from_address, t.to_address, t.tx_hash]);
+                content = [headers, ...rows].map(r => r.join(',')).join('\n');
+                mime = 'text/csv';
+                ext = 'csv';
+            } else {
+                content = JSON.stringify(data, null, 2);
+                mime = 'application/json';
+                ext = 'json';
+            }
+            const blob = new Blob([content], { type: mime });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `xerus_transactions_${new Date().toISOString().split('T')[0]}.${ext}`;
+            a.click();
+            URL.revokeObjectURL(a.href);
+        }
+
+        window.filterType = filterType;
+        window.exportData = exportData;
+        loadTransactions();
+    </script>
+<script src="js/micro-interactions.js"></script><script src="js/animations.js"></script><script src="js/particles.js"></script>
+<script src="js/page-transitions.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+

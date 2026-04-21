@@ -1,0 +1,197 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XERUS DRC - Impact Communautaire en Temps Réel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .narrative-card { transition: all 0.3s; }
+        .narrative-card:hover { transform: translateY(-5px); }
+        .testimonial-quote { position: relative; }
+        .testimonial-quote::before { content: '"'; font-size: 60px; position: absolute; top: -20px; left: 10px; color: #ffd700; opacity: 0.3; font-family: serif; }
+        .budget-bar { height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden; }
+        .budget-fill { height: 100%; background: #ffd700; border-radius: 4px; }
+        .ethical-badge { background: linear-gradient(135deg, #1a4d1a, #0a2f0a); border: 1px solid #ffd700; }
+    </style>
+<link rel="stylesheet" href="css/animations.css"></head>
+<body class="text-white bg-dark">
+<script src="js/navbar.js"></script>
+    
+
+    <div class="pt-24 px-6 pb-12">
+        <div class="container mx-auto">
+            <div class="text-center mb-8">
+                <h1 class="text-4xl font-bold mb-2">Impact <span class="gradient-text">Communautaire</span> en Temps Réel</h1>
+                <p class="text-gray-400 max-w-3xl mx-auto">Découvrez comment les crédits carbone transforment concrètement la vie des communautés locales.</p>
+            </div>
+
+            <!-- Indicateurs clés -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                <div class="glass-card rounded-xl p-5 text-center">
+                    <i class="fas fa-hand-holding-usd text-3xl text-green-400 mb-2"></i>
+                    <div class="text-2xl font-bold text-yellow-400">$12.4M</div>
+                    <p class="text-gray-400 text-sm">Fonds déjà versés aux communautés</p>
+                </div>
+                <div class="glass-card rounded-xl p-5 text-center">
+                    <i class="fas fa-school text-3xl text-blue-400 mb-2"></i>
+                    <div class="text-2xl font-bold text-white">47</div>
+                    <p class="text-gray-400 text-sm">Écoles construites/rénovées</p>
+                </div>
+                <div class="glass-card rounded-xl p-5 text-center">
+                    <i class="fas fa-faucet text-3xl text-cyan-400 mb-2"></i>
+                    <div class="text-2xl font-bold text-white">89</div>
+                    <p class="text-gray-400 text-sm">Points d'eau potable</p>
+                </div>
+                <div class="glass-card rounded-xl p-5 text-center">
+                    <i class="fas fa-solar-panel text-3xl text-yellow-400 mb-2"></i>
+                    <div class="text-2xl font-bold text-white">1,250</div>
+                    <p class="text-gray-400 text-sm">Foyers électrifiés (solaire)</p>
+                </div>
+            </div>
+
+            <!-- Carte Narrative -->
+            <h3 class="text-2xl font-bold mb-4"><i class="fas fa-map-marked-alt text-yellow-400 mr-2"></i>Carte des Réalisations Communautaires</h3>
+            <div class="glass-card rounded-2xl p-4 mb-8">
+                <div id="community-map" style="height: 400px; border-radius: 16px;"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8" id="narrative-cards">
+                <!-- Les cartes seront générées dynamiquement -->
+            </div>
+
+            <!-- Suivi Budgétaire Participatif -->
+            <h3 class="text-2xl font-bold mb-4 mt-10"><i class="fas fa-chart-pie text-yellow-400 mr-2"></i>Suivi Budgétaire Participatif</h3>
+            <div class="glass-card rounded-2xl p-6 mb-8">
+                <p class="text-gray-400 mb-4">Répartition des 25% des revenus carbone alloués aux Provinces & ETD (Décret n°23/22).</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-sm mb-1"><span>Province Maï-Ndombe</span><span>$2.8M / $3.2M</span></div>
+                                <div class="budget-bar"><div class="budget-fill" style="width:87%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-1"><span>Province Équateur</span><span>$1.9M / $2.5M</span></div>
+                                <div class="budget-bar"><div class="budget-fill" style="width:76%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-1"><span>Province Tshopo</span><span>$1.2M / $1.5M</span></div>
+                                <div class="budget-bar"><div class="budget-fill" style="width:80%"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-1"><span>Province Tshuapa</span><span>$0.8M / $1.0M</span></div>
+                                <div class="budget-bar"><div class="budget-fill" style="width:80%"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass rounded-xl p-5">
+                        <h4 class="font-bold mb-3">Utilisation des fonds (Maï-Ndombe)</h4>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between"><span>🏫 Éducation</span><span>$1.2M</span></div>
+                            <div class="flex justify-between"><span>💧 Eau & Assainissement</span><span>$0.8M</span></div>
+                            <div class="flex justify-between"><span>⚡ Énergie solaire</span><span>$0.5M</span></div>
+                            <div class="flex justify-between"><span>🌱 Agriculture durable</span><span>$0.3M</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Label Carbone Éthique -->
+            <div class="ethical-badge rounded-2xl p-8 text-center">
+                <i class="fas fa-award text-5xl text-yellow-400 mb-4"></i>
+                <h3 class="text-2xl font-bold mb-3">Label "Carbone Éthique RDC"</h3>
+                <p class="text-gray-300 max-w-2xl mx-auto mb-4">Ce label est décerné aux projets qui dépassent les exigences minimales en matière de partage des bénéfices, de consultation communautaire et de transparence.</p>
+                <div class="flex justify-center gap-6 mt-6">
+                    <div><i class="fas fa-check-circle text-green-400 mr-2"></i>Maï-Ndombe REDD+</div>
+                    <div><i class="fas fa-check-circle text-green-400 mr-2"></i>Tourbières d'Équateur</div>
+                    <div><i class="fas fa-check-circle text-green-400 mr-2"></i>Forêt de Yangambi</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    
+    <script>
+        // Données des réalisations communautaires
+        const communityProjects = [
+            { 
+                name: 'École Primaire d\'Inongo', 
+                lat: -2.13, lng: 18.36, 
+                category: 'education',
+                description: 'Construction d\'une école de 6 classes équipée de panneaux solaires. 450 élèves scolarisés.',
+                image: 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=400',
+                testimony: '« Nos enfants peuvent enfin étudier dans de bonnes conditions. » – Maman Yvette, directrice',
+                budget: '$450,000',
+                status: 'Terminé'
+            },
+            { 
+                name: 'Forages d\'eau à Bikoro', 
+                lat: 0.03, lng: 18.33, 
+                category: 'water',
+                description: 'Installation de 5 puits équipés de pompes solaires, desservant 2 500 personnes.',
+                image: 'https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?w=400',
+                testimony: '« L\'eau potable a changé notre vie. » – Papa Joseph, chef de village',
+                budget: '$320,000',
+                status: 'Terminé'
+            },
+            { 
+                name: 'Électrification solaire de Yangambi', 
+                lat: 0.82, lng: 24.48, 
+                category: 'energy',
+                description: '200 foyers équipés de kits solaires, réduisant la dépendance au charbon de bois.',
+                image: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?w=400',
+                testimony: '« Nous pouvons travailler le soir et les enfants étudier. » – Sœur Angélique',
+                budget: '$280,000',
+                status: 'En cours'
+            }
+        ];
+
+        // Initialisation de la carte
+        const map = L.map('community-map').setView([-1.5, 21.5], 6);
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; OpenStreetMap, CartoDB'
+        }).addTo(map);
+
+        // Ajout des marqueurs
+        communityProjects.forEach(proj => {
+            const marker = L.marker([proj.lat, proj.lng]).addTo(map);
+            marker.bindPopup(`<b>${proj.name}</b><br>${proj.description}<br><strong>Budget:</strong> ${proj.budget}`);
+        });
+
+        // Génération des cartes narratives
+        const container = document.getElementById('narrative-cards');
+        container.innerHTML = communityProjects.map(proj => `
+            <div class="narrative-card glass-card rounded-xl overflow-hidden">
+                <img src="${proj.image}" alt="${proj.name}" class="h-40 w-full object-cover">
+                <div class="p-5">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-bold text-lg">${proj.name}</h4>
+                        <span class="text-xs px-2 py-1 rounded-full ${proj.status === 'Terminé' ? 'bg-green-600/20 text-green-400' : 'bg-yellow-600/20 text-yellow-400'}">${proj.status}</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-3">${proj.description}</p>
+                    <div class="testimonial-quote pl-4 mb-3">
+                        <p class="text-gray-300 text-sm italic">${proj.testimony}</p>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-yellow-400"><i class="fas fa-tag mr-1"></i>${proj.budget}</span>
+                        <span><i class="fas fa-map-marker-alt mr-1"></i>${proj.name.split(' ').pop()}</span>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    </script>
+<script src="js/micro-interactions.js"></script><script src="js/animations.js"></script><script src="js/particles.js"></script>
+<script src="js/page-transitions.js"></script>
+</body>
+</html>
+
+
+
+
+
+

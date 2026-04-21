@@ -1,0 +1,246 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XERUS DRC - Paiement XCT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .payment-method-card {
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        .payment-method-card:hover {
+            transform: translateY(-4px);
+            border-color: #ffd700;
+        }
+        .payment-method-card.selected {
+            border-color: #ffd700;
+            background: rgba(255,215,0,0.1);
+        }
+        .fee-badge {
+            background: rgba(255,215,0,0.15);
+            border-radius: 50px;
+            padding: 4px 12px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body class="text-white bg-dark">
+    <script src="js/navbar.js"></script>
+
+    <div class="pt-24 px-6 pb-12">
+        <div class="container mx-auto max-w-5xl">
+            <div class="text-center mb-8">
+                <h1 class="text-4xl font-bold mb-2">Acheter des <span class="gradient-text">XCT</span></h1>
+                <p class="text-gray-400">Choisissez votre méthode de paiement</p>
+            </div>
+
+            <!-- Résumé de la commande -->
+            <div class="glass-card rounded-2xl p-6 mb-8">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p class="text-gray-400 text-sm">Vous achetez</p>
+                        <p class="text-3xl font-bold text-yellow-400"><span id="xct-amount">100</span> XCT</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-gray-400 text-sm">Total à payer</p>
+                        <p class="text-3xl font-bold" id="total-price">$412.00</p>
+                        <p class="text-gray-400 text-sm" id="local-price">≈ 1 133 000 FC</p>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <label class="text-gray-400 text-sm">Quantité de XCT</label>
+                    <input type="number" id="amount-input" class="w-full glass rounded-lg p-3 mt-1" value="100" min="1" step="1">
+                </div>
+            </div>
+
+            <!-- Méthodes de paiement -->
+            <h3 class="text-xl font-bold mb-4"><i class="fas fa-mobile-alt text-yellow-400 mr-2"></i>Paiements locaux (RDC & Afrique)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                <div class="payment-method-card glass-card rounded-xl p-5" onclick="selectMethod('cinetpay')" id="method-cinetpay">
+                    <div class="flex items-center gap-3 mb-3">
+                        <i class="fas fa-mobile-alt text-3xl text-green-400"></i>
+                        <div>
+                            <h4 class="font-bold">Mobile Money</h4>
+                            <p class="text-xs text-gray-400">Orange, Airtel, M-Pesa</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-300 mb-2">Paiement instantané via votre portefeuille mobile</p>
+                    <span class="fee-badge"><i class="fas fa-tag mr-1"></i>Frais: 2,5%</span>
+                </div>
+                <div class="payment-method-card glass-card rounded-xl p-5" onclick="selectMethod('flexpay')" id="method-flexpay">
+                    <div class="flex items-center gap-3 mb-3">
+                        <i class="fas fa-credit-card text-3xl text-blue-400"></i>
+                        <div>
+                            <h4 class="font-bold">FlexPay</h4>
+                            <p class="text-xs text-gray-400">Visa • Mastercard • MoMo</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-300 mb-2">Carte bancaire ou Mobile Money</p>
+                    <span class="fee-badge"><i class="fas fa-tag mr-1"></i>Frais: 3,5%</span>
+                </div>
+                <div class="payment-method-card glass-card rounded-xl p-5" onclick="selectMethod('visapay')" id="method-visapay">
+                    <div class="flex items-center gap-3 mb-3">
+                        <i class="fab fa-cc-visa text-3xl text-indigo-400"></i>
+                        <div>
+                            <h4 class="font-bold">Visa Pay</h4>
+                            <p class="text-xs text-gray-400">Interopérabilité MoMo ↔ Visa</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-300 mb-2">Nouveau ! Paiement via votre wallet Mobile Money</p>
+                    <span class="fee-badge"><i class="fas fa-tag mr-1"></i>Frais: 2,0%</span>
+                </div>
+            </div>
+
+            <h3 class="text-xl font-bold mb-4"><i class="fas fa-globe text-yellow-400 mr-2"></i>Paiements internationaux</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                <div class="payment-method-card glass-card rounded-xl p-5" onclick="selectMethod('stripe')" id="method-stripe">
+                    <div class="flex items-center gap-3 mb-3">
+                        <i class="fas fa-credit-card text-3xl text-purple-400"></i>
+                        <div>
+                            <h4 class="font-bold">Stripe</h4>
+                            <p class="text-xs text-gray-400">Visa • Mastercard • Amex</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-300 mb-2">Paiement sécurisé par carte bancaire</p>
+                    <span class="fee-badge"><i class="fas fa-tag mr-1"></i>Frais: 2,9% + 0,30$</span>
+                </div>
+                <div class="payment-method-card glass-card rounded-xl p-5" onclick="selectMethod('paypal')" id="method-paypal">
+                    <div class="flex items-center gap-3 mb-3">
+                        <i class="fab fa-paypal text-3xl text-blue-500"></i>
+                        <div>
+                            <h4 class="font-bold">PayPal</h4>
+                            <p class="text-xs text-gray-400">Compte PayPal</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-300 mb-2">Paiement via votre compte PayPal</p>
+                    <span class="fee-badge"><i class="fas fa-tag mr-1"></i>Frais: 3,4% + 0,35$</span>
+                </div>
+                <div class="payment-method-card glass-card rounded-xl p-5" onclick="selectMethod('crypto')" id="method-crypto">
+                    <div class="flex items-center gap-3 mb-3">
+                        <i class="fab fa-bitcoin text-3xl text-orange-400"></i>
+                        <div>
+                            <h4 class="font-bold">Crypto-monnaies</h4>
+                            <p class="text-xs text-gray-400">BTC • ETH • USDT • USDC</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-300 mb-2">Paiement en cryptomonnaies</p>
+                    <span class="fee-badge"><i class="fas fa-tag mr-1"></i>Frais: 1,0%</span>
+                </div>
+            </div>
+
+            <!-- Bouton de paiement -->
+            <div class="text-center">
+                <button id="pay-btn" class="bg-yellow-400 text-black px-12 py-4 rounded-full text-xl font-bold hover:bg-yellow-300 transition disabled:opacity-50" disabled onclick="processPayment()">
+                    <i class="fas fa-lock mr-2"></i>Payer <span id="pay-amount">$412.00</span>
+                </button>
+                <p class="text-gray-400 text-xs mt-4">
+                    <i class="fas fa-shield-alt mr-1"></i>Paiement 100% sécurisé • Conforme PCI DSS
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/ui-enhancements.js"></script>
+    <script>
+        let selectedMethod = null;
+        const xctPrice = 4.12;
+        const exchangeRate = 2750; // 1 USD = 2750 CDF
+
+        const amountInput = document.getElementById('amount-input');
+        const xctAmountSpan = document.getElementById('xct-amount');
+        const totalPriceSpan = document.getElementById('total-price');
+        const localPriceSpan = document.getElementById('local-price');
+        const payAmountSpan = document.getElementById('pay-amount');
+        const payBtn = document.getElementById('pay-btn');
+
+        function updateAmounts() {
+            const xct = parseFloat(amountInput.value) || 0;
+            const usd = xct * xctPrice;
+            const cdf = usd * exchangeRate;
+
+            xctAmountSpan.textContent = xct;
+            totalPriceSpan.textContent = `$${usd.toFixed(2)}`;
+            localPriceSpan.textContent = `≈ ${cdf.toLocaleString('fr-FR')} FC`;
+            payAmountSpan.textContent = `$${usd.toFixed(2)}`;
+        }
+
+        amountInput.addEventListener('input', updateAmounts);
+        updateAmounts();
+
+        function selectMethod(method) {
+            document.querySelectorAll('.payment-method-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            document.getElementById(`method-${method}`).classList.add('selected');
+            selectedMethod = method;
+            payBtn.disabled = false;
+        }
+
+        function processPayment() {
+            if (!selectedMethod) {
+                alert('Veuillez sélectionner une méthode de paiement');
+                return;
+            }
+
+            const amount = parseFloat(amountInput.value) || 0;
+            if (amount <= 0) {
+                alert('Veuillez entrer un montant valide');
+                return;
+            }
+
+            // Simuler l'appel à l'API de paiement
+            const paymentData = {
+                method: selectedMethod,
+                amount_xct: amount,
+                amount_usd: amount * xctPrice,
+                currency: 'USD',
+                redirect_url: window.location.origin + '/payment-success.html'
+            };
+
+            // Afficher un message de confirmation (en production, rediriger vers la passerelle)
+            if (confirm(`Confirmer l'achat de ${amount} XCT pour $${(amount * xctPrice).toFixed(2)} via ${selectedMethod} ?`)) {
+                // Simulation - en production, appel API backend
+                fetch('/api/payments/create', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(paymentData)
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        if (data.payment_url) {
+                            window.location.href = data.payment_url;
+                        } else {
+                            alert('✅ Paiement initié avec succès ! Vous serez redirigé vers la page de confirmation.');
+                            setTimeout(() => {
+                                window.location.href = '/payment-success.html';
+                            }, 2000);
+                        }
+                    } else {
+                        alert('❌ Erreur lors du paiement: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Erreur:', error);
+                    // Mode démo
+                    alert('✅ [Mode Démo] Paiement simulé avec succès !');
+                    window.location.href = '/dashboard.html';
+                });
+            }
+        }
+
+        window.selectMethod = selectMethod;
+        window.processPayment = processPayment;
+    </script>
+<script src="js/animations.js"></script><script src="js/particles.js"></script>
+<script src="js/page-transitions.js"></script>
+</body>
+</html>
+
+
+

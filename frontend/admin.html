@@ -1,0 +1,295 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XERUS DRC - Administration ARMCA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #0a0a1a; }
+        .glass { background: rgba(255,255,255,0.03); backdrop-filter: blur(12px); border: 1px solid rgba(255,215,0,0.1); }
+        .sidebar-link { transition: all 0.2s; }
+        .sidebar-link:hover, .sidebar-link.active { background: rgba(255,215,0,0.1); color: #ffd700; border-left: 3px solid #ffd700; }
+        .flag-stripe { height: 3px; background: linear-gradient(90deg, #0072ce 33%, #ffd700 33%, #ffd700 66%, #ce1126 66%); }
+    </style>
+<link rel="stylesheet" href="css/animations.css"></head>
+<body class="text-white flex h-screen overflow-hidden">
+<script src="js/navbar.js"></script>
+    <!-- Sidebar -->
+    <div class="w-72 glass flex flex-col border-r border-white/5">
+        <div class="p-6 border-b border-white/10">
+            <div class="flex items-center space-x-3 mb-3">
+                <i class="fas fa-shield-hal text-2xl text-yellow-400"></i>
+                <h2 class="text-xl font-bold">ARMCA<span class="text-yellow-400"> ADMIN</span></h2>
+            </div>
+            <div class="flag-stripe rounded-full"></div>
+            <p class="text-xs text-gray-400 mt-3">Autorité de Régulation du Marché Carbone</p>
+        </div>
+        
+        
+        
+        <div class="p-4 border-t border-white/10">
+            <div class="flex items-center space-x-3 mb-3">
+                <i class="fas fa-user-circle text-3xl text-yellow-400"></i>
+                <div>
+                    <p class="font-medium" id="adminName">Administrateur</p>
+                    <p class="text-xs text-gray-400">Super Admin ARMCA</p>
+                </div>
+            </div>
+            <a href="index.html" class="block w-full glass text-center py-2 rounded-lg text-sm hover:bg-white/10 transition">
+                <i class="fas fa-sign-out-alt mr-2"></i>Déconnexion
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-1 overflow-y-auto p-8">
+        <!-- Dashboard Section -->
+        <div id="dashboard-section">
+            <div class="flex justify-between items-center mb-6">
+                <div>
+                    <h1 class="text-3xl font-bold">Bonjour, <span class="text-yellow-400" id="greetingName">Président</span></h1>
+                    <p class="text-gray-400">Vue exécutive du Registre National Carbone</p>
+                </div>
+                <div class="glass px-4 py-2 rounded-full">
+                    <i class="far fa-calendar-alt mr-2 text-yellow-400"></i>
+                    <span id="currentDate"></span>
+                </div>
+            </div>
+            
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-4 gap-6 mb-8">
+                <div class="glass rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-2">
+                        <p class="text-gray-400 text-sm">Total Projets</p>
+                        <i class="fas fa-tree text-green-400"></i>
+                    </div>
+                    <p class="text-4xl font-bold text-yellow-400" id="statProjects">37</p>
+                    <p class="text-xs text-gray-500 mt-2">+12 ce mois</p>
+                </div>
+                <div class="glass rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-2">
+                        <p class="text-gray-400 text-sm">Crédits en circulation</p>
+                        <i class="fas fa-coins text-yellow-400"></i>
+                    </div>
+                    <p class="text-4xl font-bold text-yellow-400" id="statCredits">2.4M</p>
+                    <p class="text-xs text-gray-500 mt-2">XCT</p>
+                </div>
+                <div class="glass rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-2">
+                        <p class="text-gray-400 text-sm">Utilisateurs</p>
+                        <i class="fas fa-users text-blue-400"></i>
+                    </div>
+                    <p class="text-4xl font-bold text-yellow-400" id="statUsers">156</p>
+                    <p class="text-xs text-gray-500 mt-2">+23 ce mois</p>
+                </div>
+                <div class="glass rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-2">
+                        <p class="text-gray-400 text-sm">En attente validation</p>
+                        <i class="fas fa-clock text-orange-400"></i>
+                    </div>
+                    <p class="text-4xl font-bold text-orange-400" id="statPending">3</p>
+                    <p class="text-xs text-gray-500 mt-2">Projets</p>
+                </div>
+            </div>
+            
+            <!-- Charts -->
+            <div class="grid grid-cols-2 gap-6 mb-8">
+                <div class="glass rounded-2xl p-6">
+                    <h3 class="text-lg font-bold mb-4">📊 Évolution des crédits (XCT)</h3>
+                    <canvas id="creditsChart" height="200"></canvas>
+                </div>
+                <div class="glass rounded-2xl p-6">
+                    <h3 class="text-lg font-bold mb-4">🌍 Répartition par province</h3>
+                    <canvas id="provincesChart" height="200"></canvas>
+                </div>
+            </div>
+            
+            <!-- Pending Projects Table -->
+            <div class="glass rounded-2xl p-6">
+                <h3 class="text-lg font-bold mb-4">📋 Projets en attente de validation ARMCA</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="border-b border-white/20 text-gray-400 text-sm">
+                                <th class="pb-3">ID</th>
+                                <th class="pb-3">Projet</th>
+                                <th class="pb-3">Province</th>
+                                <th class="pb-3">Ha</th>
+                                <th class="pb-3">tCO₂</th>
+                                <th class="pb-3">Demandeur</th>
+                                <th class="pb-3">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pendingProjectsTable">
+                            <tr class="border-b border-white/10">
+                                <td class="py-3">#001</td>
+                                <td class="py-3">Réserve de Faune à Okapis</td>
+                                <td class="py-3">Ituri</td>
+                                <td class="py-3">13 700</td>
+                                <td class="py-3">450 000</td>
+                                <td class="py-3">Jean Bamanisa</td>
+                                <td class="py-3">
+                                    <button onclick="validateProject(1)" class="bg-green-600 hover:bg-green-700 px-3 py-1 rounded text-sm mr-2">✅ Valider</button>
+                                    <button onclick="rejectProject(1)" class="bg-red-600 hover:bg-red-700 px-3 py-1 rounded text-sm">❌ Rejeter</button>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-white/10">
+                                <td class="py-3">#002</td>
+                                <td class="py-3">Parc National des Virunga</td>
+                                <td class="py-3">Nord-Kivu</td>
+                                <td class="py-3">7 800</td>
+                                <td class="py-3">150 000</td>
+                                <td class="py-3">Marie Mboyo</td>
+                                <td class="py-3">
+                                    <button onclick="validateProject(2)" class="bg-green-600 hover:bg-green-700 px-3 py-1 rounded text-sm mr-2">✅ Valider</button>
+                                    <button onclick="rejectProject(2)" class="bg-red-600 hover:bg-red-700 px-3 py-1 rounded text-sm">❌ Rejeter</button>
+                                </td>
+                            </tr>
+                            <tr class="border-b border-white/10">
+                                <td class="py-3">#003</td>
+                                <td class="py-3">Forêt de Lomami</td>
+                                <td class="py-3">Maniema</td>
+                                <td class="py-3">8 800</td>
+                                <td class="py-3">280 000</td>
+                                <td class="py-3">Pierre Lokwa</td>
+                                <td class="py-3">
+                                    <button onclick="validateProject(3)" class="bg-green-600 hover:bg-green-700 px-3 py-1 rounded text-sm mr-2">✅ Valider</button>
+                                    <button onclick="rejectProject(3)" class="bg-red-600 hover:bg-red-700 px-3 py-1 rounded text-sm">❌ Rejeter</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <!-- Sélecteurs de langue et devise -->
+<div class="flex items-center gap-2 ml-4">
+    <select onchange="changeLanguage(this.value)" class="language-selector glass text-white text-sm px-3 py-1.5 rounded-lg border-0 focus:ring-accent">
+        <option value="fr">🇫🇷 Français</option>
+        <option value="en">🇬🇧 English</option>
+        <option value="ln">🇨🇩 Lingala</option>
+        <option value="sw">🇹🇿 Swahili</option>
+    </select>
+    
+    <select onchange="changeCurrency(this.value)" class="currency-selector glass text-white text-sm px-3 py-1.5 rounded-lg border-0 focus:ring-accent">
+        <option value="USD">$ USD</option>
+        <option value="EUR">€ EUR</option>
+        <option value="CDF">FC CDF</option>
+        <option value="XCT">XCT</option>
+    </select>
+</div>
+        
+        <!-- Other sections (hidden by default) -->
+        <div id="projects-section" class="hidden">
+            <h2 class="text-2xl font-bold mb-6">🌳 Gestion des Projets</h2>
+            <p class="text-gray-400">Interface complète de gestion des projets carbone</p>
+        </div>
+        <div id="users-section" class="hidden">
+            <h2 class="text-2xl font-bold mb-6">👥 Gestion des Utilisateurs</h2>
+            <p class="text-gray-400">Interface de gestion des comptes utilisateurs</p>
+        </div>
+        <div id="transactions-section" class="hidden">
+            <h2 class="text-2xl font-bold mb-6">💰 Registre des Transactions</h2>
+            <p class="text-gray-400">Historique complet des transactions XCT</p>
+        </div>
+        <div id="logs-section" class="hidden">
+            <h2 class="text-2xl font-bold mb-6">📋 Audit et Logs Système</h2>
+            <p class="text-gray-400">Traçabilité complète des actions</p>
+        </div>
+        <div id="settings-section" class="hidden">
+            <h2 class="text-2xl font-bold mb-6">⚙️ Paramètres Système</h2>
+            <p class="text-gray-400">Configuration de la plateforme</p>
+        </div>
+    </div>
+
+    <script>
+        // Check auth
+        const user = JSON.parse(localStorage.getItem('xerus_user') || '{}');
+        if (!user.full_name) {
+            window.location.href = 'login.html';
+        }
+        
+        document.getElementById('adminName').textContent = user.full_name || 'Administrateur';
+        document.getElementById('greetingName').textContent = user.full_name || 'Président';
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('fr-FR', { year: 'numeric', month: 'long', day: 'numeric' });
+        
+        // Charts
+        const ctx1 = document.getElementById('creditsChart').getContext('2d');
+        new Chart(ctx1, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sep', 'Oct', 'Nov', 'Déc'],
+                datasets: [{
+                    label: 'XCT émis (milliers)',
+                    data: [120, 145, 178, 210, 256, 312, 398, 456, 534, 678, 789, 945],
+                    borderColor: '#ffd700',
+                    backgroundColor: 'rgba(255,215,0,0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: { responsive: true, plugins: { legend: { labels: { color: '#fff' } } } }
+        });
+        
+        const ctx2 = document.getElementById('provincesChart').getContext('2d');
+        new Chart(ctx2, {
+            type: 'doughnut',
+            data: {
+                labels: ['Tshopo', 'Équateur', 'Maï-Ndombe', 'Tshuapa', 'Ituri', 'Autres'],
+                datasets: [{
+                    data: [28, 22, 18, 12, 10, 10],
+                    backgroundColor: ['#ffd700', '#ffed4e', '#1a4d1a', '#2e7d32', '#4caf50', '#81c784'],
+                    borderWidth: 0
+                }]
+            },
+            options: { responsive: true, plugins: { legend: { position: 'bottom', labels: { color: '#fff' } } } }
+        });
+        
+        // Section switching
+        function showSection(section) {
+            document.querySelectorAll('[id$="-section"]').forEach(s => s.classList.add('hidden'));
+            document.getElementById(section + '-section').classList.remove('hidden');
+            
+            document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+            event.target.closest('.sidebar-link').classList.add('active');
+        }
+        
+        function validateProject(id) {
+            if (confirm('Valider ce projet ? Les crédits XCT seront tokenisés.')) {
+                alert('✅ Projet #' + id + ' validé ! Tokenisation en cours...');
+                location.reload();
+            }
+        }
+        
+        function rejectProject(id) {
+            const reason = prompt('Raison du rejet :');
+            if (reason) {
+                alert('❌ Projet #' + id + ' rejeté. Raison : ' + reason);
+                location.reload();
+            }
+        }
+    </script>
+<script src="js/chatbot-widget.js"></script><script src="js/micro-interactions.js"></script><script src="js/animations.js"></script><script src="js/particles.js"></script>
+<script src="js/page-transitions.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

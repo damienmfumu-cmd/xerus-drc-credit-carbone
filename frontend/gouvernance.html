@@ -1,0 +1,208 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XERUS DRC - Gouvernance & ARMCA</title>
+    <meta name="description" content="Autorité de Régulation du Marché Carbone - Décret n°23/22 du 14 juin 2023">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .legal-badge { background: linear-gradient(135deg, #1a4d1a, #0a2f0a); border: 1px solid #ffd700; }
+        .org-node { background: rgba(255,215,0,0.05); border: 2px solid rgba(255,215,0,0.3); border-radius: 16px; padding: 20px; text-align: center; transition: all 0.3s; cursor: pointer; }
+        .org-node:hover { background: rgba(255,215,0,0.15); border-color: #ffd700; transform: scale(1.02); }
+        .timeline-item { position: relative; padding-left: 30px; padding-bottom: 25px; }
+        .timeline-item::before { content: ''; position: absolute; left: 8px; top: 8px; width: 12px; height: 12px; background: #ffd700; border-radius: 50%; border: 2px solid #0a0a1a; z-index: 1; }
+        .timeline-item::after { content: ''; position: absolute; left: 13px; top: 20px; bottom: -20px; width: 2px; background: linear-gradient(to bottom, #ffd700, #1a4d1a); }
+        .timeline-item:last-child::after { display: none; }
+    </style>
+<link rel="stylesheet" href="css/animations.css"></head>
+<body class="text-white">
+<script src="js/navbar.js"></script>
+
+    
+
+    <!-- Hero -->
+    <section class="pt-32 pb-16 px-6 bg-gradient-to-b from-dark to-secondary">
+        <div class="container mx-auto text-center">
+            <div class="legal-badge inline-flex items-center gap-2 px-5 py-2 rounded-full mb-6">
+                <i class="fas fa-gavel text-yellow-400"></i>
+                <span class="text-yellow-400 text-sm font-semibold">RÉPUBLIQUE DÉMOCRATIQUE DU CONGO</span>
+                <i class="fas fa-scroll text-yellow-400"></i>
+            </div>
+            <h1 class="text-5xl md:text-6xl font-bold font-serif mb-4">Autorité de Régulation du <span class="gradient-text">Marché Carbone</span></h1>
+            <p class="text-2xl text-yellow-400 mb-4">ARMCA</p>
+            <p class="text-xl text-gray-300 max-w-3xl mx-auto">Créée par le <span class="font-bold text-white">Décret n°23/22 du 14 juin 2023</span>, l'ARMCA garantit la transparence et l'intégrité du marché carbone congolais.</p>
+        </div>
+    </section>
+
+    <!-- Décret Officiel -->
+    <section class="py-8 px-6">
+        <div class="container mx-auto">
+            <div class="glass-card rounded-2xl p-6 bg-gradient-to-r from-primary/30 to-dark flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-4"><div class="w-16 h-16 bg-yellow-400/20 rounded-2xl flex items-center justify-center"><i class="fas fa-scroll text-4xl text-yellow-400"></i></div><div><h3 class="text-xl font-bold">Décret n°23/22 du 14 juin 2023</h3><p class="text-gray-400">Portant création, organisation et fonctionnement de l'ARMCA</p></div></div>
+                <div class="flex gap-3"><button onclick="viewDecree()" class="glass px-5 py-2 rounded-full text-sm hover:bg-white/10"><i class="fas fa-eye mr-2"></i>Consulter</button><button onclick="downloadDecree()" class="bg-yellow-400 text-black px-5 py-2 rounded-full text-sm font-medium hover:bg-yellow-300"><i class="fas fa-download mr-2"></i>Télécharger PDF</button></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Missions et Répartition -->
+    <section class="py-12 px-6">
+        <div class="container mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="glass-card rounded-2xl p-8 text-center">
+                    <div class="w-20 h-20 mx-auto mb-4 bg-blue-500/20 rounded-2xl flex items-center justify-center"><i class="fas fa-balance-scale text-4xl text-blue-400"></i></div>
+                    <h3 class="text-xl font-bold mb-4">Régulation</h3>
+                    <p class="text-gray-400">Superviser et réguler le marché carbone national, valider les méthodologies et délivrer les crédits XCT.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-8 text-center">
+                    <div class="w-20 h-20 mx-auto mb-4 bg-green-500/20 rounded-2xl flex items-center justify-center"><i class="fas fa-check-circle text-4xl text-green-400"></i></div>
+                    <h3 class="text-xl font-bold mb-4">Certification</h3>
+                    <p class="text-gray-400">Garantir la qualité environnementale des crédits carbone via des audits indépendants et l'IA.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-8 text-center">
+                    <div class="w-20 h-20 mx-auto mb-4 bg-yellow-500/20 rounded-2xl flex items-center justify-center"><i class="fas fa-chart-pie text-4xl text-yellow-400"></i></div>
+                    <h3 class="text-xl font-bold mb-4">Répartition Équitable</h3>
+                    <p class="text-gray-400">Assurer la distribution des revenus selon le Décret : 50% Trésor, 25% Provinces, 25% FONAREDD.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Répartition des Revenus (Graphique + Détail) -->
+    <section class="py-12 px-6 bg-dark/30">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-8">Répartition des Revenus Carbone</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <div class="glass-card rounded-2xl p-8">
+                    <canvas id="revenueChart" height="300"></canvas>
+                </div>
+                <div class="space-y-4">
+                    <div class="glass rounded-xl p-5"><div class="flex items-center justify-between"><span class="text-lg font-medium"><span class="w-3 h-3 bg-blue-500 rounded-full inline-block mr-2"></span>Trésor Public</span><span class="text-2xl font-bold text-blue-400">50%</span></div><p class="text-gray-400 text-sm mt-2">Financement des politiques publiques, infrastructures et services sociaux.</p></div>
+                    <div class="glass rounded-xl p-5"><div class="flex items-center justify-between"><span class="text-lg font-medium"><span class="w-3 h-3 bg-green-500 rounded-full inline-block mr-2"></span>Provinces & ETD</span><span class="text-2xl font-bold text-green-400">25%</span></div><p class="text-gray-400 text-sm mt-2">Développement local, projets communautaires et gestion décentralisée.</p></div>
+                    <div class="glass rounded-xl p-5"><div class="flex items-center justify-between"><span class="text-lg font-medium"><span class="w-3 h-3 bg-yellow-500 rounded-full inline-block mr-2"></span>FIPE / FONAREDD</span><span class="text-2xl font-bold text-yellow-400">25%</span></div><p class="text-gray-400 text-sm mt-2">Fonds dédiés à la conservation, reforestation et stratégie REDD+.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Organigramme ARMCA -->
+    <section class="py-12 px-6">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-8">Structure Organisationnelle</h2>
+            <div class="glass-card rounded-2xl p-8">
+                <div class="flex flex-col items-center">
+                    <!-- Niveau 1 -->
+                    <div class="org-node w-64" onclick="showDetail('presidence')"><i class="fas fa-crown text-3xl text-yellow-400 mb-2"></i><h4 class="font-bold text-lg">Présidence de la République</h4><p class="text-gray-400 text-xs">Autorité de Tutelle</p></div>
+                    <div class="w-0.5 h-8 bg-yellow-400"></div>
+                    <!-- Niveau 2 -->
+                    <div class="org-node w-80" onclick="showDetail('armca')"><i class="fas fa-building text-3xl text-yellow-400 mb-2"></i><h4 class="font-bold text-lg">ARMCA - Direction Générale</h4><p class="text-gray-400 text-xs">Organe exécutif</p></div>
+                    <div class="w-0.5 h-8 bg-yellow-400"></div>
+                    <!-- Niveau 3 - Horizontal -->
+                    <div class="flex flex-wrap justify-center gap-4 mt-4">
+                        <div class="org-node w-48" onclick="showDetail('technique')"><i class="fas fa-microchip text-2xl text-blue-400 mb-1"></i><h5 class="font-bold">Direction Technique</h5><p class="text-xs text-gray-400">Méthodologies & Validation</p></div>
+                        <div class="org-node w-48" onclick="showDetail('juridique')"><i class="fas fa-gavel text-2xl text-purple-400 mb-1"></i><h5 class="font-bold">Direction Juridique</h5><p class="text-xs text-gray-400">Conformité & Régulation</p></div>
+                        <div class="org-node w-48" onclick="showDetail('finance')"><i class="fas fa-chart-pie text-2xl text-green-400 mb-1"></i><h5 class="font-bold">Direction Financière</h5><p class="text-xs text-gray-400">Fonds & Revenus</p></div>
+                        <div class="org-node w-48" onclick="showDetail('international')"><i class="fas fa-globe text-2xl text-orange-400 mb-1"></i><h5 class="font-bold">Relations Internationales</h5><p class="text-xs text-gray-400">Partenariats & Marchés</p></div>
+                    </div>
+                </div>
+                <div id="org-detail" class="mt-8 p-5 glass rounded-xl hidden">
+                    <h4 id="detail-title" class="font-bold text-yellow-400 mb-2">Cliquez sur une entité</h4>
+                    <p id="detail-desc" class="text-gray-400">Pour afficher ses missions et responsabilités</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cadre Légal et Partenaires -->
+    <section class="py-12 px-6 bg-dark/30">
+        <div class="container mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass-card rounded-2xl p-6">
+                    <h3 class="text-xl font-bold mb-4 flex items-center"><i class="fas fa-gavel text-blue-400 mr-2"></i>Cadre Légal</h3>
+                    <ul class="space-y-3 text-sm"><li><i class="fas fa-check-circle text-green-400 mr-2"></i>Décret n°23/22 - Création ARMCA</li><li><i class="fas fa-check-circle text-green-400 mr-2"></i>Loi n°11/009 - Protection de l'Environnement</li><li><i class="fas fa-check-circle text-green-400 mr-2"></i>Stratégie Nationale REDD+ 2022-2030</li><li><i class="fas fa-check-circle text-green-400 mr-2"></i>Accord de Paris - Article 6</li></ul>
+                </div>
+                <div class="glass-card rounded-2xl p-6">
+                    <h3 class="text-xl font-bold mb-4 flex items-center"><i class="fas fa-certificate text-purple-400 mr-2"></i>Normes & Standards</h3>
+                    <ul class="space-y-3 text-sm"><li><i class="fas fa-check-circle text-green-400 mr-2"></i>VCS (Verified Carbon Standard)</li><li><i class="fas fa-check-circle text-green-400 mr-2"></i>CCB (Climate, Community & Biodiversity)</li><li><i class="fas fa-check-circle text-green-400 mr-2"></i>Gold Standard</li><li><i class="fas fa-check-circle text-green-400 mr-2"></i>CORSIA (Aviation internationale)</li></ul>
+                </div>
+                <div class="glass-card rounded-2xl p-6">
+                    <h3 class="text-xl font-bold mb-4 flex items-center"><i class="fas fa-handshake text-green-400 mr-2"></i>Partenaires</h3>
+                    <ul class="space-y-3 text-sm"><li><i class="fas fa-check-circle text-green-400 mr-2"></i>Banque Mondiale (FCPF)</li><li><i class="fas fa-check-circle text-green-400 mr-2"></i>CAFI (Initiative pour la Forêt d'Afrique Centrale)</li><li><i class="fas fa-check-circle text-green-400 mr-2"></i>UN-REDD Programme</li><li><i class="fas fa-check-circle text-green-400 mr-2"></i>Union Européenne</li></ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline de Mise en Œuvre -->
+    <section class="py-12 px-6">
+        <div class="container mx-auto max-w-3xl">
+            <h2 class="text-3xl font-bold text-center mb-8">Chronologie de Mise en Œuvre</h2>
+            <div class="glass-card rounded-2xl p-8">
+                <div class="timeline-item"><span class="text-yellow-400 font-bold text-lg">2021</span><h4 class="font-bold">Adoption Stratégie Nationale REDD+</h4><p class="text-gray-400 text-sm">Cadre stratégique pour la réduction des émissions</p></div>
+                <div class="timeline-item"><span class="text-yellow-400 font-bold text-lg">2022</span><h4 class="font-bold">Lettre d'Intention CAFI</h4><p class="text-gray-400 text-sm">Signature avec CAFI pour 500M$ sur 10 ans</p></div>
+                <div class="timeline-item"><span class="text-yellow-400 font-bold text-lg">14 Juin 2023</span><h4 class="font-bold">Décret n°23/22 - Création ARMCA</h4><p class="text-gray-400 text-sm">Création officielle de l'Autorité de Régulation</p></div>
+                <div class="timeline-item"><span class="text-yellow-400 font-bold text-lg">Septembre 2023</span><h4 class="font-bold">Nomination du Directeur Général</h4><p class="text-gray-400 text-sm">Mise en place de l'équipe dirigeante</p></div>
+                <div class="timeline-item"><span class="text-yellow-400 font-bold text-lg">Janvier 2025</span><h4 class="font-bold">Lancement du Registre National Carbone</h4><p class="text-gray-400 text-sm">Mise en service de XERUS DRC</p></div>
+                <div class="timeline-item"><span class="text-yellow-400 font-bold text-lg">2025 - Présent</span><h4 class="font-bold">Opérationnalisation</h4><p class="text-gray-400 text-sm">37 projets validés, 2.4M XCT émis</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="glass border-t border-white/10 py-8 mt-8">
+        <div class="container mx-auto px-6 text-center"><div class="flag-stripe w-24 mx-auto mb-4 rounded-full"></div><p class="text-gray-400 text-sm">&copy; 2025 ARMCA - République Démocratique du Congo</p></div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        AOS.init({ once: true, duration: 800 });
+        
+        // Graphique Répartition
+        new Chart(document.getElementById('revenueChart'), { type: 'doughnut', data: { labels: ['Trésor Public (50%)', 'Provinces & ETD (25%)', 'FIPE / FONAREDD (25%)'], datasets: [{ data: [50, 25, 25], backgroundColor: ['#3b82f6', '#22c55e', '#eab308'], borderWidth: 0, borderRadius: 8 }] }, options: { responsive: true, cutout: '65%', plugins: { legend: { position: 'bottom', labels: { color: '#fff', font: { size: 14 } } } } } });
+
+        // Détails Organigramme
+        const details = {
+            presidence: { title: 'Présidence de la République', desc: 'Autorité de tutelle. Définit les orientations stratégiques nationales et valide les nominations.' },
+            armca: { title: 'ARMCA - Direction Générale', desc: 'Organe exécutif. Régule le marché, valide les projets, délivre les crédits XCT.' },
+            technique: { title: 'Direction Technique', desc: 'Évalue les méthodologies, supervise les audits, garantit l'intégrité scientifique.' },
+            juridique: { title: 'Direction Juridique', desc: 'Assure la conformité réglementaire, élabore les textes, gère le contentieux.' },
+            finance: { title: 'Direction Financière', desc: 'Gère les flux financiers, assure la répartition des revenus, supervise les fonds.' },
+            international: { title: 'Direction des Relations Internationales', desc: 'Coordonne les négociations climatiques, développe les partenariats internationaux.' }
+        };
+        function showDetail(key) {
+            const d = details[key];
+            document.getElementById('detail-title').textContent = d.title;
+            document.getElementById('detail-desc').textContent = d.desc;
+            document.getElementById('org-detail').classList.remove('hidden');
+        }
+        function viewDecree() { alert('📜 Décret n°23/22 du 14 juin 2023\n\nPortant création, organisation et fonctionnement de l\'ARMCA.'); }
+        function downloadDecree() { alert('📥 Téléchargement du Décret n°23/22 (PDF)'); }
+        window.showDetail = showDetail;
+        window.viewDecree = viewDecree;
+        window.downloadDecree = downloadDecree;
+    </script>
+<script src="js/chatbot-widget.js"></script><script src="js/micro-interactions.js"></script><script src="js/animations.js"></script><script src="js/particles.js"></script>
+<script src="js/page-transitions.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

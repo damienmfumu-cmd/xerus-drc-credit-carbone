@@ -1,0 +1,173 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XERUS DRC - Académie Climat RDC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .course-card { transition: all 0.3s; }
+        .course-card:hover { transform: translateY(-8px); border-color: #ffd700; }
+        .progress-bar { height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden; }
+        .progress-fill { height: 100%; background: #ffd700; border-radius: 4px; }
+        .certification-badge { background: linear-gradient(135deg, #ffd700, #1a4d1a); }
+    </style>
+<link rel="stylesheet" href="css/animations.css"></head>
+<body class="text-white bg-dark">
+<script src="js/navbar.js"></script>
+    
+
+    <div class="pt-24 px-6 pb-12">
+        <div class="container mx-auto">
+            <div class="text-center mb-8">
+                <h1 class="text-4xl font-bold mb-2">Académie <span class="gradient-text">Climat RDC</span></h1>
+                <p class="text-gray-400 max-w-3xl mx-auto">Formez-vous gratuitement au marché carbone et devenez un expert certifié XERUS DRC.</p>
+            </div>
+
+            <!-- Statistiques -->
+            <div class="grid grid-cols-3 gap-4 mb-8">
+                <div class="glass-card rounded-xl p-5 text-center">
+                    <i class="fas fa-users text-3xl text-blue-400 mb-2"></i>
+                    <div class="text-2xl font-bold">1,280</div>
+                    <p class="text-gray-400 text-sm">Apprenants inscrits</p>
+                </div>
+                <div class="glass-card rounded-xl p-5 text-center">
+                    <i class="fas fa-book-open text-3xl text-green-400 mb-2"></i>
+                    <div class="text-2xl font-bold">12</div>
+                    <p class="text-gray-400 text-sm">Modules disponibles</p>
+                </div>
+                <div class="glass-card rounded-xl p-5 text-center">
+                    <i class="fas fa-certificate text-3xl text-yellow-400 mb-2"></i>
+                    <div class="text-2xl font-bold">156</div>
+                    <p class="text-gray-400 text-sm">Experts certifiés</p>
+                </div>
+            </div>
+
+            <!-- Modules de formation gratuits -->
+            <h3 class="text-2xl font-bold mb-4"><i class="fas fa-play-circle text-yellow-400 mr-2"></i>Modules Gratuits</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <div class="course-card glass-card rounded-xl overflow-hidden">
+                    <div class="h-40 bg-gradient-to-r from-blue-800 to-blue-600 flex items-center justify-center">
+                        <i class="fas fa-leaf text-5xl text-white/30"></i>
+                    </div>
+                    <div class="p-5">
+                        <h4 class="font-bold text-lg mb-2">Introduction au Marché Carbone</h4>
+                        <p class="text-gray-400 text-sm mb-3">Comprendre les bases : crédits carbone, REDD+, marchés volontaires.</p>
+                        <div class="flex items-center gap-2 text-xs text-gray-400 mb-3">
+                            <span><i class="far fa-clock mr-1"></i>45 min</span>
+                            <span><i class="fas fa-video mr-1"></i>4 vidéos</span>
+                        </div>
+                        <div class="progress-bar mb-2"><div class="progress-fill" style="width:0%"></div></div>
+                        <a href="#" class="text-yellow-400 text-sm hover:underline">Commencer →</a>
+                    </div>
+                </div>
+                <div class="course-card glass-card rounded-xl overflow-hidden">
+                    <div class="h-40 bg-gradient-to-r from-green-800 to-green-600 flex items-center justify-center">
+                        <i class="fas fa-file-contract text-5xl text-white/30"></i>
+                    </div>
+                    <div class="p-5">
+                        <h4 class="font-bold text-lg mb-2">Standards et Certification</h4>
+                        <p class="text-gray-400 text-sm mb-3">VCS, CCB, Gold Standard : tout savoir sur les labels.</p>
+                        <div class="flex items-center gap-2 text-xs text-gray-400 mb-3">
+                            <span><i class="far fa-clock mr-1"></i>60 min</span>
+                            <span><i class="fas fa-video mr-1"></i>5 vidéos</span>
+                        </div>
+                        <div class="progress-bar mb-2"><div class="progress-fill" style="width:0%"></div></div>
+                        <a href="#" class="text-yellow-400 text-sm hover:underline">Commencer →</a>
+                    </div>
+                </div>
+                <div class="course-card glass-card rounded-xl overflow-hidden">
+                    <div class="h-40 bg-gradient-to-r from-purple-800 to-purple-600 flex items-center justify-center">
+                        <i class="fas fa-chart-line text-5xl text-white/30"></i>
+                    </div>
+                    <div class="p-5">
+                        <h4 class="font-bold text-lg mb-2">Utiliser la Plateforme XERUS</h4>
+                        <p class="text-gray-400 text-sm mb-3">Acheter, staker, bridger des XCT : guide complet.</p>
+                        <div class="flex items-center gap-2 text-xs text-gray-400 mb-3">
+                            <span><i class="far fa-clock mr-1"></i>30 min</span>
+                            <span><i class="fas fa-video mr-1"></i>3 vidéos</span>
+                        </div>
+                        <div class="progress-bar mb-2"><div class="progress-fill" style="width:0%"></div></div>
+                        <a href="#" class="text-yellow-400 text-sm hover:underline">Commencer →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Programme de Certification -->
+            <div class="certification-badge rounded-2xl p-8 mb-12">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h3 class="text-3xl font-bold mb-4">Devenez "Expert XERUS" Certifié</h3>
+                        <p class="text-gray-200 mb-4">Un programme de certification reconnu par l'ARMCA pour les professionnels du carbone.</p>
+                        <ul class="space-y-2 mb-6">
+                            <li><i class="fas fa-check-circle text-green-400 mr-2"></i>Accès à tous les modules avancés</li>
+                            <li><i class="fas fa-check-circle text-green-400 mr-2"></i>Examen en ligne avec certification</li>
+                            <li><i class="fas fa-check-circle text-green-400 mr-2"></i>Badge numérique vérifiable</li>
+                            <li><i class="fas fa-check-circle text-green-400 mr-2"></i>Inscription au réseau d'experts</li>
+                        </ul>
+                        <button onclick="enrollCertification()" class="bg-yellow-400 text-black px-8 py-3 rounded-full font-bold hover:bg-yellow-300 transition">
+                            <i class="fas fa-graduation-cap mr-2"></i>S'inscrire (199$)
+                        </button>
+                    </div>
+                    <div class="text-center">
+                        <i class="fas fa-award text-8xl text-yellow-400 mb-4"></i>
+                        <div class="glass rounded-xl p-4 inline-block">
+                            <p class="text-sm">Prochaine session d'examen</p>
+                            <p class="text-2xl font-bold">15 Mai 2026</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Témoignages d'apprenants -->
+            <h3 class="text-2xl font-bold mb-4"><i class="fas fa-star text-yellow-400 mr-2"></i>Ils ont suivi la formation</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass-card rounded-xl p-5">
+                    <i class="fas fa-quote-left text-2xl text-yellow-400 mb-2 opacity-50"></i>
+                    <p class="text-gray-300 text-sm mb-4">"Grâce à l'Académie XERUS, j'ai pu monter mon projet REDD+ et obtenir la certification."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-yellow-400/20 rounded-full flex items-center justify-center"><i class="fas fa-user"></i></div>
+                        <div><p class="font-medium">M. Kabongo</p><p class="text-xs text-gray-400">Porteur de projet, Tshopo</p></div>
+                    </div>
+                </div>
+                <div class="glass-card rounded-xl p-5">
+                    <i class="fas fa-quote-left text-2xl text-yellow-400 mb-2 opacity-50"></i>
+                    <p class="text-gray-300 text-sm mb-4">"La certification Expert XERUS a boosté ma carrière. Je suis maintenant auditeur carbone."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-yellow-400/20 rounded-full flex items-center justify-center"><i class="fas fa-user"></i></div>
+                        <div><p class="font-medium">Mme. Mwamba</p><p class="text-xs text-gray-400">Auditrice, Kinshasa</p></div>
+                    </div>
+                </div>
+                <div class="glass-card rounded-xl p-5">
+                    <i class="fas fa-quote-left text-2xl text-yellow-400 mb-2 opacity-50"></i>
+                    <p class="text-gray-300 text-sm mb-4">"Les modules sont clairs et bien structurés. Parfait pour comprendre le marché carbone."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-yellow-400/20 rounded-full flex items-center justify-center"><i class="fas fa-user"></i></div>
+                        <div><p class="font-medium">Dr. Lufungula</p><p class="text-xs text-gray-400">Chercheur, Yangambi</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    
+    <script>
+        function enrollCertification() {
+            alert("📝 Inscription à la certification Expert XERUS.\nVous allez être redirigé vers la page de paiement.");
+            // Simulation
+        }
+        window.enrollCertification = enrollCertification;
+    </script>
+<script src="js/micro-interactions.js"></script><script src="js/animations.js"></script><script src="js/particles.js"></script>
+<script src="js/page-transitions.js"></script>
+</body>
+</html>
+
+
+
+
+
+

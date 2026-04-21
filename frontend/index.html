@@ -1,0 +1,176 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XERUS DRC - Registre National Carbone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body { background: #0a0a1a; }
+        .hero-bg { background: radial-gradient(circle at 30% 40%, #0a2f0a, #0a0a1a); position: relative; }
+        .hero-bg::before { content: ''; position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?q=80&w=2070') center/cover; opacity: 0.1; }
+        .stat-card { background: rgba(10,47,10,0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255,215,0,0.2); }
+        .feature-card { transition: all 0.3s; }
+        .feature-card:hover { transform: translateY(-8px); border-color: #ffd700; }
+        .partner-logo { filter: grayscale(1); opacity: 0.6; transition: 0.3s; }
+        .partner-logo:hover { filter: grayscale(0); opacity: 1; }
+    </style>
+<link rel="stylesheet" href="css/animations.css"></head>
+<body class="text-white font-sans">
+<script src="js/navbar.js"></script>
+
+<!-- Navigation (identique à toutes les pages) -->
+
+
+<!-- Hero Section -->
+<section class="hero-bg pt-32 pb-20 px-6 min-h-screen flex items-center">
+    <div class="container mx-auto relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div data-aos="fade-right">
+                <div class="glass inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6">
+                    <i class="fas fa-leaf text-yellow-400"></i>
+                    <span class="text-yellow-400 text-sm font-semibold">RÉPUBLIQUE DÉMOCRATIQUE DU CONGO</span>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold font-serif mb-6 leading-tight">
+                    RDC Carbon Credit<br>
+                    <span class="gradient-text">Registry</span>
+                </h1>
+                <p class="text-xl text-gray-300 mb-8 max-w-xl">
+                    Plateforme officielle de certification, tokenisation et commercialisation transparente des crédits carbone forestiers du Bassin du Congo.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+    <a href="plateforme.html" class="btn-primary text-black px-8 py-4 rounded-full font-bold hover:bg-yellow-300 transition flex items-center justify-center gap-2"><i class="fas fa-chart-line"></i>Accéder à la Plateforme</a>
+    <a href="solution.html" class="btn-outline rounded-full font-bold hover:bg-white/10 transition flex items-center justify-center gap-2"><i class="fas fa-play-circle"></i>Découvrir la Solution</a>
+</div>
+                <div class="grid grid-cols-3 gap-4 mt-12">
+                    <div class="stat-card rounded-xl p-4 text-center">
+                        <div class="text-3xl font-bold text-yellow-400"><span class="counter animate-pulse-slow" data-target="200">0</span>M</div>
+                        <p class="text-gray-300 text-sm">Hectares protégés</p>
+                    </div>
+                    <div class="stat-card rounded-xl p-4 text-center">
+                        <div class="text-3xl font-bold text-yellow-400"><span class="counter animate-pulse-slow" data-target="33.5">0</span>M</div>
+                        <p class="text-gray-300 text-sm">tCO₂/an évitées</p>
+                    </div>
+                    <div class="stat-card rounded-xl p-4 text-center">
+                        <div class="text-3xl font-bold text-yellow-400"><span class="counter animate-pulse-slow" data-target="52">0</span></div>
+                        <p class="text-gray-300 text-sm">Communautés</p>
+                    </div>
+                </div>
+            </div>
+            <div class="relative" data-aos="fade-left">
+                <div class="glass-card shiny-card card-3d card-hover rounded-3xl p-8">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="font-bold text-lg">Marché XCT en direct</h3>
+                        <span class="text-green-400 text-sm"><i class="fas fa-circle text-xs mr-1"></i>Live</span>
+                    </div>
+                    <div class="flex items-baseline gap-3 mb-4">
+                        <span class="text-4xl font-bold text-yellow-400">$4.12</span>
+                        <span class="text-green-400">+3.2%</span>
+                    </div>
+                    <canvas id="miniChart" height="100"></canvas>
+                    <div class="grid grid-cols-3 gap-2 mt-4 text-center text-sm">
+                        <div><p class="text-gray-400">Volume 24h</p><p class="font-bold">$2.1M</p></div>
+                        <div><p class="text-gray-400">Market Cap</p><p class="font-bold">$15.8M</p></div>
+                        <div><p class="text-gray-400">Staking APY</p><p class="font-bold text-green-400">12.5%</p></div>
+                    </div>
+                    <a href="plateforme.html" class="block w-full mt-6 btn-primary text-black py-3 rounded-xl font-bold text-center hover:bg-yellow-300">Acheter XCT</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Partenaires -->
+<section class="py-12 border-y border-white/10">
+    <div class="container mx-auto">
+        <p class="text-center text-gray-400 text-sm mb-8">SOUTENU PAR</p>
+        <div class="flex flex-wrap justify-center items-center gap-12">
+            <div class="partner-logo text-2xl font-bold"><i class="fas fa-globe mr-2"></i>CAFI</div>
+            <div class="partner-logo text-2xl font-bold"><i class="fas fa-university mr-2"></i>Banque Mondiale</div>
+            <div class="partner-logo text-2xl font-bold"><i class="fas fa-leaf mr-2"></i>UN-REDD</div>
+            <div class="partner-logo text-2xl font-bold"><i class="fab fa-ethereum mr-2"></i>Polygon</div>
+            <div class="partner-logo text-2xl font-bold"><i class="fas fa-network-wired mr-2"></i>Hedera</div>
+        </div>
+    </div>
+</section>
+
+<!-- Technologies -->
+<section class="py-20 px-6">
+    <div class="container mx-auto">
+        <div class="text-center mb-12" data-aos="fade-up">
+            <span class="text-yellow-400 text-sm font-semibold tracking-wider">TECHNOLOGIES DE POINTE</span>
+            <h2 class="text-4xl md:text-5xl font-bold font-serif mt-2">Innovation au service du climat</h2>
+            <div class="w-24 h-1 btn-primary mx-auto mt-6 rounded-full"></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div class="feature-card glass-card shiny-card card-3d card-hover rounded-2xl p-8 text-center" data-aos="fade-up">
+                <div class="w-20 h-20 mx-auto mb-6 rounded-2xl btn-primary/10 flex items-center justify-center"><i class="fas fa-link text-4xl text-yellow-400"></i></div>
+                <h3 class="text-xl font-bold mb-3">Blockchain</h3>
+                <p class="text-gray-400">Traçabilité absolue. 1 XCT = 1 tonne CO₂ tokenisée sur Polygon.</p>
+            </div>
+            <div class="feature-card glass-card shiny-card card-3d card-hover rounded-2xl p-8 text-center" data-aos="fade-up" data-aos-delay="100">
+                <div class="w-20 h-20 mx-auto mb-6 rounded-2xl bg-green-400/10 flex items-center justify-center"><i class="fas fa-brain text-4xl text-green-400"></i></div>
+                <h3 class="text-xl font-bold mb-3">IA</h3>
+                <p class="text-gray-400">Surveillance satellite par deep learning. Précision 97.8%.</p>
+            </div>
+            <div class="feature-card glass-card shiny-card card-3d card-hover rounded-2xl p-8 text-center" data-aos="fade-up" data-aos-delay="200">
+                <div class="w-20 h-20 mx-auto mb-6 rounded-2xl bg-blue-400/10 flex items-center justify-center"><i class="fas fa-satellite text-4xl text-blue-400"></i></div>
+                <h3 class="text-xl font-bold mb-3">dMRV</h3>
+                <p class="text-gray-400">Mesure, Rapportage et Vérification digitaux en temps réel.</p>
+            </div>
+            <div class="feature-card glass-card shiny-card card-3d card-hover rounded-2xl p-8 text-center" data-aos="fade-up" data-aos-delay="300">
+                <div class="w-20 h-20 mx-auto mb-6 rounded-2xl bg-purple-400/10 flex items-center justify-center"><i class="fas fa-shield-alt text-4xl text-purple-400"></i></div>
+                <h3 class="text-xl font-bold mb-3">ARMCA</h3>
+                <p class="text-gray-400">Régulation par l'Autorité de Régulation du Marché Carbone.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="glass border-t border-white/10 py-8 mt-8">
+    <div class="container mx-auto px-6 text-center text-gray-400 text-sm">
+        <div class="flag-stripe w-24 mx-auto mb-4 rounded-full"></div>
+        <p>&copy; 2025 XERUS DRC - République Démocratique du Congo</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/countup.js@2.8.0/dist/countUp.umd.js"></script>
+
+<script src="js/chatbot-widget.js"></script>
+<script>
+    AOS.init({ once: true, duration: 800 });
+    // Compteurs
+    document.querySelectorAll('.counter').forEach(c => {
+        const target = parseFloat(c.dataset.target);
+        const countUp = new countUp.CountUp(c, target, { duration: 2 });
+        if (!countUp.error) countUp.start();
+    });
+    // Mini graphique
+    const ctx = document.getElementById('miniChart').getContext('2d');
+    new Chart(ctx, { type: 'line', data: { labels: ['','','','','','',''], datasets: [{ data: [3.85,3.92,3.88,4.05,4.12,4.08,4.12], borderColor: '#ffd700', tension: 0.3, pointRadius: 0 }] }, options: { plugins: { legend: { display: false } }, scales: { x: { display: false }, y: { display: false } } } });
+</script>
+<script src="js/micro-interactions.js"></script><script src="js/animations.js"></script><script src="js/particles.js"></script>
+<script src="js/page-transitions.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,63 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>XERUS DRC - Vote Ultra-Premium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css"></head>
+<body class="text-white">
+<script src="js/navbar.js"></script>
+    <!-- Navigation injectée par app.js -->
+
+    <div class="pt-24 px-6 pb-12">
+        <div class="container mx-auto max-w-5xl">
+            <div class="text-center mb-8"><h1 class="text-4xl font-bold mb-2">Vote <span class="gradient-text">Communautaire</span></h1><p class="text-gray-400">1 XCT = 1 voix • Gouvernance décentralisée</p></div>
+            
+            <div class="grid grid-cols-4 gap-4 mb-8">
+                <div class="glass-card rounded-xl p-4 text-center"><i class="fas fa-users text-2xl text-blue-400"></i><div class="text-2xl font-bold text-yellow-400">2,847</div><p class="text-xs">Votants</p></div>
+                <div class="glass-card rounded-xl p-4 text-center"><i class="fas fa-check-circle text-2xl text-green-400"></i><div class="text-2xl font-bold text-yellow-400">15</div><p class="text-xs">Adoptées</p></div>
+                <div class="glass-card rounded-xl p-4 text-center"><i class="fas fa-hourglass-half text-2xl text-orange-400"></i><div class="text-2xl font-bold text-yellow-400">4</div><p class="text-xs">En cours</p></div>
+                <div class="glass-card rounded-xl p-4 text-center"><i class="fas fa-coins text-2xl text-yellow-400"></i><div class="text-2xl font-bold text-yellow-400">1.2M</div><p class="text-xs">XCT en vote</p></div>
+            </div>
+
+            <h3 class="font-bold mb-4"><i class="fas fa-fire text-yellow-400 mr-2"></i>Votes en cours</h3>
+            <div class="space-y-4 mb-8">
+                <div class="glass-card rounded-xl p-6"><div class="flex justify-between mb-3"><div><h4 class="font-bold text-lg">📚 Construction école à Inongo</h4><p class="text-gray-400 text-sm">Budget: 2,000 XCT • Fin: 12 jours</p></div><span class="bg-green-500/20 text-green-400 px-3 py-1 rounded-full text-xs">Actif</span></div><div class="h-10 bg-white/10 rounded-full overflow-hidden mb-2"><div class="h-full bg-green-500 rounded-full flex items-center pl-3 font-bold" style="width:68%">68% (4,250 XCT)</div></div><div class="flex gap-3"><button onclick="alert('✅ Vote POUR enregistré !')" class="bg-green-600 hover:bg-green-700 px-4 py-2 rounded-full text-sm">✅ Voter POUR</button><button onclick="alert('❌ Vote CONTRE enregistré !')" class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded-full text-sm">❌ Voter CONTRE</button></div></div>
+                <div class="glass-card rounded-xl p-6"><div class="flex justify-between mb-3"><div><h4 class="font-bold text-lg">💧 Forage puits à Bikoro</h4><p class="text-gray-400 text-sm">Budget: 1,500 XCT • Fin: 3 jours</p></div><span class="bg-orange-500/20 text-orange-400 px-3 py-1 rounded-full text-xs">Urgent</span></div><div class="h-10 bg-white/10 rounded-full overflow-hidden mb-2"><div class="h-full bg-green-500 rounded-full flex items-center pl-3 font-bold" style="width:82%">82% (5,120 XCT)</div></div><div class="flex gap-3"><button onclick="alert('✅ Vote POUR enregistré !')" class="bg-green-600 px-4 py-2 rounded-full text-sm">✅ Voter POUR</button><button onclick="alert('❌ Vote CONTRE enregistré !')" class="bg-red-600 px-4 py-2 rounded-full text-sm">❌ Voter CONTRE</button></div></div>
+                <div class="glass-card rounded-xl p-6"><div class="flex justify-between mb-3"><div><h4 class="font-bold text-lg">☀️ Électrification Yangambi</h4><p class="text-gray-400 text-sm">Budget: 3,000 XCT • Fin: 27 jours</p></div><span class="bg-green-500/20 text-green-400 px-3 py-1 rounded-full text-xs">Actif</span></div><div class="h-10 bg-white/10 rounded-full overflow-hidden mb-2"><div class="h-full bg-green-500 rounded-full flex items-center pl-3 font-bold" style="width:45%">45% (2,810 XCT)</div></div><div class="flex gap-3"><button onclick="alert('✅ Vote POUR enregistré !')" class="bg-green-600 px-4 py-2 rounded-full text-sm">✅ Voter POUR</button><button onclick="alert('❌ Vote CONTRE enregistré !')" class="bg-red-600 px-4 py-2 rounded-full text-sm">❌ Voter CONTRE</button></div></div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-8">
+                <div class="glass-card rounded-2xl p-6"><h3 class="font-bold mb-4"><i class="fas fa-check-circle text-green-400 mr-2"></i>Propositions adoptées</h3><div class="space-y-2"><div class="flex justify-between"><span>🌱 Reboisement communautaire</span><span class="text-green-400">5,000 XCT</span></div><div class="flex justify-between"><span>💡 Éclairage solaire</span><span class="text-green-400">2,500 XCT</span></div></div></div>
+                <div class="glass-card rounded-2xl p-6"><h3 class="font-bold mb-4"><i class="fas fa-chart-pie text-yellow-400 mr-2"></i>Participation</h3><canvas id="participationChart" height="150"></canvas></div>
+            </div>
+
+            <div class="mt-8 text-center"><button onclick="alert('Formulaire de proposition')" class="bg-yellow-400 text-black px-8 py-3 rounded-full font-medium"><i class="fas fa-lightbulb mr-2"></i>Soumettre une proposition</button></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        new Chart(document.getElementById('participationChart'), { type:'line', data:{ labels:['Jan','Fév','Mar','Avr','Mai','Juin'], datasets:[{ label:'Votants', data:[1200,1450,1800,2100,2500,2847], borderColor:'#ffd700', backgroundColor:'rgba(255,215,0,0.1)', tension:0.4, fill:true }] }, options:{ responsive:true, plugins:{ legend:{ labels:{ color:'#fff' } } } } });
+    </script>
+<script src="js/chatbot-widget.js"></script><script src="js/micro-interactions.js"></script><script src="js/animations.js"></script><script src="js/particles.js"></script>
+<script src="js/page-transitions.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

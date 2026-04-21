@@ -1,0 +1,204 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XERUS DRC - Connexion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { background: radial-gradient(circle at 80% 20%, #0a2f0a, #0a0a1a); min-height: 100vh; font-family: 'Inter', sans-serif; }
+        .glass-panel { background: rgba(10, 47, 10, 0.3); backdrop-filter: blur(20px); border: 1px solid rgba(255, 215, 0, 0.2); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
+        .input-field { background: rgba(0,0,0,0.3); border: 1px solid rgba(255,215,0,0.2); transition: all 0.3s; }
+        .input-field:focus { border-color: #ffd700; box-shadow: 0 0 0 3px rgba(255,215,0,0.1); outline: none; }
+        .flag-stripe { height: 3px; background: linear-gradient(90deg, #0072ce 33%, #ffd700 33%, #ffd700 66%, #ce1126 66%); }
+        .login-method { cursor: pointer; transition: all 0.3s; }
+        .login-method.active { background: rgba(255,215,0,0.15); border-color: #ffd700; }
+    </style>
+<script src="https://cdn.jsdelivr.net/npm/web3@1.10.0/dist/web3.min.js"></script><link rel="stylesheet" href="css/animations.css"></head>
+<body class="flex items-center justify-center p-6">
+<script src="js/navbar.js"></script>
+    <div class="glass-panel w-full max-w-md p-8 rounded-3xl">
+        <div class="flag-stripe rounded-full mb-8"></div>
+        
+        <div class="text-center mb-6">
+            <a href="index.html" class="inline-block">
+                <div class="w-16 h-16 bg-gradient-to-br from-yellow-400 to-green-800 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg animate-pulse">
+                    <i class="fas fa-leaf text-2xl text-white"></i>
+                </div>
+            </a>
+            <h1 class="text-2xl font-bold text-white">XERUS<span class="text-yellow-400"> DRC</span></h1>
+            <p class="text-gray-400 text-sm mt-1">Portail Sécurisé</p>
+        </div>
+        
+        <!-- Sélecteurs -->
+        <div class="flex justify-end gap-2 mb-4">
+            <select onchange="changeLanguage(this.value)" class="language-selector glass text-white text-xs px-2 py-1 rounded-lg">
+                <option value="fr">🇫🇷 FR</option>
+                <option value="en">🇬🇧 EN</option>
+                <option value="ln">🇨🇩 LN</option>
+                <option value="sw">🇹🇿 SW</option>
+            </select>
+        </div>
+        
+        <!-- Méthodes de connexion -->
+        <div class="flex gap-2 mb-6">
+            <div class="login-method active flex-1 glass rounded-xl p-3 text-center" onclick="switchMethod('email')">
+                <i class="fas fa-envelope text-accent"></i>
+                <span class="block text-xs mt-1">Email</span>
+            </div>
+            <div class="login-method flex-1 glass rounded-xl p-3 text-center" onclick="switchMethod('wallet')">
+                <i class="fab fa-ethereum text-accent"></i>
+                <span class="block text-xs mt-1">Wallet</span>
+            </div>
+            <div class="login-method flex-1 glass rounded-xl p-3 text-center" onclick="switchMethod('qr')">
+                <i class="fas fa-qrcode text-accent"></i>
+                <span class="block text-xs mt-1">QR Code</span>
+            </div>
+        </div>
+        
+        <form id="loginForm">
+            <!-- Email Login -->
+            <div id="email-login">
+                <div class="mb-4">
+                    <label class="block text-gray-300 text-sm mb-1">Email</label>
+                    <div class="relative">
+                        <i class="fas fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                        <input type="email" id="email" class="input-field w-full rounded-xl py-3 pl-12 pr-4 text-white" placeholder="admin@xerusdrc.cd" value="president@xerusdrc.cd">
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-300 text-sm mb-1">Mot de passe</label>
+                    <div class="relative">
+                        <i class="fas fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                        <input type="password" id="password" class="input-field w-full rounded-xl py-3 pl-12 pr-12 text-white" placeholder="••••••••" value="RDC2025!">
+                        <button type="button" class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400" onclick="togglePassword()">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Wallet Login -->
+            <div id="wallet-login" class="hidden">
+                <div class="mb-6 p-4 glass rounded-xl text-center">
+                    <i class="fab fa-ethereum text-4xl text-accent mb-3"></i>
+                    <p class="text-sm text-gray-300 mb-4">Connectez votre wallet pour vous authentifier</p>
+                    <button type="button" onclick="connectMetaMask()" class="w-full bg-accent/20 border border-accent text-accent py-3 rounded-xl font-medium hover:bg-accent/30 transition">
+                        <i class="fab fa-ethereum mr-2"></i>Connecter MetaMask
+                    </button>
+                </div>
+            </div>
+            
+            <!-- QR Login -->
+            <div id="qr-login" class="hidden">
+                <div class="mb-6 p-4 glass rounded-xl text-center">
+                    <div class="w-48 h-48 mx-auto bg-white rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-qrcode text-6xl text-gray-800"></i>
+                    </div>
+                    <p class="text-sm text-gray-300">Scannez ce code avec l'application XERUS DRC</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center justify-between mb-6">
+                <label class="flex items-center text-gray-400 text-sm">
+                    <input type="checkbox" class="mr-2 rounded bg-white/10 border-white/20 text-accent"> Se souvenir
+                </label>
+                <a href="#" class="text-sm text-accent hover:text-yellow-300">Mot de passe oublié ?</a>
+            </div>
+            
+            <button type="submit" class="w-full bg-gradient-to-r from-yellow-400 to-yellow-600 text-black font-bold py-3 rounded-xl hover:scale-[1.02] transition shadow-lg">
+                <i class="fas fa-sign-in-alt mr-2"></i>SE CONNECTER
+            </button>
+        </form>
+        
+        <p class="text-center text-gray-400 text-sm mt-6">
+            Pas encore de compte ? <a href="register.html" class="text-accent hover:text-yellow-300">S'inscrire</a>
+        </p>
+        
+        <div class="mt-6 pt-6 border-t border-white/10">
+            <p class="text-center text-gray-500 text-xs">
+                <i class="fas fa-shield-alt mr-1 text-accent"></i>
+                Connexion sécurisée SSL • Niveau Présidentiel
+            </p>
+        </div>
+    </div>
+
+    <script src="js/i18n.js"></script>
+    <script>
+        let currentMethod = 'email';
+        
+        function switchMethod(method) {
+            document.querySelectorAll('.login-method').forEach(el => el.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            
+            document.getElementById('email-login').classList.add('hidden');
+            document.getElementById('wallet-login').classList.add('hidden');
+            document.getElementById('qr-login').classList.add('hidden');
+            
+            document.getElementById(`${method}-login`).classList.remove('hidden');
+            currentMethod = method;
+        }
+        
+        function togglePassword() {
+            const input = document.getElementById('password');
+            input.type = input.type === 'password' ? 'text' : 'password';
+        }
+        
+        async function connectMetaMask() {
+            if (window.ethereum) {
+                try {
+                    const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+                    alert(`✅ Wallet connecté : ${accounts[0].substring(0, 10)}...`);
+                } catch (e) {
+                    alert('❌ Connexion annulée');
+                }
+            } else {
+                alert('MetaMask non détecté');
+            }
+        }
+        
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            if (email === 'president@xerusdrc.cd' && password === 'RDC2025!') {
+                localStorage.setItem('xerus_token', 'demo_token_admin');
+                localStorage.setItem('xerus_user', JSON.stringify({ full_name: 'Administrateur ARMCA', role: 'admin' }));
+                window.location.href = 'admin.html';
+            } else if (email && password) {
+                localStorage.setItem('xerus_token', 'demo_token_user');
+                localStorage.setItem('xerus_user', JSON.stringify({ full_name: 'Utilisateur', role: 'user' }));
+                window.location.href = 'dashboard.html';
+            } else {
+                alert('Identifiants invalides');
+            }
+        });
+        
+        window.switchMethod = switchMethod;
+        window.togglePassword = togglePassword;
+        window.connectMetaMask = connectMetaMask;
+    </script>
+<script src="js/chatbot-widget.js"></script><script src="js/micro-interactions.js"></script><script src="js/animations.js"></script><script src="js/particles.js"></script>
+<script src="js/page-transitions.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

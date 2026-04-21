@@ -1,0 +1,88 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>XERUS DRC - Calculateur Carbone Ultra-Premium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css"></head>
+<body class="text-white">
+<script src="js/navbar.js"></script>
+    <!-- Navigation injectée par app.js -->
+
+    <div class="pt-24 px-6 pb-12">
+        <div class="container mx-auto max-w-6xl">
+            <div class="text-center mb-8"><h1 class="text-4xl font-bold mb-2">Calculateur <span class="gradient-text">d'Empreinte Carbone</span></h1><p class="text-gray-400">Estimez votre impact et compensez-le avec XCT</p></div>
+            
+            <div class="grid grid-cols-2 gap-8">
+                <div class="glass-card rounded-2xl p-8">
+                    <h3 class="text-xl font-bold mb-6"><i class="fas fa-sliders-h text-yellow-400 mr-2"></i>Vos données</h3>
+                    <div class="space-y-5">
+                        <div><label class="flex justify-between"><span><i class="fas fa-car mr-2"></i>Transport</span><span class="text-yellow-400" id="transport-val">15,000 km/an</span></label><input type="range" id="transport" min="0" max="50000" value="15000" class="w-full accent-yellow-400"></div>
+                        <div><label class="flex justify-between"><span><i class="fas fa-bolt mr-2"></i>Électricité</span><span class="text-yellow-400" id="energy-val">5,000 kWh/an</span></label><input type="range" id="energy" min="0" max="20000" value="5000" class="w-full accent-yellow-400"></div>
+                        <div><label class="flex justify-between"><span><i class="fas fa-utensils mr-2"></i>Alimentation</span><span class="text-yellow-400" id="food-val">7 repas/sem</span></label><input type="range" id="food" min="0" max="21" value="7" class="w-full accent-yellow-400"></div>
+                        <div><label class="flex justify-between"><span><i class="fas fa-shopping-bag mr-2"></i>Consommation</span><span class="text-yellow-400" id="cons-val">800 €/mois</span></label><input type="range" id="consumption" min="0" max="3000" value="800" class="w-full accent-yellow-400"></div>
+                        <div><label class="flex justify-between"><span><i class="fas fa-plane mr-2"></i>Vols</span><span class="text-yellow-400" id="flight-val">2 vols/an</span></label><input type="range" id="flights" min="0" max="20" value="2" class="w-full accent-yellow-400"></div>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl p-8">
+                    <h3 class="text-xl font-bold mb-6"><i class="fas fa-chart-pie text-yellow-400 mr-2"></i>Résultats</h3>
+                    <canvas id="emissionsChart" height="200"></canvas>
+                    <div class="mt-6 p-5 bg-gradient-to-r from-yellow-400/20 to-green-800/20 rounded-xl text-center"><p class="text-sm opacity-80">Empreinte Carbone Annuelle</p><p class="text-4xl font-bold text-yellow-400" id="total-co2">7.62 tCO₂</p><p class="text-sm mt-2">Équivalent à <span id="tree-equivalent">305 arbres</span></p></div>
+                    <div class="mt-4 glass rounded-xl p-4"><div class="flex justify-between"><span>Compensation recommandée</span><span class="text-2xl font-bold text-yellow-400" id="xct-needed">30.5 XCT</span></div><div class="flex justify-between text-sm text-gray-400"><span>Coût estimé</span><span id="cost-estimate">$125.66</span></div></div>
+                    <button onclick="compensate()" class="w-full mt-4 bg-yellow-400 text-black py-3 rounded-xl font-bold"><i class="fas fa-leaf mr-2"></i>Compenser maintenant</button>
+                </div>
+            </div>
+
+            <div class="mt-8 glass-card rounded-2xl p-6"><h3 class="font-bold mb-4"><i class="fas fa-chart-line mr-2"></i>Comparaison</h3><div class="grid grid-cols-4 gap-4 text-center"><div class="glass rounded-lg p-3"><p class="text-xs">Moyenne RDC</p><p class="text-xl font-bold">0.5 tCO₂</p></div><div class="glass rounded-lg p-3"><p class="text-xs">Moyenne Afrique</p><p class="text-xl font-bold">1.2 tCO₂</p></div><div class="glass rounded-lg p-3"><p class="text-xs">Moyenne Mondiale</p><p class="text-xl font-bold">4.8 tCO₂</p></div><div class="glass rounded-lg p-3 bg-yellow-400/10 border border-yellow-400"><p class="text-xs">Votre empreinte</p><p class="text-xl font-bold text-yellow-400" id="your-footprint">7.62 tCO₂</p></div></div></div>
+        </div>
+    </div>
+
+    <script>
+        let emissionsChart;
+        function initChart() {
+            const ctx = document.getElementById('emissionsChart').getContext('2d');
+            emissionsChart = new Chart(ctx, { type:'doughnut', data:{ labels:['Transport','Électricité','Alimentation','Consommation','Vols'], datasets:[{ data:[2.25,1.15,1.82,2.40,1.50], backgroundColor:['#ffd700','#22c55e','#3b82f6','#eab308','#ef4444'] }] }, options:{ responsive:true, plugins:{ legend:{ position:'bottom', labels:{ color:'#fff' } } } } });
+        }
+        const factors = { transport:0.00015, energy:0.00023, food:0.26, consumption:0.003, flights:0.75 };
+        function updateAll() {
+            const t=+document.getElementById('transport').value, e=+document.getElementById('energy').value, f=+document.getElementById('food').value, c=+document.getElementById('consumption').value, fl=+document.getElementById('flights').value;
+            document.getElementById('transport-val').textContent=t.toLocaleString()+' km/an';
+            document.getElementById('energy-val').textContent=e.toLocaleString()+' kWh/an';
+            document.getElementById('food-val').textContent=f+' repas/sem';
+            document.getElementById('cons-val').textContent=c.toLocaleString()+' €/mois';
+            document.getElementById('flight-val').textContent=fl+' vols/an';
+            const tc=t*factors.transport, ec=e*factors.energy, fc=f*factors.food*52, cc=c*factors.consumption*12, flc=fl*factors.flights, total=tc+ec+fc+cc+flc;
+            emissionsChart.data.datasets[0].data=[tc,ec,fc,cc,flc]; emissionsChart.update();
+            document.getElementById('total-co2').textContent=total.toFixed(2)+' tCO₂';
+            document.getElementById('your-footprint').textContent=total.toFixed(2)+' tCO₂';
+            document.getElementById('tree-equivalent').textContent=Math.round(total*40)+' arbres';
+            document.getElementById('xct-needed').textContent=(total*4).toFixed(1)+' XCT';
+            document.getElementById('cost-estimate').textContent='$'+(total*4*4.12).toFixed(2);
+        }
+        function compensate() { const x=document.getElementById('xct-needed').textContent.split(' ')[0]; if(confirm(`Acheter ${x} XCT pour compenser ?`)) window.location.href='plateforme.html'; }
+        ['transport','energy','food','consumption','flights'].forEach(id=>document.getElementById(id).addEventListener('input',updateAll));
+        initChart(); updateAll();
+        window.compensate = compensate;
+    </script>
+<script src="js/chatbot-widget.js"></script><script src="js/micro-interactions.js"></script><script src="js/animations.js"></script><script src="js/particles.js"></script>
+<script src="js/page-transitions.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

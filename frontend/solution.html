@@ -1,0 +1,320 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XERUS DRC - Notre Solution</title>
+    <meta name="description" content="Blockchain et IA pour la certification des crédits carbone en RDC">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0a2f0a',
+                        secondary: '#1a4d1a',
+                        accent: '#ffd700',
+                        dark: '#0a0a1a',
+                    },
+                    fontFamily: {
+                        'serif': ['Playfair Display', 'serif'],
+                        'sans': ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s infinite',
+                        'glow': 'glow 2s ease-in-out infinite',
+                        'float': 'float 4s ease-in-out infinite',
+                        'scan': 'scan 3s linear infinite',
+                    },
+                    keyframes: {
+                        glow: { '0%,100%': { boxShadow: '0 0 20px rgba(255,215,0,0.3)' }, '50%': { boxShadow: '0 0 40px rgba(255,215,0,0.6)' } },
+                        float: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-10px)' } },
+                        scan: { '0%': { transform: 'translateY(-100%)' }, '100%': { transform: 'translateY(100%)' } },
+                    },
+                },
+            },
+        }
+    </script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        body { background: #0a0a1a; font-family: 'Inter', sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(12px); border: 1px solid rgba(255, 215, 0, 0.15); }
+        .glass-card { background: rgba(10, 10, 26, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255, 215, 0, 0.1); transition: all 0.3s; }
+        .glass-card:hover { border-color: rgba(255, 215, 0, 0.4); transform: translateY(-4px); box-shadow: 0 15px 40px rgba(0,0,0,0.3); }
+        .gradient-text { background: linear-gradient(135deg, #ffd700 0%, #ffed4e 50%, #1a4d1a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .flag-stripe { height: 3px; background: linear-gradient(90deg, #0072ce 33%, #ffd700 33%, #ffd700 66%, #ce1126 66%); }
+        
+        .workflow-step {
+            position: relative;
+            padding-left: 60px;
+        }
+        .workflow-step::before {
+            content: '';
+            position: absolute;
+            left: 24px;
+            top: 40px;
+            bottom: -20px;
+            width: 2px;
+            background: linear-gradient(to bottom, #ffd700, #1a4d1a);
+        }
+        .workflow-step:last-child::before {
+            display: none;
+        }
+        .step-number {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #ffd700, #1a4d1a);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 20px;
+            color: #0a0a1a;
+            border: 3px solid #ffd700;
+            box-shadow: 0 0 20px #ffd70040;
+        }
+        
+        .tech-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 50px;
+            font-size: 14px;
+        }
+    </style>
+<link rel="stylesheet" href="css/animations.css"></head>
+<body class="text-white">
+<script src="js/navbar.js"></script>
+
+    <!-- Navigation -->
+    <!-- Navigation injectée par app.js -->
+
+    <!-- Contenu -->
+    <div class="pt-24 px-6 pb-12">
+        <div class="container mx-auto">
+            <!-- Hero -->
+            <div class="text-center mb-12" data-aos="fade-up">
+                <span class="tech-badge mx-auto mb-4">
+                    <i class="fas fa-microchip text-accent"></i>
+                    <span>BLOCKCHAIN + INTELLIGENCE ARTIFICIELLE</span>
+                </span>
+                <h1 class="text-4xl md:text-6xl font-bold font-serif mb-4">
+                    La technologie au service<br>
+                    <span class="gradient-text">de la forêt congolaise</span>
+                </h1>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    XERUS DRC combine blockchain, IA et IoT pour créer le registre carbone le plus transparent au monde.
+                </p>
+            </div>
+            
+            <!-- Piliers technologiques -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16" data-aos="fade-up">
+                <div class="glass-card rounded-2xl p-8 text-center">
+                    <div class="w-20 h-20 mx-auto mb-6 relative">
+                        <div class="absolute inset-0 bg-accent/20 rounded-2xl animate-pulse"></div>
+                        <i class="fas fa-link text-4xl text-accent relative z-10 mt-5"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Blockchain</h3>
+                    <p class="text-gray-400 mb-4">Tokenisation ERC-20 des crédits carbone. Traçabilité absolue, transactions infalsifiables.</p>
+                    <div class="flex justify-center gap-2">
+                        <span class="glass px-3 py-1 rounded-full text-xs">Ethereum</span>
+                        <span class="glass px-3 py-1 rounded-full text-xs">Smart Contracts</span>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl p-8 text-center">
+                    <div class="w-20 h-20 mx-auto mb-6 relative">
+                        <div class="absolute inset-0 bg-green-500/20 rounded-2xl animate-pulse"></div>
+                        <i class="fas fa-brain text-4xl text-green-400 relative z-10 mt-5"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Intelligence Artificielle</h3>
+                    <p class="text-gray-400 mb-4">Deep Learning pour l'analyse satellite. Détection de la déforestation avec 95% de précision.</p>
+                    <div class="flex justify-center gap-2">
+                        <span class="glass px-3 py-1 rounded-full text-xs">CNN</span>
+                        <span class="glass px-3 py-1 rounded-full text-xs">LSTM</span>
+                        <span class="glass px-3 py-1 rounded-full text-xs">Sentinel-2</span>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl p-8 text-center">
+                    <div class="w-20 h-20 mx-auto mb-6 relative">
+                        <div class="absolute inset-0 bg-blue-500/20 rounded-2xl animate-pulse"></div>
+                        <i class="fas fa-wifi text-4xl text-blue-400 relative z-10 mt-5"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">IoT & Capteurs</h3>
+                    <p class="text-gray-400 mb-4">Réseau de capteurs IoT pour le monitoring en temps réel de la biomasse et du carbone.</p>
+                    <div class="flex justify-center gap-2">
+                        <span class="glass px-3 py-1 rounded-full text-xs">LiDAR</span>
+                        <span class="glass px-3 py-1 rounded-full text-xs">Drones</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Workflow -->
+            <div class="glass-card rounded-3xl p-10 mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-bold text-center mb-12">
+                    <i class="fas fa-diagram-project text-accent mr-3"></i>
+                    Comment ça fonctionne
+                </h2>
+                
+                <div class="max-w-3xl mx-auto">
+                    <div class="workflow-step">
+                        <div class="step-number">1</div>
+                        <h3 class="text-xl font-bold mb-2">Mesure par IA et satellites</h3>
+                        <p class="text-gray-400 mb-4">Analyse quotidienne des images Sentinel-2 pour calculer la biomasse et le stock de carbone. Validation par des algorithmes de deep learning.</p>
+                        <div class="glass rounded-xl p-4 mb-6">
+                            <canvas id="ndviChart" height="100"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="workflow-step">
+                        <div class="step-number">2</div>
+                        <h3 class="text-xl font-bold mb-2">Vérification par l'ARMCA</h3>
+                        <p class="text-gray-400 mb-4">Les données sont vérifiées par l'Autorité de Régulation du Marché Carbone et des auditeurs indépendants accrédités VCS/CCB.</p>
+                    </div>
+                    
+                    <div class="workflow-step">
+                        <div class="step-number">3</div>
+                        <h3 class="text-xl font-bold mb-2">Tokenisation sur Blockchain</h3>
+                        <p class="text-gray-400 mb-4">Chaque tonne de CO₂ vérifiée est convertie en 1 token XCT (ERC-20). Smart contract audité et infalsifiable.</p>
+                        <div class="glass rounded-xl p-4 font-mono text-sm">
+                            <span class="text-green-400">✓ Contract:</span> 0x742d...bEb1<br>
+                            <span class="text-green-400">✓ Standard:</span> ERC-20<br>
+                            <span class="text-green-400">✓ Supply:</span> 2.4M XCT
+                        </div>
+                    </div>
+                    
+                    <div class="workflow-step">
+                        <div class="step-number">4</div>
+                        <h3 class="text-xl font-bold mb-2">Vente et trading transparent</h3>
+                        <p class="text-gray-400 mb-4">Les XCT sont disponibles sur notre plateforme de trading. Toutes les transactions sont publiques sur la blockchain.</p>
+                    </div>
+                    
+                    <div class="workflow-step">
+                        <div class="step-number">5</div>
+                        <h3 class="text-xl font-bold mb-2">Distribution automatique</h3>
+                        <p class="text-gray-400">Les revenus sont automatiquement répartis via smart contracts : 50% Trésor Public, 25% Provinces, 25% Communautés.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Architecture technique -->
+            <div class="glass-card rounded-3xl p-10" data-aos="fade-up">
+                <h2 class="text-3xl font-bold text-center mb-8">
+                    <i class="fas fa-server text-accent mr-3"></i>
+                    Architecture Technique
+                </h2>
+                
+                <div class="flex flex-wrap justify-center gap-4 mb-8">
+                    <div class="glass rounded-2xl p-6 text-center min-w-[150px]">
+                        <i class="fab fa-node text-4xl text-green-400 mb-3"></i>
+                        <h4 class="font-bold">Node.js</h4>
+                        <p class="text-gray-400 text-xs">Backend API</p>
+                    </div>
+                    <div class="glass rounded-2xl p-6 text-center min-w-[150px]">
+                        <i class="fas fa-database text-4xl text-blue-400 mb-3"></i>
+                        <h4 class="font-bold">PostgreSQL</h4>
+                        <p class="text-gray-400 text-xs">Base de données</p>
+                    </div>
+                    <div class="glass rounded-2xl p-6 text-center min-w-[150px]">
+                        <i class="fab fa-ethereum text-4xl text-purple-400 mb-3"></i>
+                        <h4 class="font-bold">Ethereum</h4>
+                        <p class="text-gray-400 text-xs">Blockchain</p>
+                    </div>
+                    <div class="glass rounded-2xl p-6 text-center min-w-[150px]">
+                        <i class="fas fa-robot text-4xl text-orange-400 mb-3"></i>
+                        <h4 class="font-bold">TensorFlow</h4>
+                        <p class="text-gray-400 text-xs">IA/ML</p>
+                    </div>
+                    <div class="glass rounded-2xl p-6 text-center min-w-[150px]">
+                        <i class="fas fa-satellite text-4xl text-yellow-400 mb-3"></i>
+                        <h4 class="font-bold">Sentinel-2</h4>
+                        <p class="text-gray-400 text-xs">Satellite</p>
+                    </div>
+                </div>
+                
+                <div class="glass rounded-xl p-6 text-center">
+                    <p class="text-gray-400">
+                        <i class="fas fa-shield-alt text-accent mr-2"></i>
+                        Architecture validée par l'ARMCA - Conforme aux standards internationaux VCS, CCB et CORSIA.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="glass border-t border-white/10 py-8 mt-12">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flag-stripe w-24 mx-auto mb-4 rounded-full"></div>
+            <p class="text-gray-400 text-sm">&copy; 2025 XERUS DRC - République Démocratique du Congo</p>
+        </div>
+    </footer>
+
+    <script src="js/i18n.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ once: true, duration: 800 });
+        
+        // Graphique NDVI
+        const ctx = document.getElementById('ndviChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin'],
+                datasets: [{
+                    label: 'NDVI',
+                    data: [0.72, 0.74, 0.76, 0.78, 0.77, 0.80],
+                    borderColor: '#22c55e',
+                    backgroundColor: 'rgba(34,197,94,0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { labels: { color: '#fff' } } },
+                scales: {
+                    y: { grid: { color: '#ffffff10' }, ticks: { color: '#9ca3af' } },
+                    x: { ticks: { color: '#9ca3af' } }
+                }
+            }
+        });
+        
+        document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+    </script>
+<script src="js/chatbot-widget.js"></script><script src="js/micro-interactions.js"></script><script src="js/animations.js"></script><script src="js/particles.js"></script>
+<script src="js/page-transitions.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

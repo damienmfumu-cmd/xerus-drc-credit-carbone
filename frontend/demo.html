@@ -1,0 +1,124 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XERUS DRC - Démonstration Guidée</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <style>
+        .slide { display: none; }
+        .slide.active { display: block; animation: fadeIn 0.5s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .demo-controls { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); z-index: 100; }
+    </style>
+</head>
+<body class="text-white bg-dark">
+    <div class="container mx-auto px-6 py-12 max-w-6xl">
+        <!-- Slides -->
+        <div id="slide1" class="slide active">
+            <div class="text-center">
+                <div class="glass inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6"><i class="fas fa-leaf text-yellow-400"></i><span class="text-yellow-400">RÉPUBLIQUE DÉMOCRATIQUE DU CONGO</span></div>
+                <h1 class="text-5xl font-bold mb-4">XERUS DRC</h1>
+                <p class="text-2xl text-gray-300 mb-8">Registre National Carbone</p>
+                <div class="grid grid-cols-3 gap-6 max-w-2xl mx-auto">
+                    <div class="glass-card rounded-xl p-4"><div class="text-3xl font-bold text-yellow-400">200M</div><p>Hectares protégés</p></div>
+                    <div class="glass-card rounded-xl p-4"><div class="text-3xl font-bold text-yellow-400">33.5M</div><p>tCO₂/an évitées</p></div>
+                    <div class="glass-card rounded-xl p-4"><div class="text-3xl font-bold text-yellow-400">52</div><p>Communautés</p></div>
+                </div>
+                <p class="mt-8 text-gray-400">Plateforme officielle de certification, tokenisation et commercialisation des crédits carbone du Bassin du Congo.</p>
+            </div>
+        </div>
+        <div id="slide2" class="slide">
+            <h2 class="text-3xl font-bold mb-6"><i class="fas fa-chart-line text-yellow-400 mr-3"></i>Marché XCT en direct</h2>
+            <div class="grid grid-cols-2 gap-8">
+                <div class="glass-card rounded-xl p-6">
+                    <div class="text-4xl font-bold text-yellow-400">$4.12</div>
+                    <div class="text-green-400">+3.2%</div>
+                    <canvas id="miniChart" height="150"></canvas>
+                </div>
+                <div class="space-y-4">
+                    <div class="glass rounded-lg p-4"><span>Volume 24h : $2.1M</span></div>
+                    <div class="glass rounded-lg p-4"><span>Market Cap : $15.8M</span></div>
+                    <div class="glass rounded-lg p-4"><span>Staking APY : 12.5%</span></div>
+                </div>
+            </div>
+        </div>
+        <div id="slide3" class="slide">
+            <h2 class="text-3xl font-bold mb-6"><i class="fas fa-search text-yellow-400 mr-3"></i>Transparence Totale</h2>
+            <p class="text-gray-300 mb-4">Registre public de toutes les transactions XCT, vérifiables sur la blockchain.</p>
+            <div class="glass-card rounded-xl p-4 overflow-x-auto">
+                <table class="w-full text-sm">
+                    <tr><th>Date</th><th>Type</th><th>Montant</th><th>Hash</th></tr>
+                    <tr><td>15/04/2025</td><td>Émission</td><td>500,000 XCT</td><td>0xa1b2...c3d4</td></tr>
+                    <tr><td>20/02/2025</td><td>Émission</td><td>10,000,000 XCT</td><td>0xb2c3...d4e5</td></tr>
+                    <tr><td>10/03/2025</td><td>Transfert</td><td>250,000 XCT</td><td>0xc3d4...e5f6</td></tr>
+                </table>
+            </div>
+            <p class="mt-4"><i class="fas fa-download mr-2"></i>Export CSV / JSON</p>
+        </div>
+        <div id="slide4" class="slide">
+            <h2 class="text-3xl font-bold mb-6"><i class="fas fa-heart text-yellow-400 mr-3"></i>Impact Communautaire</h2>
+            <div class="grid grid-cols-3 gap-4">
+                <div class="glass-card p-4 text-center"><i class="fas fa-school text-2xl mb-2"></i><div class="text-xl font-bold">47</div><div>écoles</div></div>
+                <div class="glass-card p-4 text-center"><i class="fas fa-faucet text-2xl mb-2"></i><div class="text-xl font-bold">89</div><div>points d'eau</div></div>
+                <div class="glass-card p-4 text-center"><i class="fas fa-solar-panel text-2xl mb-2"></i><div class="text-xl font-bold">1,250</div><div>foyers solaires</div></div>
+            </div>
+            <div class="mt-6 glass rounded-xl p-4 italic">"Grâce aux crédits carbone, notre village a une école et de l'eau potable." – Maman Yvette, Maï-Ndombe</div>
+        </div>
+        <div id="slide5" class="slide">
+            <h2 class="text-3xl font-bold mb-6"><i class="fas fa-globe text-yellow-400 mr-3"></i>Vue Satellite 3D</h2>
+            <p>Navigation immersive avec marqueurs de projets.</p>
+            <div class="glass-card rounded-xl p-2"><img src="https://placehold.co/800x400/0a2f0a/ffd700?text=Aperçu+Globe+3D" alt="Globe" class="rounded"></div>
+        </div>
+        <div id="slide6" class="slide">
+            <h2 class="text-3xl font-bold mb-6 text-center">XERUS DRC</h2>
+            <p class="text-xl text-center">Souveraineté carbone de la RDC</p>
+            <p class="text-center text-gray-400 mt-8">Blockchain • IA • Impact social</p>
+        </div>
+    </div>
+
+    <!-- Contrôles -->
+    <div class="demo-controls flex gap-4">
+        <button id="prevBtn" class="glass-card px-6 py-3 rounded-full hover:bg-yellow-400/20 disabled:opacity-30" disabled><i class="fas fa-arrow-left mr-2"></i>Précédent</button>
+        <span id="slideCounter" class="glass-card px-4 py-3 rounded-full">1 / 6</span>
+        <button id="nextBtn" class="glass-card px-6 py-3 rounded-full hover:bg-yellow-400/20"><i class="fas fa-arrow-right mr-2"></i>Suivant</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        let current = 1;
+        const total = 6;
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const counter = document.getElementById('slideCounter');
+
+        function showSlide(n) {
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            document.getElementById(`slide${n}`).classList.add('active');
+            prevBtn.disabled = (n === 1);
+            nextBtn.disabled = (n === total);
+            counter.textContent = `${n} / ${total}`;
+        }
+
+        prevBtn.addEventListener('click', () => { if (current > 1) showSlide(--current); });
+        nextBtn.addEventListener('click', () => { if (current < total) showSlide(++current); });
+
+        // Mini graphique
+        new Chart(document.getElementById('miniChart'), { type: 'line', data: { labels: ['','','','','','',''], datasets: [{ data: [3.85,3.92,3.88,4.05,4.12,4.08,4.12], borderColor: '#ffd700', tension:0.3, pointRadius:0 }] }, options: { plugins: { legend: { display: false } }, scales: { x: { display: false }, y: { display: false } } } });
+
+        // Navigation clavier
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft' && current > 1) showSlide(--current);
+            if (e.key === 'ArrowRight' && current < total) showSlide(++current);
+        });
+    </script>
+<script src="js/animations.js"></script><script src="js/particles.js"></script>
+<script src="js/page-transitions.js"></script>
+</body>
+</html>
+
+
+

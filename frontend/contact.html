@@ -1,0 +1,92 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>XERUS DRC - Contact Ultra-Premium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .contact-card { background: linear-gradient(135deg, #0a2f0a20, #1a4d1a20); }
+        .faq-item { border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .faq-question { cursor: pointer; padding: 18px 0; display: flex; justify-content: space-between; align-items: center; }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s; padding: 0; }
+        .faq-item.active .faq-answer { max-height: 200px; padding-bottom: 18px; }
+        .faq-item.active .faq-question i { transform: rotate(180deg); }
+        .chat-widget { position: fixed; bottom: 30px; right: 30px; z-index: 9999; }
+    </style>
+<script src="https://cdn.jsdelivr.net/npm/web3@1.10.0/dist/web3.min.js"></script><link rel="stylesheet" href="css/animations.css"></head>
+<body class="text-white">
+<script src="js/navbar.js"></script>
+    <!-- Navigation injectée par app.js -->
+
+    <div class="pt-24 px-6 pb-12">
+        <div class="container mx-auto">
+            <div class="text-center mb-8">
+                <h1 class="text-4xl font-bold mb-2">Contactez-<span class="gradient-text">nous</span></h1>
+                <p class="text-gray-400">Notre équipe est disponible 24/7 pour vous accompagner</p>
+            </div>
+
+            <div class="grid grid-cols-4 gap-4 mb-8">
+                <div class="contact-card glass-card rounded-xl p-5 text-center"><i class="fas fa-envelope text-3xl text-blue-400 mb-3"></i><h4 class="font-bold">Email</h4><p class="text-sm text-gray-400">contact@xerusdrc.cd</p><p class="text-sm text-gray-400">support@xerusdrc.cd</p></div>
+                <div class="contact-card glass-card rounded-xl p-5 text-center"><i class="fas fa-phone text-3xl text-green-400 mb-3"></i><h4 class="font-bold">Téléphone</h4><p class="text-sm text-gray-400">+243 123 456 789</p><p class="text-sm text-gray-400">WhatsApp: +243 987 654 321</p></div>
+                <div class="contact-card glass-card rounded-xl p-5 text-center"><i class="fas fa-map-marker-alt text-3xl text-red-400 mb-3"></i><h4 class="font-bold">Siège</h4><p class="text-sm text-gray-400">Bd du 30 Juin, Immeuble ARMCA</p><p class="text-sm text-gray-400">Kinshasa/Gombe, RDC</p></div>
+                <div class="contact-card glass-card rounded-xl p-5 text-center"><i class="fas fa-clock text-3xl text-yellow-400 mb-3"></i><h4 class="font-bold">Horaires</h4><p class="text-sm text-gray-400">Lun-Ven: 8h-18h</p><p class="text-sm text-gray-400">Sam: 9h-14h</p></div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-8 mb-8">
+                <div class="glass-card rounded-2xl p-8">
+                    <h3 class="text-xl font-bold mb-6"><i class="fas fa-paper-plane text-yellow-400 mr-2"></i>Envoyez-nous un message</h3>
+                    <form onsubmit="alert('✅ Message envoyé ! Notre équipe vous répondra sous 24h.'); return false;">
+                        <div class="grid grid-cols-2 gap-4 mb-4"><input type="text" placeholder="Nom complet" class="glass rounded-xl p-3" required><input type="email" placeholder="Email" class="glass rounded-xl p-3" required></div>
+                        <input type="text" placeholder="Sujet" class="w-full glass rounded-xl p-3 mb-4" required>
+                        <select class="w-full glass rounded-xl p-3 mb-4"><option>Support technique</option><option>Partenariat</option><option>Presse</option><option>Investissement</option><option>Autre</option></select>
+                        <textarea rows="5" placeholder="Votre message..." class="w-full glass rounded-xl p-3 mb-4" required></textarea>
+                        <button type="submit" class="w-full bg-yellow-400 text-black py-3 rounded-xl font-bold"><i class="fas fa-paper-plane mr-2"></i>Envoyer</button>
+                    </form>
+                </div>
+                <div class="glass-card rounded-2xl p-8">
+                    <h3 class="text-xl font-bold mb-6"><i class="fas fa-question-circle text-yellow-400 mr-2"></i>FAQ</h3>
+                    <div class="faq-item"><div class="faq-question" onclick="this.closest('.faq-item').classList.toggle('active')"><span>Comment acheter des XCT ?</span><i class="fas fa-chevron-down text-yellow-400"></i></div><div class="faq-answer text-gray-400 text-sm">Connectez votre wallet sur la plateforme de trading, choisissez un projet et le montant de XCT souhaité.</div></div>
+                    <div class="faq-item"><div class="faq-question" onclick="this.closest('.faq-item').classList.toggle('active')"><span>Qu'est-ce que l'ARMCA ?</span><i class="fas fa-chevron-down text-yellow-400"></i></div><div class="faq-answer text-gray-400 text-sm">L'Autorité de Régulation du Marché Carbone, créée par le Décret n°23/22 du 14 juin 2023.</div></div>
+                    <div class="faq-item"><div class="faq-question" onclick="this.closest('.faq-item').classList.toggle('active')"><span>Comment sont vérifiés les crédits ?</span><i class="fas fa-chevron-down text-yellow-400"></i></div><div class="faq-answer text-gray-400 text-sm">Par IA (Sentinel-2) et auditeurs accrédités VCS/CCB, sous supervision ARMCA.</div></div>
+                    <div class="faq-item"><div class="faq-question" onclick="this.closest('.faq-item').classList.toggle('active')"><span>Quels sont les frais ?</span><i class="fas fa-chevron-down text-yellow-400"></i></div><div class="faq-answer text-gray-400 text-sm">2% de frais de plateforme, répartis entre Trésor Public (50%), Provinces (25%) et FONAREDD (25%).</div></div>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-8 text-center">
+                <h3 class="text-xl font-bold mb-4"><i class="fas fa-share-alt text-yellow-400 mr-2"></i>Suivez-nous</h3>
+                <div class="flex justify-center gap-6">
+                    <a href="#" class="w-12 h-12 glass rounded-full flex items-center justify-center text-2xl hover:bg-yellow-400/20"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="w-12 h-12 glass rounded-full flex items-center justify-center text-2xl hover:bg-yellow-400/20"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" class="w-12 h-12 glass rounded-full flex items-center justify-center text-2xl hover:bg-yellow-400/20"><i class="fab fa-telegram"></i></a>
+                    <a href="#" class="w-12 h-12 glass rounded-full flex items-center justify-center text-2xl hover:bg-yellow-400/20"><i class="fab fa-discord"></i></a>
+                    <a href="#" class="w-12 h-12 glass rounded-full flex items-center justify-center text-2xl hover:bg-yellow-400/20"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="chat-widget">
+        <div class="w-14 h-14 bg-gradient-to-r from-yellow-400 to-green-800 rounded-full flex items-center justify-center cursor-pointer shadow-lg hover:scale-110 transition" onclick="alert('💬 Chat en direct - Un agent va vous répondre')"><i class="fas fa-comment-dots text-2xl text-white"></i></div>
+    </div>
+<script src="js/chatbot-widget.js"></script><script src="js/micro-interactions.js"></script><script src="js/animations.js"></script><script src="js/particles.js"></script>
+<script src="js/page-transitions.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

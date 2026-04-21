@@ -1,0 +1,265 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XERUS DRC - Simulateur de Marché Carbone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .simulator-card { background: linear-gradient(145deg, #0a2f0a20, #1a4d1a20); }
+        .slider { width: 100%; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; -webkit-appearance: none; }
+        .slider::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; background: #ffd700; border-radius: 50%; cursor: pointer; border: 2px solid white; }
+        .metric-card { background: rgba(10,10,26,0.7); backdrop-filter: blur(10px); }
+    </style>
+<link rel="stylesheet" href="css/animations.css"></head>
+<body class="text-white bg-dark">
+<script src="js/navbar.js"></script>
+    
+
+    <div class="pt-24 px-6 pb-12">
+        <div class="container mx-auto">
+            <div class="text-center mb-8">
+                <h1 class="text-4xl font-bold mb-2">Simulateur de <span class="gradient-text">Marché Carbone</span></h1>
+                <p class="text-gray-400 max-w-3xl mx-auto">Modélisez l'impact des politiques, anticipez les prix et visualisez l'équilibre offre/demande.</p>
+            </div>
+
+            <!-- Indicateurs rapides -->
+            <div class="grid grid-cols-4 gap-4 mb-8">
+                <div class="metric-card glass-card rounded-xl p-4 text-center">
+                    <i class="fas fa-coins text-2xl text-yellow-400 mb-2"></i>
+                    <div class="text-xl font-bold" id="current-price">$4.12</div>
+                    <p class="text-gray-400 text-xs">Prix XCT actuel</p>
+                </div>
+                <div class="metric-card glass-card rounded-xl p-4 text-center">
+                    <i class="fas fa-chart-line text-2xl text-blue-400 mb-2"></i>
+                    <div class="text-xl font-bold" id="predicted-price">$6.85</div>
+                    <p class="text-gray-400 text-xs">Prix prédit (2030)</p>
+                </div>
+                <div class="metric-card glass-card rounded-xl p-4 text-center">
+                    <i class="fas fa-warehouse text-2xl text-green-400 mb-2"></i>
+                    <div class="text-xl font-bold">2.4M</div>
+                    <p class="text-gray-400 text-xs">XCT disponibles</p>
+                </div>
+                <div class="metric-card glass-card rounded-xl p-4 text-center">
+                    <i class="fas fa-fire text-2xl text-red-400 mb-2"></i>
+                    <div class="text-xl font-bold">1.8M</div>
+                    <p class="text-gray-400 text-xs">XCT retirés</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <!-- SIMULATEUR DE SCÉNARIOS CLIMATIQUES -->
+                <div class="simulator-card glass-card rounded-2xl p-6">
+                    <h3 class="text-xl font-bold mb-4"><i class="fas fa-tree text-green-400 mr-2"></i>Simulateur de Politiques Climatiques</h3>
+                    <p class="text-gray-400 text-sm mb-4">Ajustez les paramètres pour voir l'impact sur le stock de carbone futur.</p>
+                    
+                    <div class="space-y-4 mb-6">
+                        <div>
+                            <label class="flex justify-between text-sm"><span>Taux de déforestation annuel</span><span id="def-rate-val">0.5%</span></label>
+                            <input type="range" id="def-rate" class="slider" min="0" max="3" step="0.1" value="0.5">
+                        </div>
+                        <div>
+                            <label class="flex justify-between text-sm"><span>Effort de reforestation (ha/an)</span><span id="reforest-val">50,000 ha</span></label>
+                            <input type="range" id="reforest-effort" class="slider" min="0" max="200000" step="10000" value="50000">
+                        </div>
+                        <div>
+                            <label class="flex justify-between text-sm"><span>Prix du carbone ($/t)</span><span id="carbon-price-val">$25</span></label>
+                            <input type="range" id="carbon-price" class="slider" min="5" max="100" step="5" value="25">
+                        </div>
+                        <div>
+                            <label class="flex justify-between text-sm"><span>Horizon de projection</span><span id="horizon-val">2050</span></label>
+                            <input type="range" id="horizon" class="slider" min="2030" max="2060" step="5" value="2050">
+                        </div>
+                    </div>
+
+                    <canvas id="scenarioChart" height="200"></canvas>
+                    <div class="mt-4 grid grid-cols-2 gap-4 text-center">
+                        <div class="glass rounded-lg p-3">
+                            <p class="text-gray-400 text-xs">Stock final (tCO₂)</p>
+                            <p class="text-xl font-bold text-yellow-400" id="final-stock">28.5M</p>
+                        </div>
+                        <div class="glass rounded-lg p-3">
+                            <p class="text-gray-400 text-xs">Valeur économique</p>
+                            <p class="text-xl font-bold text-green-400" id="economic-value">$712M</p>
+                        </div>
+                    </div>
+                    <button onclick="runScenario()" class="w-full mt-4 bg-green-600 hover:bg-green-700 py-2 rounded-full text-sm font-medium"><i class="fas fa-play mr-2"></i>Lancer la simulation</button>
+                </div>
+
+                <!-- PRÉDICTION IA DU PRIX -->
+                <div class="simulator-card glass-card rounded-2xl p-6">
+                    <h3 class="text-xl font-bold mb-4"><i class="fas fa-brain text-purple-400 mr-2"></i>Prédiction IA du Prix XCT (LSTM)</h3>
+                    <p class="text-gray-400 text-sm mb-4">Projection du prix du carbone basée sur les tendances du marché volontaire.</p>
+                    
+                    <canvas id="pricePredictionChart" height="250"></canvas>
+                    <div class="mt-4 flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-400 text-xs">Fiabilité du modèle</p>
+                            <p class="text-sm font-bold">94.7%</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-gray-400 text-xs">Prix estimé 2030</p>
+                            <p class="text-xl font-bold text-yellow-400">$6.85</p>
+                        </div>
+                    </div>
+                    <button onclick="refreshPrediction()" class="w-full mt-4 bg-purple-600 hover:bg-purple-700 py-2 rounded-full text-sm font-medium"><i class="fas fa-sync-alt mr-2"></i>Actualiser la prédiction</button>
+                </div>
+            </div>
+
+            <!-- TABLEAU DE BORD OFFRE & DEMANDE -->
+            <div class="glass-card rounded-2xl p-6">
+                <h3 class="text-xl font-bold mb-4"><i class="fas fa-balance-scale text-yellow-400 mr-2"></i>Tableau de Bord Offre & Demande</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="text-center">
+                        <canvas id="supplyDemandChart" height="200"></canvas>
+                        <p class="text-gray-400 text-sm mt-2">Répartition des XCT</p>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="glass rounded-lg p-3">
+                            <p class="text-gray-400 text-xs">Offre totale</p>
+                            <p class="text-xl font-bold">15.8M XCT</p>
+                        </div>
+                        <div class="glass rounded-lg p-3">
+                            <p class="text-gray-400 text-xs">Demande enregistrée</p>
+                            <p class="text-xl font-bold">12.3M XCT</p>
+                        </div>
+                        <div class="glass rounded-lg p-3">
+                            <p class="text-gray-400 text-xs">Crédits retirés</p>
+                            <p class="text-xl font-bold text-red-400">1.8M XCT</p>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="glass rounded-lg p-3">
+                            <p class="text-gray-400 text-xs">Ratio Offre/Demande</p>
+                            <p class="text-xl font-bold">1.28</p>
+                        </div>
+                        <div class="glass rounded-lg p-3">
+                            <p class="text-gray-400 text-xs">Pression sur le prix</p>
+                            <p class="text-xl font-bold text-green-400">Haussière</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    
+    <script>
+        // Graphique de scénario
+        const scenarioCtx = document.getElementById('scenarioChart').getContext('2d');
+        let scenarioChart = new Chart(scenarioCtx, {
+            type: 'line',
+            data: {
+                labels: ['2025','2030','2035','2040','2045','2050'],
+                datasets: [{
+                    label: 'Stock de carbone (M tCO₂)',
+                    data: [85, 82, 78, 75, 72, 70],
+                    borderColor: '#ffd700',
+                    backgroundColor: 'rgba(255,215,0,0.1)',
+                    tension: 0.3,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { labels: { color: '#fff' } } },
+                scales: { y: { grid: { color: '#ffffff10' }, ticks: { color: '#9ca3af' } }, x: { ticks: { color: '#9ca3af' } } }
+            }
+        });
+
+        // Graphique de prédiction de prix
+        const priceCtx = document.getElementById('pricePredictionChart').getContext('2d');
+        let priceChart = new Chart(priceCtx, {
+            type: 'line',
+            data: {
+                labels: ['2025','2025','2026','2027','2028','2029','2030'],
+                datasets: [{
+                    label: 'Prix XCT ($)',
+                    data: [4.12, 4.50, 4.95, 5.40, 5.85, 6.35, 6.85],
+                    borderColor: '#a855f7',
+                    backgroundColor: 'rgba(168,85,247,0.1)',
+                    tension: 0.3,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { labels: { color: '#fff' } } },
+                scales: { y: { grid: { color: '#ffffff10' }, ticks: { color: '#9ca3af' } }, x: { ticks: { color: '#9ca3af' } } }
+            }
+        });
+
+        // Graphique Offre/Demande
+        const sdCtx = document.getElementById('supplyDemandChart').getContext('2d');
+        new Chart(sdCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Disponible', 'Réservé', 'Retiré'],
+                datasets: [{
+                    data: [2.4, 11.6, 1.8],
+                    backgroundColor: ['#22c55e', '#3b82f6', '#ef4444'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { position: 'bottom', labels: { color: '#fff' } } }
+            }
+        });
+
+        // Mise à jour des sliders
+        document.getElementById('def-rate').addEventListener('input', e => document.getElementById('def-rate-val').textContent = e.target.value + '%');
+        document.getElementById('reforest-effort').addEventListener('input', e => document.getElementById('reforest-val').textContent = parseInt(e.target.value).toLocaleString() + ' ha');
+        document.getElementById('carbon-price').addEventListener('input', e => document.getElementById('carbon-price-val').textContent = '$' + e.target.value);
+        document.getElementById('horizon').addEventListener('input', e => document.getElementById('horizon-val').textContent = e.target.value);
+
+        function runScenario() {
+            const defRate = parseFloat(document.getElementById('def-rate').value);
+            const reforest = parseInt(document.getElementById('reforest-effort').value);
+            const carbonPrice = parseInt(document.getElementById('carbon-price').value);
+            const horizon = parseInt(document.getElementById('horizon').value);
+            
+            // Simulation simplifiée
+            const baseStock = 85;
+            const years = (horizon - 2025) / 5;
+            const impact = (defRate * 2) - (reforest / 50000);
+            const newData = [85];
+            for (let i = 1; i <= 6; i++) {
+                newData.push(Math.max(40, newData[i-1] - impact));
+            }
+            scenarioChart.data.datasets[0].data = newData;
+            scenarioChart.update();
+            
+            const final = newData[newData.length-1];
+            document.getElementById('final-stock').textContent = final.toFixed(1) + 'M';
+            document.getElementById('economic-value').textContent = '$' + (final * carbonPrice).toFixed(0) + 'M';
+        }
+
+        function refreshPrediction() {
+            const newData = [4.12];
+            for (let i = 1; i < 7; i++) {
+                newData.push(newData[i-1] * (1 + (Math.random() * 0.08 + 0.05)));
+            }
+            priceChart.data.datasets[0].data = newData;
+            priceChart.update();
+            document.getElementById('predicted-price').textContent = '$' + newData[6].toFixed(2);
+        }
+
+        window.runScenario = runScenario;
+        window.refreshPrediction = refreshPrediction;
+    </script>
+<script src="js/micro-interactions.js"></script><script src="js/animations.js"></script><script src="js/particles.js"></script>
+<script src="js/page-transitions.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+

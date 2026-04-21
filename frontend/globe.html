@@ -1,0 +1,225 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>XERUS DRC - Globe 3D Cesium</title>
+    
+    <!-- Cesium CSS -->
+    <link rel="stylesheet" href="https://cesium.com/downloads/cesiumjs/releases/1.113/Build/Cesium/Widgets/widgets.css">
+    
+    <!-- Tailwind pour les overlays -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        body { margin: 0; padding: 0; overflow: hidden; font-family: 'Inter', sans-serif; background: #000; }
+        #cesiumContainer { width: 100vw; height: 100vh; }
+        
+        /* Overlays */
+        #controls { position: absolute; bottom: 30px; right: 30px; z-index: 10; display: flex; gap: 12px; }
+        #stats { position: absolute; top: 100px; right: 30px; z-index: 10; }
+        #backBtn { position: absolute; top: 30px; left: 30px; z-index: 10; }
+        #map2dBtn { position: absolute; top: 30px; right: 30px; z-index: 10; }
+        
+        .glass-card {
+            background: rgba(10,10,26,0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,215,0,0.4);
+            border-radius: 16px;
+            padding: 16px 20px;
+            color: white;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+        }
+        
+        .btn-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(10,10,26,0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,215,0,0.4);
+            color: #ffd700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 18px;
+        }
+        .btn-icon:hover {
+            background: #ffd700;
+            color: #0a0a1a;
+        }
+        
+        #selected-label {
+            transition: all 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <!-- Conteneur Cesium -->
+    <div id="cesiumContainer"></div>
+    
+    <!-- Overlays -->
+    <div id="backBtn">
+        <a href="index.html" class="glass-card inline-flex items-center gap-2 px-5 py-3 hover:bg-yellow-400/20 transition">
+            <i class="fas fa-arrow-left"></i> Accueil
+        </a>
+    </div>
+    <div id="map2dBtn">
+        <a href="map.html" class="glass-card inline-flex items-center gap-2 px-5 py-3 hover:bg-yellow-400/20 transition">
+            <i class="fas fa-map"></i> Vue Carte 2D
+        </a>
+    </div>
+    
+    <div id="stats" class="glass-card w-72">
+        <h3 class="font-bold text-yellow-400 mb-3 text-lg"><i class="fas fa-map-pin mr-2"></i>Projets RDC</h3>
+        <div class="space-y-2">
+            <div class="flex justify-between"><span>Actifs</span><span class="text-green-400 font-bold" id="active-count">0</span></div>
+            <div class="flex justify-between"><span>En attente</span><span class="text-yellow-400 font-bold" id="pending-count">0</span></div>
+            <hr class="border-white/20 my-3">
+            <div class="flex justify-between"><span>Sélectionné</span><span id="selected-project" class="text-yellow-400 font-medium">-</span></div>
+        </div>
+    </div>
+    
+    <div id="controls">
+        <div class="btn-icon" onclick="viewRDC()" title="Centrer sur la RDC"><i class="fas fa-location-dot"></i></div>
+        <div class="btn-icon" onclick="resetView()" title="Vue d'ensemble"><i class="fas fa-globe-africa"></i></div>
+    </div>
+
+    <!-- CesiumJS -->
+    <script src="https://cesium.com/downloads/cesiumjs/releases/1.113/Build/Cesium/Cesium.js"></script>
+    
+    <script>
+        // Données des projets RDC (coordonnées vérifiées)
+        const projects = [
+            { name: 'Maï-Ndombe REDD+', lat: -2.13, lng: 18.36, status: 'active', credits: '2M XCT' },
+            { name: 'Tourbières d\'Équateur', lat: 0.03, lng: 18.33, status: 'active', credits: '30M XCT' },
+            { name: 'Forêt de Yangambi', lat: 0.82, lng: 24.48, status: 'active', credits: '800K XCT' },
+            { name: 'Parc de la Salonga', lat: -2.00, lng: 21.00, status: 'active', credits: '80K XCT' },
+            { name: 'Bili-Uere', lat: 4.00, lng: 24.00, status: 'active', credits: '1.2M XCT' },
+            { name: 'Réserve à Okapis', lat: 2.00, lng: 28.50, status: 'pending', credits: '450K XCT' },
+            { name: 'Parc des Virunga', lat: -0.17, lng: 29.50, status: 'pending', credits: '150K XCT' },
+            { name: 'Kahuzi-Biega', lat: -2.50, lng: 28.75, status: 'active', credits: '520K XCT' },
+            { name: 'Lomami', lat: -1.50, lng: 25.00, status: 'pending', credits: '280K XCT' }
+        ];
+
+        // Mise à jour des stats
+        document.getElementById('active-count').textContent = projects.filter(p => p.status === 'active').length;
+        document.getElementById('pending-count').textContent = projects.filter(p => p.status === 'pending').length;
+
+        // Initialisation Cesium
+        Cesium.Ion.defaultAccessToken = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJlYWE1OWUxNy1mMWZiLTQzYjYtYTQ0OS1kMWFjYmFkNjc5YzciLCJpZCI6MjU5LCJpYXQiOjE2NDg5MTY5Mjh9.4qP7dRQX9P8HqDkSJGmJh9iV5YzP8xWkZ5J2qJ3Z6X0'; // Token par défaut pour les assets Cesium (gratuit)
+        
+        const viewer = new Cesium.Viewer('cesiumContainer', {
+            baseLayerPicker: true,         // Permet de choisir entre imagerie satellite, OSM, etc.
+            geocoder: true,                // Barre de recherche intégrée
+            homeButton: false,
+            sceneModePicker: true,         // 3D / 2D / Columbus
+            navigationHelpButton: false,
+            animation: false,
+            timeline: false,
+            fullscreenButton: false,
+            vrButton: false,
+            selectionIndicator: true,
+            infoBox: true,
+            scene3DOnly: false
+        });
+
+        // Supprimer le logo Cesium (optionnel, nécessite une licence commerciale pour le retirer complètement)
+        // viewer.cesiumWidget.creditContainer.style.display = 'none';
+
+        // Centrer sur la RDC
+        viewer.camera.setView({
+            destination: Cesium.Cartesian3.fromDegrees(23.5, -2.5, 2500000)
+        });
+
+        // Ajouter les marqueurs de projets
+        projects.forEach(project => {
+            viewer.entities.add({
+                name: project.name,
+                position: Cesium.Cartesian3.fromDegrees(project.lng, project.lat),
+                point: {
+                    pixelSize: 12,
+                    color: project.status === 'active' ? Cesium.Color.GREEN : Cesium.Color.YELLOW,
+                    outlineColor: Cesium.Color.WHITE,
+                    outlineWidth: 2
+                },
+                label: {
+                    text: project.name,
+                    font: '14px Inter, sans-serif',
+                    fillColor: Cesium.Color.WHITE,
+                    outlineColor: Cesium.Color.BLACK,
+                    outlineWidth: 2,
+                    style: Cesium.LabelStyle.FILL_AND_OUTLINE,
+                    verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
+                    pixelOffset: new Cesium.Cartesian2(0, -20)
+                },
+                description: `
+                    <div style="font-family:Inter,sans-serif; padding:8px;">
+                        <h3 style="color:#ffd700; margin:0 0 8px;">${project.name}</h3>
+                        <p><strong>Statut:</strong> <span style="color:${project.status === 'active' ? '#22c55e' : '#eab308'}">${project.status === 'active' ? 'Actif' : 'En attente'}</span></p>
+                        <p><strong>Crédits:</strong> ${project.credits}</p>
+                    </div>
+                `
+            });
+        });
+
+        // Mettre en surbrillance les frontières de la RDC (approximatif)
+        viewer.entities.add({
+            name: 'RDC',
+            polygon: {
+                hierarchy: Cesium.Cartesian3.fromDegreesArray([
+                    12.0, -6.0,
+                    30.0, -6.0,
+                    30.0, 5.0,
+                    12.0, 5.0,
+                    12.0, -6.0
+                ]),
+                material: Cesium.Color.GOLD.withAlpha(0.1),
+                outline: true,
+                outlineColor: Cesium.Color.GOLD,
+                outlineWidth: 2
+            }
+        });
+
+        // Gestion du clic sur une entité
+        viewer.selectedEntityChanged.addEventListener(entity => {
+            if (entity && entity.name) {
+                document.getElementById('selected-project').textContent = entity.name;
+            } else {
+                document.getElementById('selected-project').textContent = '-';
+            }
+        });
+
+        // Fonctions utilitaires
+        window.viewRDC = () => {
+            viewer.camera.flyTo({
+                destination: Cesium.Cartesian3.fromDegrees(23.5, -2.5, 2500000),
+                duration: 2.0
+            });
+        };
+
+        window.resetView = () => {
+            viewer.camera.flyTo({
+                destination: Cesium.Cartesian3.fromDegrees(23.5, -2.5, 8000000),
+                duration: 2.0
+            });
+        };
+
+        // Redimensionnement
+        window.addEventListener('resize', () => {
+            viewer.resize();
+        });
+
+        console.log('✅ CesiumJS chargé avec succès');
+    </script>
+<script src="js/animations.js"></script><script src="js/particles.js"></script>
+<script src="js/page-transitions.js"></script>
+</body>
+</html>
+
+
+

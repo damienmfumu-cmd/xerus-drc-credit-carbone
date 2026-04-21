@@ -1,0 +1,237 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XERUS DRC - Carte Interactive Ultra-Premium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        #map { height: 650px; width: 100%; border-radius: 30px; border: 3px solid rgba(255,215,0,0.4); box-shadow: 0 0 80px rgba(0,0,0,0.6); }
+        .map-controls { position: absolute; bottom: 20px; right: 20px; z-index: 1000; }
+        .map-legend { position: absolute; bottom: 20px; left: 20px; z-index: 1000; }
+        .map-stats { position: absolute; top: 120px; right: 20px; z-index: 1000; width: 300px; }
+        .search-box { position: absolute; top: 120px; left: 20px; z-index: 1000; width: 350px; }
+        .leaflet-popup-content-wrapper { background: rgba(10,10,26,0.98) !important; backdrop-filter: blur(15px); color: white !important; border-radius: 20px !important; border: 2px solid #ffd700 !important; }
+        .leaflet-popup-content { margin: 0 !important; padding: 20px !important; min-width: 320px !important; }
+        .leaflet-popup-tip { background: #0a0a1a !important; border: 2px solid #ffd700 !important; }
+        .marker-active { background: #22c55e; width: 18px; height: 18px; border-radius: 50%; border: 3px solid #ffd700; box-shadow: 0 0 25px #22c55e; animation: pulse-green 2s infinite; }
+        .marker-pending { background: #eab308; width: 16px; height: 16px; border-radius: 50%; border: 3px solid white; box-shadow: 0 0 20px #eab308; }
+        @keyframes pulse-green { 0%,100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+        .filter-btn.active { background: #ffd700 !important; color: black !important; }
+    </style>
+<link rel="stylesheet" href="css/animations.css"></head>
+<body class="text-white">
+<script src="js/navbar.js"></script>
+
+    
+
+    <div class="pt-24 px-6 pb-6">
+        <div class="container mx-auto">
+            <div class="text-center mb-4">
+                <h1 class="text-4xl font-bold mb-2">Carte <span class="gradient-text">Interactive Ultra-Premium</span></h1>
+                <p class="text-gray-400">OpenStreetMap • Satellite • Topographie • Heatmap • Analyses en temps réel</p>
+            </div>
+
+            <div class="relative">
+                <!-- Barre de recherche -->
+                <div class="search-box glass-card rounded-2xl p-3">
+                    <div class="relative">
+                        <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                        <input type="text" id="search-input" class="w-full glass rounded-full py-3 pl-12 pr-4 text-white placeholder-gray-400" placeholder="Rechercher une ville, province, ou projet...">
+                    </div>
+                    <div id="search-results" class="mt-2 hidden"></div>
+                </div>
+
+                <!-- Panneau de statistiques -->
+                <div class="map-stats glass-card rounded-2xl p-5">
+                    <h4 class="font-bold text-yellow-400 mb-4 flex items-center"><i class="fas fa-chart-pie mr-2"></i>Statistiques en temps réel</h4>
+                    <div class="space-y-3">
+                        <div class="flex justify-between"><span class="text-gray-400">Total projets</span><span class="font-bold text-white" id="stat-total">37</span></div>
+                        <div class="flex justify-between"><span class="text-gray-400"><span class="w-2 h-2 bg-green-500 rounded-full inline-block mr-2"></span>Actifs</span><span class="font-bold text-green-400" id="stat-active">31</span></div>
+                        <div class="flex justify-between"><span class="text-gray-400"><span class="w-2 h-2 bg-yellow-500 rounded-full inline-block mr-2"></span>En attente</span><span class="font-bold text-yellow-400" id="stat-pending">6</span></div>
+                        <div class="flex justify-between"><span class="text-gray-400">Superficie totale</span><span class="font-bold text-white" id="stat-area">372K ha</span></div>
+                        <div class="flex justify-between"><span class="text-gray-400">Carbone stocké</span><span class="font-bold text-yellow-400" id="stat-carbon">33.5M tCO₂</span></div>
+                        <hr class="border-white/10 my-2">
+                        <canvas id="provinceChart" height="120"></canvas>
+                    </div>
+                </div>
+
+                <!-- Légende -->
+                <div class="map-legend glass-card rounded-2xl p-4">
+                    <h4 class="font-bold text-yellow-400 mb-3 text-sm">Légende</h4>
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-green-500 border-2 border-yellow-400"></span><span class="text-sm">Projet actif</span></div>
+                        <div class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-yellow-500 border-2 border-white"></span><span class="text-sm">En attente</span></div>
+                        <div class="flex items-center gap-2"><span class="w-4 h-4 bg-gradient-to-r from-red-600 to-orange-500 rounded"></span><span class="text-sm">Heatmap (risque)</span></div>
+                        <div class="flex items-center gap-2"><span class="w-4 h-4 bg-blue-500/40 rounded"></span><span class="text-sm">Densité carbone</span></div>
+                        <div class="flex items-center gap-2"><span class="w-4 h-4 border-2 border-yellow-400 bg-transparent"></span><span class="text-sm">Limites RDC</span></div>
+                    </div>
+                </div>
+
+                <!-- Contrôles -->
+                <div class="map-controls flex flex-col gap-2">
+                    <button onclick="map.zoomIn()" class="glass-card w-12 h-12 rounded-xl flex items-center justify-center hover:bg-yellow-400/20"><i class="fas fa-plus text-xl"></i></button>
+                    <button onclick="map.zoomOut()" class="glass-card w-12 h-12 rounded-xl flex items-center justify-center hover:bg-yellow-400/20"><i class="fas fa-minus text-xl"></i></button>
+                    <button onclick="locateUser()" class="glass-card w-12 h-12 rounded-xl flex items-center justify-center hover:bg-yellow-400/20"><i class="fas fa-location-arrow"></i></button>
+                    <button onclick="resetMap()" class="glass-card w-12 h-12 rounded-xl flex items-center justify-center hover:bg-yellow-400/20"><i class="fas fa-sync-alt"></i></button>
+                    <button onclick="toggleFullscreen()" class="glass-card w-12 h-12 rounded-xl flex items-center justify-center hover:bg-yellow-400/20"><i class="fas fa-expand"></i></button>
+                </div>
+
+                <!-- Carte -->
+                <div id="map"></div>
+            </div>
+
+            <!-- Filtres -->
+            <div class="flex flex-wrap gap-3 justify-center mt-6">
+                <button onclick="filterProjects('all')" class="filter-btn active glass-card px-5 py-2 rounded-full text-sm font-medium"><i class="fas fa-globe mr-2"></i>Tous</button>
+                <button onclick="filterProjects('active')" class="filter-btn glass-card px-5 py-2 rounded-full text-sm font-medium"><i class="fas fa-check-circle mr-2 text-green-400"></i>Actifs</button>
+                <button onclick="filterProjects('pending')" class="filter-btn glass-card px-5 py-2 rounded-full text-sm font-medium"><i class="fas fa-clock mr-2 text-yellow-400"></i>En attente</button>
+                <button onclick="showHeatmap()" class="filter-btn glass-card px-5 py-2 rounded-full text-sm font-medium"><i class="fas fa-fire mr-2 text-red-400"></i>Heatmap Risque</button>
+                <button onclick="showCarbonDensity()" class="filter-btn glass-card px-5 py-2 rounded-full text-sm font-medium"><i class="fas fa-chart-bar mr-2 text-blue-400"></i>Densité Carbone</button>
+                <button onclick="showRDCLimits()" class="filter-btn glass-card px-5 py-2 rounded-full text-sm font-medium"><i class="fas fa-border-all mr-2 text-purple-400"></i>Limites RDC</button>
+                <button onclick="exportData()" class="filter-btn glass-card px-5 py-2 rounded-full text-sm font-medium"><i class="fas fa-download mr-2"></i>Exporter</button>
+            </div>
+        </div>
+    </div>
+
+    
+    <script>
+        let map, markersLayer, heatLayer, rdcLayer, carbonLayer;
+        let currentFilter = 'all';
+        
+        const projects = [
+            { id:1, name:'Maï-Ndombe REDD+', province:'Maï-Ndombe', lat:-2.13, lng:18.36, credits:2000000, area:120000, status:'active', carbonDensity:16.7 },
+            { id:2, name:'Tourbières d\'Équateur', province:'Équateur', lat:0.03, lng:18.33, credits:30000000, area:145000, status:'active', carbonDensity:206.9 },
+            { id:3, name:'Forêt de Yangambi', province:'Tshopo', lat:0.82, lng:24.48, credits:800000, area:50000, status:'active', carbonDensity:16.0 },
+            { id:4, name:'Parc de la Salonga', province:'Tshuapa', lat:-2.00, lng:21.00, credits:80000, area:36000, status:'active', carbonDensity:2.2 },
+            { id:5, name:'Réserve à Okapis', province:'Ituri', lat:2.00, lng:28.50, credits:450000, area:13700, status:'pending', carbonDensity:32.8 },
+            { id:6, name:'Parc des Virunga', province:'Nord-Kivu', lat:-0.17, lng:29.50, credits:150000, area:7800, status:'pending', carbonDensity:19.2 },
+            { id:7, name:'Bili-Uere', province:'Bas-Uele', lat:4.00, lng:24.00, credits:1200000, area:60000, status:'active', carbonDensity:20.0 },
+            { id:8, name:'Forêt de Lomami', province:'Maniema', lat:-1.50, lng:25.00, credits:280000, area:8800, status:'pending', carbonDensity:31.8 },
+            { id:9, name:'Luki', province:'Kongo Central', lat:-5.63, lng:13.00, credits:95000, area:33000, status:'active', carbonDensity:2.9 },
+            { id:10, name:'Kahuzi-Biega', province:'Sud-Kivu', lat:-2.50, lng:28.75, credits:520000, area:6000, status:'active', carbonDensity:86.7 }
+        ];
+
+        function initMap() {
+            map = L.map('map', { center: [-2.5, 23.5], zoom: 6, zoomControl: false });
+            
+            const osmStandard = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap' });
+            const osmDark = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { attribution: '© CartoDB' });
+            const osmTopo = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { attribution: '© OpenTopoMap' });
+            const satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { attribution: '© Esri' });
+            
+            const baseMaps = { "Standard": osmStandard, "Sombre": osmDark, "Topographique": osmTopo, "Satellite": satellite };
+            L.control.layers(baseMaps, {}, { position: 'topright' }).addTo(map);
+            osmDark.addTo(map);
+            
+            L.control.scale({ metric: true, imperial: false, position: 'bottomleft' }).addTo(map);
+            
+            markersLayer = L.layerGroup().addTo(map);
+            showAllProjects();
+            
+            updateStats();
+            initProvinceChart();
+        }
+
+        function createMarker(project) {
+            const icon = L.divIcon({ html: `<div class="${project.status==='active'?'marker-active':'marker-pending'}"></div>`, iconSize: [20,20], iconAnchor: [10,10] });
+            const marker = L.marker([project.lat, project.lng], { icon });
+            marker.bindPopup(`<div style="min-width:300px"><h3 style="color:#ffd700;font-weight:bold;margin-bottom:12px">${project.name}</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px"><div><span style="color:#9ca3af">Province:</span><br><span style="color:white">${project.province}</span></div><div><span style="color:#9ca3af">Superficie:</span><br><span style="color:white">${project.area.toLocaleString()} ha</span></div><div><span style="color:#9ca3af">Crédits:</span><br><span style="color:#ffd700">${(project.credits/1000000).toFixed(1)}M XCT</span></div><div><span style="color:#9ca3af">Statut:</span><br><span style="color:${project.status==='active'?'#22c55e':'#eab308'}">${project.status==='active'?'✓ Actif':'⏳ En attente'}</span></div></div><button onclick="focusProject(${project.id})" style="width:100%;background:#ffd70020;border:1px solid #ffd700;color:#ffd700;padding:8px;border-radius:8px;cursor:pointer"><i class="fas fa-search mr-1"></i>Zoomer</button></div>`);
+            return marker;
+        }
+
+        function showAllProjects() { markersLayer.clearLayers(); projects.forEach(p => createMarker(p).addTo(markersLayer)); currentFilter='all'; updateStats(); }
+        function filterProjects(type) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            event.target.closest('.filter-btn').classList.add('active');
+            markersLayer.clearLayers();
+            const filtered = type==='all' ? projects : projects.filter(p => p.status===type);
+            filtered.forEach(p => createMarker(p).addTo(markersLayer));
+            currentFilter=type;
+            updateStats();
+        }
+
+        function showHeatmap() {
+            markersLayer.clearLayers();
+            const points = projects.map(p => [p.lat, p.lng, p.carbonDensity/200]);
+            points.push([-2.5,19.0,1.0], [0.5,25.0,0.8], [0.5,19.0,0.6]);
+            L.heatLayer(points, { radius: 30, blur: 20, maxZoom: 10, gradient: {0.4:'green',0.6:'yellow',0.8:'orange',1.0:'red'} }).addTo(markersLayer);
+        }
+
+        function showCarbonDensity() {
+            markersLayer.clearLayers();
+            projects.forEach(p => L.circle([p.lat,p.lng], { color: '#3b82f6', fillColor: '#3b82f6', fillOpacity: 0.4, radius: p.carbonDensity*500 }).bindPopup(`${p.name}<br>Densité: ${p.carbonDensity} tCO₂/ha`).addTo(markersLayer));
+        }
+
+        function showRDCLimits() {
+            if(rdcLayer) { map.removeLayer(rdcLayer); rdcLayer=null; return; }
+            fetch('https://raw.githubusercontent.com/datasets/geo-countries/master/data/countries.geojson').then(r=>r.json()).then(d=>{
+                const rdc = d.features.find(f=>f.properties.ISO_A3==='COD');
+                if(rdc) { rdcLayer = L.geoJSON(rdc, { style: { color:'#ffd700', weight:3, fillColor:'#ffd700', fillOpacity:0.08 } }).addTo(map); map.fitBounds(rdcLayer.getBounds()); }
+            });
+        }
+
+        function updateStats() {
+            const active = projects.filter(p=>p.status==='active').length;
+            const pending = projects.filter(p=>p.status==='pending').length;
+            const area = projects.reduce((s,p)=>s+p.area,0);
+            const carbon = projects.reduce((s,p)=>s+p.credits,0);
+            document.getElementById('stat-total').textContent = projects.length;
+            document.getElementById('stat-active').textContent = active;
+            document.getElementById('stat-pending').textContent = pending;
+            document.getElementById('stat-area').textContent = (area/1000).toFixed(0)+'K ha';
+            document.getElementById('stat-carbon').textContent = (carbon/1000000).toFixed(1)+'M tCO₂';
+            document.getElementById('project-count').textContent = projects.length;
+        }
+
+        function initProvinceChart() {
+            const provinces = {};
+            projects.forEach(p => provinces[p.province] = (provinces[p.province]||0)+1);
+            new Chart(document.getElementById('provinceChart'), { type:'bar', data:{ labels:Object.keys(provinces).slice(0,5), datasets:[{ label:'Projets', data:Object.values(provinces).slice(0,5), backgroundColor:'#ffd700', borderRadius:6 }] }, options:{ responsive:true, maintainAspectRatio:true, plugins:{ legend:{ display:false } }, scales:{ y:{ grid:{ color:'#ffffff10' }, ticks:{ color:'#9ca3af' } }, x:{ ticks:{ color:'#9ca3af' } } } } });
+        }
+
+        function focusProject(id) { const p=projects.find(p=>p.id===id); if(p) map.setView([p.lat,p.lng], 12); }
+        function resetMap() { map.setView([-2.5,23.5], 6); showAllProjects(); if(rdcLayer) map.removeLayer(rdcLayer); }
+        function locateUser() { navigator.geolocation && navigator.geolocation.getCurrentPosition(p=>{ map.setView([p.coords.latitude,p.coords.longitude], 13); L.marker([p.coords.latitude,p.coords.longitude]).addTo(map).bindPopup('📍 Votre position').openPopup(); }); }
+        function toggleFullscreen() { document.getElementById('map').requestFullscreen(); }
+        function exportData() { const data=projects.map(p=>({...p})); const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='xerus_projets.json'; a.click(); }
+
+        window.filterProjects = filterProjects;
+        window.showHeatmap = showHeatmap;
+        window.showCarbonDensity = showCarbonDensity;
+        window.showRDCLimits = showRDCLimits;
+        window.focusProject = focusProject;
+        window.resetMap = resetMap;
+        window.locateUser = locateUser;
+        window.toggleFullscreen = toggleFullscreen;
+        window.exportData = exportData;
+
+        window.onload = initMap;
+    </script>
+<script src="js/chatbot-widget.js"></script><script src="js/micro-interactions.js"></script><script src="js/animations.js"></script><script src="js/particles.js"></script>
+<script src="js/page-transitions.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

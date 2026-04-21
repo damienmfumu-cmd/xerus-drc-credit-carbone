@@ -1,0 +1,122 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>XERUS DRC - Globe A-Frame</title>
+    <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+    <style>
+        body { margin: 0; overflow: hidden; background: #050510; }
+        #info { position: absolute; top: 20px; left: 20px; z-index: 100; }
+        #info a { color: #ffd700; text-decoration: none; background: rgba(0,0,0,0.6); padding: 10px 20px; border-radius: 30px; border: 1px solid #ffd700; margin-right: 10px; }
+        #stats { position: absolute; top: 100px; right: 20px; z-index: 100; background: rgba(10,10,26,0.8); color: white; padding: 20px; border-radius: 16px; border: 1px solid #ffd700; }
+    </style>
+</head>
+<body>
+    <div id="info">
+        <a href="index.html">← Accueil</a>
+        <a href="map.html">🗺️ Carte 2D</a>
+    </div>
+    <div id="stats">
+        <h3>Projets RDC</h3>
+        <p>Actifs: 7 | En attente: 3</p>
+        <p>Sélectionné: <span id="selected">-</span></p>
+    </div>
+
+    <a-scene background="color: #050510">
+        <!-- Caméra -->
+        <a-entity camera position="0 2 8" look-controls orbit-controls="autoRotate: true; autoRotateSpeed: 0.8; enableZoom: true; zoomSpeed: 0.5; minDistance: 3; maxDistance: 15"></a-entity>
+
+        <!-- Lumière -->
+        <a-light type="ambient" color="#404060"></a-light>
+        <a-light type="directional" intensity="1.5" position="5 10 7"></a-light>
+
+        <!-- Sphère Terre -->
+        <a-sphere id="earth" radius="2" position="0 0 0" src="https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg"></a-sphere>
+
+        <!-- Marqueurs projets -->
+        <a-entity id="markers">
+            <a-sphere position="1.95 -0.15 0.5" radius="0.06" color="#22c55e" data-name="Maï-Ndombe" class="clickable"></a-sphere>
+            <a-sphere position="1.9 0.0 0.6" radius="0.06" color="#22c55e" data-name="Tourbières Équateur" class="clickable"></a-sphere>
+            <a-sphere position="1.8 0.1 0.8" radius="0.06" color="#22c55e" data-name="Yangambi" class="clickable"></a-sphere>
+            <a-sphere position="1.85 -0.1 0.7" radius="0.06" color="#22c55e" data-name="Salonga" class="clickable"></a-sphere>
+            <a-sphere position="1.7 0.3 0.9" radius="0.06" color="#eab308" data-name="Okapis" class="clickable"></a-sphere>
+            <a-sphere position="1.8 -0.2 1.0" radius="0.06" color="#eab308" data-name="Virunga" class="clickable"></a-sphere>
+        </a-entity>
+
+        <!-- Étoiles -->
+        <a-entity position="0 0 0">
+            <a-sphere radius="100" src="https://cdn.aframe.io/examples/assets/space/starfield.jpg" side="back"></a-sphere>
+        </a-entity>
+    </a-scene>
+
+    <script>
+        // Gestion des clics sur les marqueurs
+        document.querySelectorAll('.clickable').forEach(el => {
+            el.addEventListener('click', () => {
+                const name = el.getAttribute('data-name');
+                document.getElementById('selected').textContent = name;
+            });
+        });
+
+        // Orbit controls personnalisé pour A-Frame (simple auto-rotation)
+        AFRAME.registerComponent('orbit-controls', {
+            schema: {
+                autoRotate: { default: true },
+                autoRotateSpeed: { default: 0.8 },
+                enableZoom: { default: true },
+                minDistance: { default: 3 },
+                maxDistance: { default: 15 }
+            },
+            init: function() {
+                const el = this.el;
+                const data = this.data;
+                let rotationY = 0;
+                let distance = 8;
+                let isDragging = false;
+                let lastX, lastY;
+
+                // Rotation automatique
+                if (data.autoRotate) {
+                    setInterval(() => {
+                        if (!isDragging) {
+                            rotationY += data.autoRotateSpeed * 0.01;
+                            el.setAttribute('rotation', { y: rotationY });
+                        }
+                    }, 20);
+                }
+
+                // Zoom avec molette
+                el.addEventListener('wheel', (e) => {
+                    if (data.enableZoom) {
+                        distance += e.deltaY * 0.01;
+                        distance = Math.max(data.minDistance, Math.min(data.maxDistance, distance));
+                        const pos = el.getAttribute('position');
+                        const dir = new THREE.Vector3(pos.x, pos.y, pos.z).normalize();
+                        el.setAttribute('position', { x: dir.x * distance, y: dir.y * distance, z: dir.z * distance });
+                    }
+                });
+
+                // Drag pour rotation manuelle
+                el.addEventListener('mousedown', (e) => { isDragging = true; lastX = e.clientX; lastY = e.clientY; });
+                el.addEventListener('mousemove', (e) => {
+                    if (isDragging) {
+                        const dx = e.clientX - lastX;
+                        const dy = e.clientY - lastY;
+                        rotationY += dx * 0.01;
+                        const rot = el.getAttribute('rotation');
+                        el.setAttribute('rotation', { x: rot.x + dy * 0.005, y: rotationY });
+                        lastX = e.clientX;
+                        lastY = e.clientY;
+                    }
+                });
+                el.addEventListener('mouseup', () => { isDragging = false; });
+            }
+        });
+    </script>
+<script src="js/animations.js"></script><script src="js/particles.js"></script>
+<script src="js/page-transitions.js"></script>
+</body>
+</html>
+
+
+

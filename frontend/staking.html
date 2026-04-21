@@ -1,0 +1,99 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>XERUS DRC - Staking Ultra-Premium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/web3@1.10.0/dist/web3.min.js"></script><link rel="stylesheet" href="css/animations.css"></head>
+<body class="text-white">
+<script src="js/navbar.js"></script>
+    <!-- Navigation injectée par app.js -->
+
+    <div class="pt-24 px-6 pb-12">
+        <div class="container mx-auto max-w-6xl">
+            <div class="text-center mb-8"><h1 class="text-4xl font-bold mb-2"><span class="gradient-text">Staking</span> XCT</h1><p class="text-gray-400">Bloquez vos XCT et gagnez des récompenses passives • Jusqu'à 25% APY</p></div>
+            
+            <div class="grid grid-cols-5 gap-4 mb-8">
+                <div class="glass-card rounded-xl p-4 text-center"><i class="fas fa-percent text-2xl text-green-400 mb-2"></i><div class="text-2xl font-bold text-green-400">12.5%</div><p class="text-gray-400 text-xs">APY Actuel</p></div>
+                <div class="glass-card rounded-xl p-4 text-center"><i class="fas fa-lock text-2xl text-yellow-400 mb-2"></i><div class="text-2xl font-bold text-yellow-400">4.2M</div><p class="text-gray-400 text-xs">XCT Stakés</p></div>
+                <div class="glass-card rounded-xl p-4 text-center"><i class="fas fa-users text-2xl text-blue-400 mb-2"></i><div class="text-2xl font-bold text-blue-400">2,847</div><p class="text-gray-400 text-xs">Stakers</p></div>
+                <div class="glass-card rounded-xl p-4 text-center"><i class="fas fa-trophy text-2xl text-yellow-400 mb-2"></i><div class="text-2xl font-bold text-yellow-400">$680K</div><p class="text-gray-400 text-xs">Récompenses</p></div>
+                <div class="glass-card rounded-xl p-4 text-center"><i class="fas fa-clock text-2xl text-purple-400 mb-2"></i><div class="text-2xl font-bold text-purple-400">90j</div><p class="text-gray-400 text-xs">Durée moyenne</p></div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-8 mb-8">
+                <div class="glass-card rounded-2xl p-8">
+                    <h3 class="text-xl font-bold mb-6"><i class="fas fa-arrow-down text-green-400 mr-2"></i>Staker XCT</h3>
+                    <div class="space-y-4">
+                        <input type="number" id="stake-amount" class="w-full glass rounded-lg p-3 text-lg" placeholder="Montant XCT" value="1000">
+                        <select id="lock-period" class="w-full glass rounded-lg p-3"><option value="30">30 jours - 8% APY</option><option value="90" selected>90 jours - 12.5% APY</option><option value="180">180 jours - 18% APY</option><option value="365">365 jours - 25% APY</option></select>
+                        <div class="glass rounded-lg p-4"><p class="text-sm">Récompenses estimées : <span class="text-yellow-400 font-bold text-xl" id="estimated-reward">30.8 XCT</span></p><p class="text-xs text-gray-400">Valeur : <span id="estimated-value">$126.90</span> • Déblocage : <span id="unlock-date">16/07/2026</span></p></div>
+                        <button onclick="stake()" class="w-full bg-green-600 hover:bg-green-700 py-3 rounded-xl font-bold text-lg">🔒 Staker XCT</button>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl p-8">
+                    <h3 class="text-xl font-bold mb-6"><i class="fas fa-wallet text-yellow-400 mr-2"></i>Votre Staking</h3>
+                    <div class="glass rounded-lg p-4 mb-4"><p class="text-gray-400 text-sm">XCT Stakés</p><p class="text-3xl font-bold text-yellow-400" id="staked-balance">2,450 XCT</p><p class="text-xs text-gray-400">≈ $10,094</p></div>
+                    <div class="glass rounded-lg p-4 mb-4"><p class="text-gray-400 text-sm">Récompenses accumulées</p><p class="text-3xl font-bold text-green-400" id="pending-rewards">89.5 XCT</p><p class="text-xs text-gray-400">≈ $368.74</p></div>
+                    <div class="glass rounded-lg p-4 mb-4"><p class="text-gray-400 text-sm">Prochain déblocage</p><p class="font-bold">16/07/2026 <span class="text-green-400">(dans 90 jours)</span></p></div>
+                    <button onclick="claim()" class="w-full bg-yellow-400 text-black py-3 rounded-xl font-bold mb-2">💰 Claim Récompenses</button>
+                    <button onclick="unstake()" class="w-full border border-red-400 text-red-400 py-3 rounded-xl font-bold">🔓 Unstake</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-8">
+                <div class="glass-card rounded-2xl p-6"><h3 class="font-bold mb-4">📈 Évolution APY</h3><canvas id="apyChart" height="200"></canvas></div>
+                <div class="glass-card rounded-2xl p-6"><h3 class="font-bold mb-4">🏆 Top Stakers</h3>
+                    <table class="w-full text-sm"><thead><tr class="text-gray-400 border-b border-white/10"><th class="pb-2">#</th><th>Adresse</th><th>XCT Stakés</th></tr></thead>
+                    <tbody><tr class="border-b border-white/10"><td class="py-2">1</td><td>0x742d...bEb1</td><td>125,000 XCT</td></tr>
+                    <tr class="border-b border-white/10"><td class="py-2">2</td><td>0x3C44...93BC</td><td>89,500 XCT</td></tr>
+                    <tr><td class="py-2">3</td><td>0x90F7...b906</td><td>67,200 XCT</td></tr></tbody></table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        new Chart(document.getElementById('apyChart'), { type: 'line', data: { labels: ['Jan','Fév','Mar','Avr','Mai','Juin'], datasets: [{ label: 'APY (%)', data: [8.5,9.2,10.1,11.0,11.8,12.5], borderColor: '#22c55e', backgroundColor: 'rgba(34,197,94,0.1)', tension: 0.4, fill: true }] }, options: { responsive: true, plugins: { legend: { labels: { color: '#fff' } } } } });
+        
+        function updateEstimate() {
+            const amount = +document.getElementById('stake-amount').value || 0;
+            const period = +document.getElementById('lock-period').value;
+            const apy = period===30?0.08:period===90?0.125:period===180?0.18:0.25;
+            const reward = (amount * apy * (period/365)).toFixed(2);
+            document.getElementById('estimated-reward').textContent = reward + ' XCT';
+            document.getElementById('estimated-value').textContent = '$' + (reward * 4.12).toFixed(2);
+            const d = new Date(); d.setDate(d.getDate() + period);
+            document.getElementById('unlock-date').textContent = d.toLocaleDateString('fr-FR');
+        }
+        document.getElementById('stake-amount').addEventListener('input', updateEstimate);
+        document.getElementById('lock-period').addEventListener('change', updateEstimate);
+        updateEstimate();
+        
+        function stake() { const a = document.getElementById('stake-amount').value; alert(`✅ ${a} XCT stakés avec succès !`); }
+        function claim() { alert('✅ Récompenses réclamées !'); }
+        function unstake() { if(confirm('Déstaker tous vos XCT ?')) alert('✅ XCT déstakés'); }
+        window.stake = stake; window.claim = claim; window.unstake = unstake;
+    </script>
+<script src="js/chatbot-widget.js"></script><script src="js/micro-interactions.js"></script><script src="js/animations.js"></script><script src="js/particles.js"></script>
+<script src="js/page-transitions.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,180 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XERUS DRC - Soumettre un projet</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .wizard-step { display: none; }
+        .wizard-step.active { display: block; }
+        .step-indicator { display: flex; align-items: center; justify-content: center; margin-bottom: 30px; }
+        .step { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.2); }
+        .step.active { background: #ffd700; border-color: #ffd700; color: #0a0a1a; font-weight: bold; }
+        .step.completed { background: #22c55e; border-color: #22c55e; color: white; }
+        .step-line { width: 60px; height: 2px; background: rgba(255,255,255,0.2); margin: 0 10px; }
+        .step-line.completed { background: #22c55e; }
+    </style>
+<link rel="stylesheet" href="css/animations.css"></head>
+<body class="text-white">
+<script src="js/navbar.js"></script>
+
+    
+
+    <div class="pt-28 px-6 pb-12">
+        <div class="container mx-auto max-w-3xl">
+            <div class="glass-card rounded-2xl p-8">
+                <h1 class="text-2xl font-bold mb-6 text-center">
+                    <i class="fas fa-tree text-yellow-400 mr-2"></i>
+                    Soumettre un projet carbone
+                </h1>
+                
+                <p class="text-gray-400 text-center mb-8">
+                    Interface simplifiée pour les petits porteurs de projets. 
+                    Aucun frais, accompagnement gratuit.
+                </p>
+                
+                <!-- Indicateur d'étapes -->
+                <div class="step-indicator">
+                    <div class="step active" id="step1-ind">1</div>
+                    <div class="step-line" id="line1"></div>
+                    <div class="step" id="step2-ind">2</div>
+                    <div class="step-line" id="line2"></div>
+                    <div class="step" id="step3-ind">3</div>
+                    <div class="step-line" id="line3"></div>
+                    <div class="step" id="step4-ind">4</div>
+                </div>
+                
+                <form id="project-form">
+                    <!-- Étape 1 : Informations de base -->
+                    <div class="wizard-step active" id="step1">
+                        <h3 class="font-bold mb-4">📋 Informations du projet</h3>
+                        <div class="space-y-4">
+                            <div><label class="block text-sm text-gray-400 mb-1">Nom du projet *</label><input type="text" id="project-name" class="w-full glass rounded-lg p-3 text-white" placeholder="Ex: Forêt communautaire de..." required></div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div><label class="block text-sm text-gray-400 mb-1">Province *</label><select id="province" class="w-full glass rounded-lg p-3 text-white"><option>Maï-Ndombe</option><option>Équateur</option><option>Tshopo</option><option>Tshuapa</option><option>Ituri</option><option>Nord-Kivu</option><option>Sud-Kivu</option><option>Maniema</option><option>Kongo Central</option><option>Kinshasa</option></select></div>
+                                <div><label class="block text-sm text-gray-400 mb-1">Superficie (ha) *</label><input type="number" id="area" class="w-full glass rounded-lg p-3 text-white" placeholder="Ex: 500" required></div>
+                            </div>
+                            <div><label class="block text-sm text-gray-400 mb-1">Description du projet</label><textarea id="description" rows="3" class="w-full glass rounded-lg p-3 text-white" placeholder="Décrivez votre projet de conservation..."></textarea></div>
+                        </div>
+                        <div class="flex justify-end mt-6"><button type="button" onclick="nextStep(2)" class="bg-yellow-400 text-black px-6 py-3 rounded-full font-medium">Suivant <i class="fas fa-arrow-right ml-2"></i></button></div>
+                    </div>
+                    
+                    <!-- Étape 2 : Standard et méthodologie -->
+                    <div class="wizard-step" id="step2">
+                        <h3 class="font-bold mb-4">📊 Standard et méthodologie</h3>
+                        <div class="space-y-4">
+                            <div><label class="block text-sm text-gray-400 mb-1">Standard de certification *</label><select id="standard" class="w-full glass rounded-lg p-3 text-white"><option value="VCS">VCS (Verified Carbon Standard)</option><option value="GS">Gold Standard</option><option value="CCB">CCB (Climate, Community & Biodiversity)</option><option value="CDM">CDM (Clean Development Mechanism)</option><option value="other">Autre (à préciser)</option></select></div>
+                            <div><label class="block text-sm text-gray-400 mb-1">Méthodologie</label><select id="methodology" class="w-full glass rounded-lg p-3 text-white"><option value="VM0009">VM0009 - REDD+</option><option value="VM0015">VM0015 - ARR</option><option value="VM0007">VM0007 - REDD+</option><option value="GS-VER">GS-VER - Gold Standard</option><option value="other">Autre</option></select></div>
+                            <div><label class="block text-sm text-gray-400 mb-1">Estimation CO₂ (tonnes/an) *</label><input type="number" id="co2-estimate" class="w-full glass rounded-lg p-3 text-white" placeholder="Ex: 5000" required></div>
+                        </div>
+                        <div class="flex justify-between mt-6"><button type="button" onclick="prevStep(1)" class="glass text-white px-6 py-3 rounded-full"><i class="fas fa-arrow-left mr-2"></i>Précédent</button><button type="button" onclick="nextStep(3)" class="bg-yellow-400 text-black px-6 py-3 rounded-full font-medium">Suivant <i class="fas fa-arrow-right ml-2"></i></button></div>
+                    </div>
+                    
+                    <!-- Étape 3 : Documents -->
+                    <div class="wizard-step" id="step3">
+                        <h3 class="font-bold mb-4">📄 Documents</h3>
+                        <div class="space-y-4">
+                            <div class="upload-zone glass rounded-lg p-6 text-center border-2 border-dashed border-white/20 cursor-pointer" onclick="document.getElementById('doc-upload').click()">
+                                <input type="file" id="doc-upload" accept=".pdf,.doc,.docx" multiple class="hidden">
+                                <i class="fas fa-cloud-upload-alt text-3xl text-yellow-400 mb-2"></i>
+                                <p class="text-sm">Cliquez pour télécharger vos documents</p>
+                                <p class="text-xs text-gray-400 mt-1">PDF, DOC (max 10 MB)</p>
+                            </div>
+                            <div id="uploaded-files" class="space-y-2"></div>
+                        </div>
+                        <div class="flex justify-between mt-6"><button type="button" onclick="prevStep(2)" class="glass text-white px-6 py-3 rounded-full"><i class="fas fa-arrow-left mr-2"></i>Précédent</button><button type="button" onclick="nextStep(4)" class="bg-yellow-400 text-black px-6 py-3 rounded-full font-medium">Suivant <i class="fas fa-arrow-right ml-2"></i></button></div>
+                    </div>
+                    
+                    <!-- Étape 4 : Validation -->
+                    <div class="wizard-step" id="step4">
+                        <h3 class="font-bold mb-4">✅ Récapitulatif</h3>
+                        <div class="glass rounded-lg p-4 mb-4">
+                            <h4 class="font-medium mb-2" id="summary-name">-</h4>
+                            <p class="text-sm text-gray-400"><span id="summary-province">-</span> • <span id="summary-area">-</span> ha</p>
+                            <p class="text-sm text-gray-400 mt-2">Standard: <span id="summary-standard">-</span></p>
+                            <p class="text-sm text-gray-400">CO₂ estimé: <span id="summary-co2">-</span> t/an</p>
+                        </div>
+                        <div class="p-4 bg-yellow-400/10 border border-yellow-400/30 rounded-lg mb-6">
+                            <p class="text-sm"><i class="fas fa-info-circle text-yellow-400 mr-2"></i>Votre projet sera examiné sous 7 jours. Un accompagnement gratuit vous sera proposé.</p>
+                        </div>
+                        <div class="flex justify-between"><button type="button" onclick="prevStep(3)" class="glass text-white px-6 py-3 rounded-full"><i class="fas fa-arrow-left mr-2"></i>Précédent</button><button type="submit" class="bg-yellow-400 text-black px-8 py-3 rounded-full font-bold"><i class="fas fa-check mr-2"></i>Soumettre le projet</button></div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        
+        function nextStep(step) {
+            document.getElementById(`step${currentStep}`).classList.remove('active');
+            document.getElementById(`step${step}`).classList.add('active');
+            
+            document.getElementById(`step${currentStep}-ind`).classList.remove('active');
+            document.getElementById(`step${currentStep}-ind`).classList.add('completed');
+            document.getElementById(`step${currentStep}-ind`).innerHTML = '<i class="fas fa-check"></i>';
+            document.getElementById(`line${currentStep}`).classList.add('completed');
+            
+            document.getElementById(`step${step}-ind`).classList.add('active');
+            
+            if (step === 4) updateSummary();
+            currentStep = step;
+        }
+        
+        function prevStep(step) {
+            document.getElementById(`step${currentStep}`).classList.remove('active');
+            document.getElementById(`step${step}`).classList.add('active');
+            
+            document.getElementById(`step${currentStep}-ind`).classList.remove('active');
+            document.getElementById(`step${step}-ind`).classList.add('active');
+            document.getElementById(`step${step}-ind`).classList.remove('completed');
+            document.getElementById(`step${step}-ind`).innerHTML = step;
+            document.getElementById(`line${step}`).classList.remove('completed');
+            
+            currentStep = step;
+        }
+        
+        function updateSummary() {
+            document.getElementById('summary-name').textContent = document.getElementById('project-name').value || '-';
+            document.getElementById('summary-province').textContent = document.getElementById('province').value;
+            document.getElementById('summary-area').textContent = document.getElementById('area').value;
+            document.getElementById('summary-standard').textContent = document.getElementById('standard').value;
+            document.getElementById('summary-co2').textContent = document.getElementById('co2-estimate').value;
+        }
+        
+        document.getElementById('doc-upload').addEventListener('change', function(e) {
+            const files = Array.from(e.target.files);
+            const container = document.getElementById('uploaded-files');
+            container.innerHTML = '';
+            files.forEach(file => {
+                container.innerHTML += `<div class="glass rounded-lg p-2 text-sm"><i class="fas fa-file-pdf text-red-400 mr-2"></i>${file.name}</div>`;
+            });
+        });
+        
+        document.getElementById('project-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('✅ Votre projet a été soumis avec succès !\n\nNotre équipe vous contactera sous 7 jours pour l\'accompagnement.');
+            window.location.href = 'dashboard.html';
+        });
+    </script>
+<script src="js/chatbot-widget.js"></script><script src="js/micro-interactions.js"></script><script src="js/animations.js"></script><script src="js/particles.js"></script>
+<script src="js/page-transitions.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+

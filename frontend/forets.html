@@ -1,0 +1,176 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XERUS DRC - Forêts du Bassin du Congo</title>
+    <meta name="description" content="Découvrez les forêts protégées de la RDC - 2ème poumon vert mondial">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/countup.js@2.8.0/dist/countUp.umd.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .hero-forest { background: linear-gradient(135deg, #0a2f0a 0%, #0a0a1a 100%); position: relative; }
+        .hero-forest::before { content: ''; position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1511497584788-876760111969?q=80&w=2070') center/cover; opacity: 0.2; }
+        .forest-card { transition: all 0.4s; }
+        .forest-card:hover { transform: translateY(-12px); border-color: #ffd700; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
+        .stat-badge { background: linear-gradient(135deg, #1a4d1a, #0a2f0a); border: 1px solid #ffd700; }
+        .species-tag { background: rgba(255,215,0,0.1); border: 1px solid rgba(255,215,0,0.3); border-radius: 50px; padding: 4px 12px; font-size: 12px; }
+    </style>
+<link rel="stylesheet" href="css/animations.css"></head>
+<body class="text-white">
+<script src="js/navbar.js"></script>
+
+    
+
+    <!-- Hero Section -->
+    <section class="hero-forest pt-32 pb-20 px-6">
+        <div class="container mx-auto relative z-10 text-center">
+            <span class="glass px-5 py-2 rounded-full text-yellow-400 text-sm mb-6 inline-block"><i class="fas fa-globe-africa mr-2"></i>TRÉSOR NATUREL MONDIAL</span>
+            <h1 class="text-5xl md:text-7xl font-bold font-serif mb-6">Les Forêts du <span class="gradient-text">Bassin du Congo</span></h1>
+            <p class="text-xl text-gray-300 max-w-3xl mx-auto mb-8">2ème poumon vert mondial • 60% des forêts tropicales africaines • Puits de carbone vital pour la planète</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#stats" class="bg-yellow-400 text-black px-8 py-4 rounded-full font-bold hover:bg-yellow-300">Découvrir</a>
+                <a href="map.html" class="glass px-8 py-4 rounded-full font-bold hover:bg-white/10">Voir la carte</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistiques Clés -->
+    <section id="stats" class="py-16 px-6">
+        <div class="container mx-auto">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-6">
+                <div class="stat-badge rounded-2xl p-6 text-center"><i class="fas fa-globe text-4xl text-green-400 mb-3"></i><div class="text-4xl font-bold text-yellow-400"><span class="counter" data-target="200">0</span>M</div><p class="text-gray-300">Hectares</p><p class="text-green-400 text-xs mt-1">Superficie totale</p></div>
+                <div class="stat-badge rounded-2xl p-6 text-center"><i class="fas fa-cloud text-4xl text-blue-400 mb-3"></i><div class="text-4xl font-bold text-yellow-400"><span class="counter" data-target="30">0</span>G</div><p class="text-gray-300">tCO₂ stockées</p><p class="text-green-400 text-xs mt-1">Carbone séquestré</p></div>
+                <div class="stat-badge rounded-2xl p-6 text-center"><i class="fas fa-leaf text-4xl text-green-400 mb-3"></i><div class="text-4xl font-bold text-yellow-400"><span class="counter" data-target="10000">0</span>+</div><p class="text-gray-300">Espèces végétales</p><p class="text-green-400 text-xs mt-1">Flore exceptionnelle</p></div>
+                <div class="stat-badge rounded-2xl p-6 text-center"><i class="fas fa-paw text-4xl text-orange-400 mb-3"></i><div class="text-4xl font-bold text-yellow-400"><span class="counter" data-target="400">0</span>+</div><p class="text-gray-300">Mammifères</p><p class="text-green-400 text-xs mt-1">Faune unique</p></div>
+                <div class="stat-badge rounded-2xl p-6 text-center"><i class="fas fa-users text-4xl text-purple-400 mb-3"></i><div class="text-4xl font-bold text-yellow-400"><span class="counter" data-target="52">0</span></div><p class="text-gray-300">Communautés</p><p class="text-green-400 text-xs mt-1">Gardiennes de la forêt</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Forêts Emblématiques -->
+    <section class="py-16 px-6 bg-dark/30">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-4">Les <span class="gradient-text">Joyaux</span> de la RDC</h2>
+            <p class="text-gray-400 text-center mb-12 max-w-2xl mx-auto">Six écosystèmes exceptionnels protégés par XERUS DRC</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Bassin du Congo -->
+                <div class="forest-card glass-card rounded-2xl overflow-hidden" data-aos="fade-up">
+                    <div class="h-56 bg-gradient-to-r from-green-800 to-emerald-600 relative"><img src="https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?q=80&w=800" class="absolute inset-0 w-full h-full object-cover opacity-40"><div class="absolute inset-0 flex items-center justify-center"><i class="fas fa-tree text-white text-6xl"></i></div><span class="absolute top-4 right-4 bg-green-600 text-white px-3 py-1 rounded-full text-xs">Actif</span></div>
+                    <div class="p-6"><h3 class="text-2xl font-bold mb-2">Bassin du Congo</h3><p class="text-gray-400 text-sm mb-4">2ème plus grande forêt tropicale au monde, s'étendant sur 6 pays.</p><div class="grid grid-cols-2 gap-3 mb-4"><div><span class="text-gray-500 text-xs">Superficie</span><p class="font-bold text-yellow-400">200M ha</p></div><div><span class="text-gray-500 text-xs">CO₂/an</span><p class="font-bold text-yellow-400">30M t</p></div><div><span class="text-gray-500 text-xs">Biodiversité</span><p class="font-bold text-yellow-400">10 000+ sp.</p></div><div><span class="text-gray-500 text-xs">XCT émis</span><p class="font-bold text-yellow-400">45M</p></div></div><div class="flex flex-wrap gap-2"><span class="species-tag"><i class="fas fa-paw mr-1"></i>Gorilles</span><span class="species-tag"><i class="fas fa-paw mr-1"></i>Éléphants</span><span class="species-tag"><i class="fas fa-tree mr-1"></i>Acajou</span></div></div>
+                </div>
+                <!-- Tourbières d'Équateur -->
+                <div class="forest-card glass-card rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-56 bg-gradient-to-r from-blue-800 to-cyan-600 relative"><img src="https://images.unsplash.com/photo-1439066615861-d1af74d74000?q=80&w=800" class="absolute inset-0 w-full h-full object-cover opacity-40"><div class="absolute inset-0 flex items-center justify-center"><i class="fas fa-water text-white text-6xl"></i></div><span class="absolute top-4 right-4 bg-green-600 text-white px-3 py-1 rounded-full text-xs">Actif</span></div>
+                    <div class="p-6"><h3 class="text-2xl font-bold mb-2">Tourbières d'Équateur</h3><p class="text-gray-400 text-sm mb-4">Plus grande tourbière tropicale au monde, stock de carbone exceptionnel.</p><div class="grid grid-cols-2 gap-3 mb-4"><div><span class="text-gray-500 text-xs">Superficie</span><p class="font-bold text-yellow-400">145k km²</p></div><div><span class="text-gray-500 text-xs">CO₂ stocké</span><p class="font-bold text-yellow-400">30G t</p></div><div><span class="text-gray-500 text-xs">Profondeur</span><p class="font-bold text-yellow-400">6,5m</p></div><div><span class="text-gray-500 text-xs">XCT émis</span><p class="font-bold text-yellow-400">120M</p></div></div><div class="flex flex-wrap gap-2"><span class="species-tag"><i class="fas fa-fish mr-1"></i>Poissons</span><span class="species-tag"><i class="fas fa-dove mr-1"></i>Oiseaux</span></div></div>
+                </div>
+                <!-- Parc de la Salonga -->
+                <div class="forest-card glass-card rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-56 bg-gradient-to-r from-purple-800 to-pink-600 relative"><img src="https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=800" class="absolute inset-0 w-full h-full object-cover opacity-40"><div class="absolute inset-0 flex items-center justify-center"><i class="fas fa-mountain text-white text-6xl"></i></div><span class="absolute top-4 right-4 bg-green-600 text-white px-3 py-1 rounded-full text-xs">Actif</span></div>
+                    <div class="p-6"><h3 class="text-2xl font-bold mb-2">Parc de la Salonga</h3><p class="text-gray-400 text-sm mb-4">Patrimoine mondial UNESCO, habitat des bonobos.</p><div class="grid grid-cols-2 gap-3 mb-4"><div><span class="text-gray-500 text-xs">Superficie</span><p class="font-bold text-yellow-400">36k km²</p></div><div><span class="text-gray-500 text-xs">CO₂/ha</span><p class="font-bold text-yellow-400">580 t</p></div><div><span class="text-gray-500 text-xs">Bonobos</span><p class="font-bold text-yellow-400">~15 000</p></div><div><span class="text-gray-500 text-xs">XCT émis</span><p class="font-bold text-yellow-400">8M</p></div></div><div class="flex flex-wrap gap-2"><span class="species-tag"><i class="fas fa-paw mr-1"></i>Bonobos</span><span class="species-tag"><i class="fas fa-paw mr-1"></i>Pangolin</span></div></div>
+                </div>
+                <!-- Yangambi -->
+                <div class="forest-card glass-card rounded-2xl overflow-hidden" data-aos="fade-up">
+                    <div class="h-56 bg-gradient-to-r from-lime-800 to-green-600 relative"><div class="absolute inset-0 flex items-center justify-center"><i class="fas fa-flask text-white text-6xl"></i></div><span class="absolute top-4 right-4 bg-green-600 text-white px-3 py-1 rounded-full text-xs">Actif</span></div>
+                    <div class="p-6"><h3 class="text-2xl font-bold mb-2">Forêt de Yangambi</h3><p class="text-gray-400 text-sm mb-4">Réserve de biosphère UNESCO, centre de recherche forestière.</p><div class="grid grid-cols-2 gap-3 mb-4"><div><span class="text-gray-500 text-xs">Superficie</span><p class="font-bold text-yellow-400">235k ha</p></div><div><span class="text-gray-500 text-xs">CO₂/an</span><p class="font-bold text-yellow-400">800k t</p></div><div><span class="text-gray-500 text-xs">Recherche</span><p class="font-bold text-yellow-400">Actif</p></div><div><span class="text-gray-500 text-xs">XCT émis</span><p class="font-bold text-yellow-400">3.2M</p></div></div></div>
+                </div>
+                <!-- Virunga -->
+                <div class="forest-card glass-card rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-56 bg-gradient-to-r from-amber-800 to-orange-600 relative"><div class="absolute inset-0 flex items-center justify-center"><i class="fas fa-volcano text-white text-6xl"></i></div><span class="absolute top-4 right-4 bg-yellow-600 text-white px-3 py-1 rounded-full text-xs">En attente</span></div>
+                    <div class="p-6"><h3 class="text-2xl font-bold mb-2">Parc des Virunga</h3><p class="text-gray-400 text-sm mb-4">Plus ancien parc national d'Afrique, gorilles de montagne.</p><div class="grid grid-cols-2 gap-3 mb-4"><div><span class="text-gray-500 text-xs">Superficie</span><p class="font-bold text-yellow-400">7 800 km²</p></div><div><span class="text-gray-500 text-xs">Gorilles</span><p class="font-bold text-yellow-400">~300</p></div><div><span class="text-gray-500 text-xs">Volcans</span><p class="font-bold text-yellow-400">2 actifs</p></div><div><span class="text-gray-500 text-xs">XCT prévus</span><p class="font-bold text-yellow-400">600k</p></div></div></div>
+                </div>
+                <!-- Okapis -->
+                <div class="forest-card glass-card rounded-2xl overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-56 bg-gradient-to-r from-rose-800 to-red-600 relative"><div class="absolute inset-0 flex items-center justify-center"><i class="fas fa-paw text-white text-6xl"></i></div><span class="absolute top-4 right-4 bg-yellow-600 text-white px-3 py-1 rounded-full text-xs">En attente</span></div>
+                    <div class="p-6"><h3 class="text-2xl font-bold mb-2">Réserve à Okapis</h3><p class="text-gray-400 text-sm mb-4">Protection de l'okapi, espèce endémique menacée.</p><div class="grid grid-cols-2 gap-3 mb-4"><div><span class="text-gray-500 text-xs">Superficie</span><p class="font-bold text-yellow-400">13 700 km²</p></div><div><span class="text-gray-500 text-xs">Okapis</span><p class="font-bold text-yellow-400">~5 000</p></div><div><span class="text-gray-500 text-xs">Endémique</span><p class="font-bold text-yellow-400">Oui</p></div><div><span class="text-gray-500 text-xs">XCT prévus</span><p class="font-bold text-yellow-400">1.8M</p></div></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menaces et Conservation -->
+    <section class="py-16 px-6">
+        <div class="container mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 flex items-center"><i class="fas fa-exclamation-triangle text-red-400 mr-3"></i>Menaces sur les Forêts</h3>
+                    <div class="space-y-4">
+                        <div class="glass rounded-xl p-5"><div class="flex justify-between mb-2"><span class="font-medium">Déforestation</span><span class="text-red-400">-0.5%/an</span></div><div class="progress-bar"><div class="progress-fill bg-red-500" style="width:65%"></div></div><p class="text-gray-400 text-sm mt-2">Agriculture itinérante, exploitation illégale</p></div>
+                        <div class="glass rounded-xl p-5"><div class="flex justify-between mb-2"><span class="font-medium">Exploitation minière</span><span class="text-orange-400">En hausse</span></div><div class="progress-bar"><div class="progress-fill bg-orange-500" style="width:45%"></div></div><p class="text-gray-400 text-sm mt-2">Or, diamants, coltan dans les zones protégées</p></div>
+                        <div class="glass rounded-xl p-5"><div class="flex justify-between mb-2"><span class="font-medium">Braconnage</span><span class="text-yellow-400">Stable</span></div><div class="progress-bar"><div class="progress-fill bg-yellow-500" style="width:30%"></div></div><p class="text-gray-400 text-sm mt-2">Menace pour les grands mammifères</p></div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 flex items-center"><i class="fas fa-shield-alt text-green-400 mr-3"></i>Actions de Conservation</h3>
+                    <div class="glass-card rounded-2xl p-6">
+                        <canvas id="conservationChart" height="200"></canvas>
+                        <div class="grid grid-cols-2 gap-4 mt-6">
+                            <div class="text-center"><p class="text-gray-400">Surveillance satellite</p><p class="text-2xl font-bold text-blue-400">24/7</p></div>
+                            <div class="text-center"><p class="text-gray-400">Éco-gardes</p><p class="text-2xl font-bold text-green-400">1,200</p></div>
+                            <div class="text-center"><p class="text-gray-400">Projets REDD+</p><p class="text-2xl font-bold text-yellow-400">37</p></div>
+                            <div class="text-center"><p class="text-gray-400">Reforestation</p><p class="text-2xl font-bold text-green-400">85k ha</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carte de Couverture Forestière -->
+    <section class="py-12 px-6 bg-dark/50">
+        <div class="container mx-auto">
+            <div class="glass-card rounded-2xl p-8">
+                <h3 class="text-2xl font-bold mb-6 text-center"><i class="fas fa-map text-yellow-400 mr-3"></i>Couverture Forestière par Province</h3>
+                <canvas id="forestCoverChart" height="200"></canvas>
+                <div class="grid grid-cols-6 gap-2 mt-6 text-center text-sm"><div><span class="text-green-400">Tshopo</span><br>98%</div><div><span class="text-green-400">Équateur</span><br>92%</div><div><span class="text-green-400">Tshuapa</span><br>89%</div><div><span class="text-green-400">Maï-Ndombe</span><br>85%</div><div><span class="text-yellow-400">Ituri</span><br>78%</div><div><span class="text-orange-400">Kongo Central</span><br>45%</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="glass border-t border-white/10 py-8 mt-8">
+        <div class="container mx-auto px-6 text-center"><div class="flag-stripe w-24 mx-auto mb-4 rounded-full"></div><p class="text-gray-400 text-sm">&copy; 2025 XERUS DRC - Protéger aujourd'hui pour respirer demain</p></div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        AOS.init({ once: true, duration: 800 });
+        
+        // Compteurs
+        document.querySelectorAll('.counter').forEach(c => {
+            const target = parseFloat(c.dataset.target);
+            const countUp = new countUp.CountUp(c, target, { duration: 2, separator: ' ' });
+            if (!countUp.error) countUp.start();
+        });
+
+        // Graphique conservation
+        new Chart(document.getElementById('conservationChart'), { type: 'line', data: { labels: ['2020','2021','2022','2023','2025','2025'], datasets: [{ label: 'Superficie protégée (M ha)', data: [120,140,165,185,195,200], borderColor: '#22c55e', backgroundColor: 'rgba(34,197,94,0.1)', tension: 0.4, fill: true }] }, options: { responsive: true, plugins: { legend: { labels: { color: '#fff' } } }, scales: { y: { grid: { color: '#ffffff10' }, ticks: { color: '#9ca3af' } }, x: { ticks: { color: '#9ca3af' } } } } });
+
+        // Graphique couverture forestière
+        new Chart(document.getElementById('forestCoverChart'), { type: 'bar', data: { labels: ['Tshopo','Équateur','Tshuapa','Maï-Ndombe','Ituri','Kongo Central'], datasets: [{ label: 'Couverture forestière (%)', data: [98,92,89,85,78,45], backgroundColor: ['#22c55e','#22c55e','#22c55e','#22c55e','#eab308','#ef4444'] }] }, options: { responsive: true, plugins: { legend: { labels: { color: '#fff' } } }, scales: { y: { max: 100, grid: { color: '#ffffff10' }, ticks: { color: '#9ca3af' } }, x: { ticks: { color: '#9ca3af' } } } } });
+    </script>
+<script src="js/chatbot-widget.js"></script><script src="js/micro-interactions.js"></script><script src="js/animations.js"></script><script src="js/particles.js"></script>
+<script src="js/page-transitions.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
